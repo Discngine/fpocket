@@ -1,6 +1,7 @@
 import pytest
 import os
 import filecmp
+import subprocess
 
 def compare_all_but_volume(fname1, fname2,equal=True):
     n=0
@@ -93,3 +94,28 @@ def test_mmcif_ligand():
     mmcif_list = ['1QNH']
     for cif_code in mmcif_list:
         fpocket_out_test_default_equal(cif_code, params="-a C,D")
+
+def test_mmcif_db_stdout_long_chain_names():
+    """-d stdout table must keep full, NUL-terminated chain names (issue #189).
+
+    7z9t uses 3-character auth_asym_id values (AAA, BBB). name_chain_2 used to be
+    copied with strncpy(..., 2) and was printed truncated and followed by
+    uninitialised memory, which could add columns or split rows.
+    """
+    pdb_code = "7z9t"
+    result = subprocess.run(
+        ["bin/fpocket", "-f", "data/sample/" + pdb_code + ".cif", "-d"],
+        capture_output=True,
+        check=True,
+    )
+    os.system("rm -rf data/sample/" + pdb_code + "_out")
+    lines = [line for line in result.stdout.split(b"\n") if line]
+    header = lines[0].split(b" ")
+    rows = lines[1:]
+    assert rows
+    for row in rows:
+        assert row.isascii(), row
+        fields = row.split(b" ")
+        assert len(fields) == len(header), row
+        assert fields[-2] in (b"AAA", b"BBB"), row
+        assert fields[-1] in (b"AAA", b"BBB"), row
