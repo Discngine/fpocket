@@ -2,7 +2,7 @@ name: C/C++ CI
 
 on:
   push:
-    branches: [ master, "release/**" ]
+    branches: [ master ]
   pull_request:
     branches: [ master, "release/**" ]
   workflow_dispatch:
