@@ -111,6 +111,9 @@ void write_out_fpocket(c_lst_pockets *pockets, s_pdb *pdb, char *pdbname)
       sprintf(info_out_path, "%s_info.txt", out_path_tmp);
       write_out_fpocket_info_file(pockets, info_out_path);
 
+      sprintf(info_out_path, "%s_info.json", out_path_tmp);
+      write_out_fpocket_info_json(pockets, info_out_path, pdbname);
+
       /* Writing pockets as a single pqr */
       sprintf(fout, "%s_pockets.pqr", out_path_tmp);
       write_pockets_single_pqr(fout, pockets);
@@ -149,6 +152,11 @@ void write_out_fpocket_info_file(c_lst_pockets *pockets, char *output_file_name)
 {
    FILE *f = NULL;
    f = fopen(output_file_name, "w");
+   if (f == NULL)
+   {
+      fprintf(stderr, "! Cannot write %s\n", output_file_name);
+      return;
+   }
    node_pocket *pcur = NULL;
    s_desc *pdesc = NULL;
    int i = 0;
@@ -207,6 +215,102 @@ void write_out_fpocket_info_file(c_lst_pockets *pockets, char *output_file_name)
    {
       fprintf(f, "No pockets found\n");
    }
+   fclose(f);
+}
+
+/* Writes "key":value, or "key":null when the value is not a finite number
+   (JSON has no NaN or Infinity). */
+static void json_float(FILE *f, const char *key, double value)
+{
+   if (isfinite(value))
+      fprintf(f, ",\n      \"%s\": %.4f", key, value);
+   else
+      fprintf(f, ",\n      \"%s\": null", key);
+}
+
+/* Writes s as a JSON string, escaping what JSON requires. */
+static void json_string(FILE *f, const char *s)
+{
+   fputc('"', f);
+   for (; *s; s++)
+   {
+      unsigned char c = (unsigned char)*s;
+      if (c == '"' || c == '\\')
+         fprintf(f, "\\%c", c);
+      else if (c < 0x20)
+         fprintf(f, "\\u%04x", c);
+      else
+         fputc(c, f);
+   }
+   fputc('"', f);
+}
+
+/**-----------------------------------------------------------------------------
+   ## FUNCTION:
+	write_out_fpocket_info_json
+
+   ## SPECIFICATION:
+	Writes the content of the _info.txt file as JSON, next to it, so that
+	the pocket descriptors can be read without parsing the text layout.
+	Pockets are listed in the same order and with the same numbering as in
+	_info.txt; keys are the _info.txt labels in snake_case.
+
+   ## PARAMETRES:
+	@ c_lst_pockets *pockets  : All pockets found and kept (may be NULL).
+	@ char *output_file_name  : Path of the JSON file to write.
+	@ char *input_name        : Input structure, recorded in the file.
+
+   ## RETURN:
+	void
+   -----------------------------------------------------------------------------
+*/
+void write_out_fpocket_info_json(c_lst_pockets *pockets, char *output_file_name, char *input_name)
+{
+   FILE *f = fopen(output_file_name, "w");
+   node_pocket *pcur = NULL;
+   s_desc *pdesc = NULL;
+   int i = 0;
+
+   if (f == NULL)
+   {
+      fprintf(stderr, "! Cannot write %s\n", output_file_name);
+      return;
+   }
+
+   fprintf(f, "{\n  \"fpocket_version\": \"%s\",\n  \"input\": ", M_FPOCKET_VERSION);
+   json_string(f, input_name ? input_name : "");
+   fprintf(f, ",\n  \"pockets\": [");
+
+   if (pockets)
+   {
+      for (pcur = pockets->first; pcur; pcur = pcur->next, i++)
+      {
+         pdesc = pcur->pocket->pdesc;
+         fprintf(f, "%s\n    {\n      \"pocket\": %d", i ? "," : "", i + 1);
+         json_float(f, "score", pcur->pocket->score);
+         json_float(f, "druggability_score", pdesc->drug_score);
+         fprintf(f, ",\n      \"number_of_alpha_spheres\": %d", pcur->pocket->size);
+         json_float(f, "total_sasa", pdesc->surf_vdw14);
+         json_float(f, "polar_sasa", pdesc->surf_pol_vdw14);
+         json_float(f, "apolar_sasa", pdesc->surf_apol_vdw14);
+         json_float(f, "volume", pdesc->volume);
+         json_float(f, "mean_local_hydrophobic_density", pdesc->mean_loc_hyd_dens);
+         json_float(f, "mean_alpha_sphere_radius", pdesc->mean_asph_ray);
+         json_float(f, "mean_alpha_sphere_solvent_access", pdesc->masph_sacc);
+         json_float(f, "apolar_alpha_sphere_proportion", pdesc->apolar_asphere_prop);
+         json_float(f, "hydrophobicity_score", pdesc->hydrophobicity_score);
+         json_float(f, "volume_score", pdesc->volume_score);
+         fprintf(f, ",\n      \"polarity_score\": %d", pdesc->polarity_score);
+         fprintf(f, ",\n      \"charge_score\": %d", pdesc->charge_score);
+         json_float(f, "proportion_of_polar_atoms", pdesc->prop_polar_atm);
+         json_float(f, "alpha_sphere_density", pdesc->as_density);
+         json_float(f, "center_of_mass_alpha_sphere_max_dist", pdesc->as_max_dst);
+         json_float(f, "flexibility", pdesc->flex);
+         fprintf(f, "\n    }");
+      }
+   }
+   fprintf(f, "%s]\n}\n", i ? "\n  " : "");
+   fclose(f);
 }
 /**-----------------------------------------------------------------------------
    ## FUNCTION:
