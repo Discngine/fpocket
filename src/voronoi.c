@@ -86,6 +86,10 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
     lvvert = (s_lst_vvertice *)my_malloc(sizeof(s_lst_vvertice));
     lvvert->h_tr = NULL;
+    lvvert->tr = NULL;
+    lvvert->vertices = NULL;
+    lvvert->pvertices = NULL;
+    lvvert->nvert = 0;
 
     nb_h = pdb->natoms_h;
 
@@ -113,6 +117,9 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
             fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
             if (ftmp) fclose(ftmp);
             if (fvoro) fclose(fvoro);
+            remove(tmpn1);
+            remove(tmpn2);
+            free_vert_lst(lvvert);
             return NULL;
         }
         /* Write the header for qvoronoi */
