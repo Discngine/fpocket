@@ -47,8 +47,8 @@ COS         = -DM_OS_LINUX
 CDEBUG      = -DMNO_MEM_DEBUG
 CWARN       = -W -Wextra -Wwrite-strings -Wstrict-prototypes
 
-CFLAGS      = $(CWARN) $(COS) $(CDEBUG) -O2 -g -pg -std=gnu99 -I$(PLUGINDIR)/include -I$(PLUGINDIR)/$(ARCH)/molfile
-QCFLAGS     = -O -g -pg -ansi -I$(PATH_QHULL)
+CFLAGS      = $(CWARN) $(COS) $(CDEBUG) -O2 -g -pg -std=gnu99 -ffp-contract=off -I$(PLUGINDIR)/include -I$(PLUGINDIR)/$(ARCH)/molfile
+QCFLAGS     = -O -g -pg -ansi -ffp-contract=off -I$(PATH_QHULL)
 
 LGSL        = -L$(PATH_GSL)lib -lgsl -lgslcblas 
 LFLAGS	    = -lm -L$(PLUGINDIR)/$(ARCH)/molfile $(PLUGINDIR)/$(ARCH)/molfile/libmolfile_plugin.a -lstdc++
