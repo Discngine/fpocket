@@ -132,7 +132,7 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
     char *str_list_file = NULL;
     char **args_copy = my_malloc(sizeof (char**) *nargs);
     for (i = 0; i < nargs; i++) {
-        args_copy[i] = my_malloc(sizeof (args[i]));
+        args_copy[i] = my_malloc(strlen(args[i]) + 1);
         strcpy(args_copy[i], args[i]);
     }
 
@@ -441,7 +441,7 @@ void print_mdpocket_usage(FILE *f) {
     //	fprintf(f, M_MDP_USAGE) ;
 
     fprintf(f, "\n\
-:||: \033[1mmdpocket (fpocket 4.0)\033[0m :||:\n\
+:||: \033[1mmdpocket (fpocket " M_FPOCKET_VERSION ")\033[0m :||:\n\
         \n");
     fprintf(f, "\033[1m1: Pocket Exploration: Mandatory parameters\033[0m : \n\
 \t mdpocket --%s trajectory file \n\

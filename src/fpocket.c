@@ -82,6 +82,8 @@ c_lst_pockets *search_pocket(s_pdb *pdb, s_fparams *params, s_pdb *pdb_w_lig)
     //                                        params->asph_max_size, 0.0, 0.0, 0.0);
 
     s_lst_vvertice *lvert = load_vvertices(pdb, params, 0.0, 0.0, 0.0);
+    if (lvert == NULL)
+        return NULL; /* load_vvertices already reported why */
 
     /*if(lvert->nvert>8000){*/
     /*   params->asph_max_size=7.6;

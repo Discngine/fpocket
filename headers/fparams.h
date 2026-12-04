@@ -23,6 +23,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #include <getopt.h>
 
 #include "utils.h"
+#include "version.h"
 #include "memhandler.h"
 
 /* ----------------------------- PUBLIC MACROS ------------------------------ */

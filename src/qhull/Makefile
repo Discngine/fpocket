@@ -101,10 +101,10 @@ else
 endif
 
 
-CC_OPTS1  = -O3 -ansi -Isrc -fpic $(CC_WARNINGS)
+CC_OPTS1  = -O3 -ansi -ffp-contract=off -Isrc -fpic $(CC_WARNINGS)
 
 # libqhullcpp must be before libqhull_r
-CXX_OPTS1 = -O3 -Isrc/ $(CXX_WARNINGS)
+CXX_OPTS1 = -O3 -ffp-contract=off -Isrc/ $(CXX_WARNINGS)
 
 # for shared library link
 CC_OPTS3  =

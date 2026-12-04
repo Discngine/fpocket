@@ -77,10 +77,8 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     char tmpn1[250] = "";
     char tmpn2[250] = "";
 
-    const char *env = getenv("TMPDIR");
+    const char *env = m_tmpdir();
     pid_t pid = getpid();
-    if (!env)
-        env = "/tmp/";
     sprintf(tmpn1, "%s/qvoro_in_fpocket_%d.dat", env, pid);
     sprintf(tmpn2, "%s/qvoro_out_fpocket_%d.dat", env, pid);
 
@@ -88,6 +86,10 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
     lvvert = (s_lst_vvertice *)my_malloc(sizeof(s_lst_vvertice));
     lvvert->h_tr = NULL;
+    lvvert->tr = NULL;
+    lvvert->vertices = NULL;
+    lvvert->pvertices = NULL;
+    lvvert->nvert = 0;
 
     nb_h = pdb->natoms_h;
 
@@ -110,6 +112,17 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     {
         FILE *ftmp = fopen(tmpn2, "w");
         FILE *fvoro = fopen(tmpn1, "w+");
+        if (!ftmp || !fvoro)
+        {
+            fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
+            m_flag_error();
+            if (ftmp) fclose(ftmp);
+            if (fvoro) fclose(fvoro);
+            remove(tmpn1);
+            remove(tmpn2);
+            free_vert_lst(lvvert);
+            return NULL;
+        }
         /* Write the header for qvoronoi */
         fprintf(fvoro, "3 rbox D3\n%d\n", lvvert->n_h_tr);
         // fprintf(fvoro, "3 rbox D3\n%d\n", 100) ;
@@ -136,6 +149,7 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
         // int status = system("qvoronoi p i Pp Fn < voro_tmp.dat > voro.tmp") ;
         run_qvoronoi(fvoro, ftmp);
+        fflush(ftmp);
         int status = M_VORONOI_SUCCESS;
 
         if (status == M_VORONOI_SUCCESS)
@@ -1244,13 +1258,21 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     if (nvert < 10)
         return (0.0);
 
-    const char *env = getenv("TMPDIR");
-    if (!env)
-        env = "/tmp/";
+    const char *env = m_tmpdir();
     sprintf(tmpn1, "%s/qhull_in_fpocket_%d.dat", env, pid);
     sprintf(tmpn2, "%s/qhull_out_fpocket_%d.dat", env, pid);
     FILE *ftmp = fopen(tmpn2, "w");
     FILE *fvoro = fopen(tmpn1, "w+");
+    if (!ftmp || !fvoro)
+    {
+        fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
+        m_flag_error();
+        if (ftmp) fclose(ftmp);
+        if (fvoro) fclose(fvoro);
+        remove(tmpn1);
+        remove(tmpn2);
+        return (0.0);
+    }
     /* Write the header for qvoronoi */
 
     fprintf(fvoro, "3 rbox D3\n%d\n", nvert);
@@ -1270,11 +1292,19 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     ftmp = fopen(tmpn2, "r");
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, ftmp); /* Skip fir=st line */
-    // printf("cline : %s\n",cline);
-    status = fgets(cline, nchar_max, ftmp); /* Load 2nd line containing nbr of coors. */
+    if (ftmp)
+    {
+        status = fgets(cline, nchar_max, ftmp); /* Skip fir=st line */
+        // printf("cline : %s\n",cline);
+        if (status)
+            status = fgets(cline, nchar_max, ftmp); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status || int_status)
     {
+        if (ftmp)
+            fclose(ftmp);
+        remove(tmpn1);
+        remove(tmpn2);
         return (-1);
     }
     // printf("cline : %s\n",cline);

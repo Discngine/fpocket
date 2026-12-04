@@ -101,7 +101,7 @@ void read_topology(char *topology_path, s_pdb *pdb){
         
         h_in=api->open_file_read(topology_path,"parm7",&natoms);          /*open the snapshot*/
         
-        atoms=(void *)my_malloc(sizeof(molfile_atom_t)*(natoms));
+        atoms=(void *)my_calloc(natoms, sizeof(molfile_atom_t));
         fprintf(stdout,"Successfully read %d atoms from topology %s \n",natoms,topology_path);
         
         topol->ff_charge=(float *)my_malloc(sizeof(float)*(natoms));

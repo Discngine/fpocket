@@ -1,7 +1,7 @@
 
 ![fpocket logo](doc/images/fpocket_logo.png) 
 
-[![Build Status](https://dev.azure.com/3decision/fpocket/_apis/build/status/Discngine.fpocket?branchName=master)](https://dev.azure.com/3decision/fpocket/_build/latest?definitionId=2&branchName=master)
+[![Build Status](https://github.com/Discngine/fpocket/actions/workflows/c-cpp.yml/badge.svg?branch=master)](https://github.com/Discngine/fpocket/actions/workflows/c-cpp.yml)
 [![Join the chat at https://gitter.im/fpocket/community](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/fpocket-official/community?utm_source=badge&utm_medium=badge&utm_content=badge)
 
 The fpocket suite of programs is a very fast open source protein pocket detection algorithm based on Voronoi tessellation. The platform is suited for the scientific community willing to develop new scoring functions and extract pocket descriptors on a large scale level.
@@ -78,13 +78,19 @@ docker build -t fpocket/fpocket .
 
 #### Using the docker image
 
-This will build fpocket into your local fpocket/fpocket image. You can then run fpocket/mdpocket etc using: 
+You can then run fpocket/mdpocket etc. on files of your current directory using:
 
 ```bash
-docker run -v `pwd`:/workdir fpocket/fpocket fpocket -f /workdir/yourfile.pdb
+docker run --rm -v "$(pwd)":/workdir -w /workdir -u "$(id -u):$(id -g)" fpocket/fpocket fpocket -f yourfile.pdb
 ```
 
-Here you mount your current directory with your input files into the preconfigured `/workdir` in the docker container and then run fpocket on a file in that mounted folder. Make sure that the folder is writeable to others if you run it through docker.
+`-v` mounts your current directory as `/workdir` in the container, `-w` makes it the working directory, and `-u` runs fpocket with your own user and group IDs, so that fpocket can write its `yourfile_out` folder next to the input file and the results belong to you. Without `-u`, fpocket runs as an unprivileged `fpocket` user that usually cannot write to the mounted folder.
+
+To check which version the image contains:
+
+```bash
+docker run --rm fpocket/fpocket fpocket --version
+```
 
 ### Installing
 
@@ -109,7 +115,7 @@ sudo make install
 
 For M1 and M2, use the MACOSXARM64 architecture:
 ```
-ARCH=MACOSXARM64 make
+make ARCH=MACOSXARM64
 ```
 
 #### Using conda

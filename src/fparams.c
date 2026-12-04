@@ -954,7 +954,7 @@ void print_pocket_usage(FILE *f)
     /*fprintf(f, M_FP_USAGE) ;*/
 
     fprintf(f, "\n\
-:||: \033[1mfpocket 4.0\033[0m :||:\n\
+:||: \033[1mfpocket " M_FPOCKET_VERSION "\033[0m :||:\n\
         \n");
     fprintf(f, "\033[1mMandatory parameters\033[0m : \n\
 \tfpocket -%c --%s pdb or cif file                                      \n\

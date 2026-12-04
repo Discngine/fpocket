@@ -195,13 +195,12 @@ void create_coord_grid(s_pdb *pdb)
 
 void fill_coord_grid(s_pdb *pdb)
 {
-    //    void update_md_grid(s_mdgrid *g, s_mdgrid *refg, c_lst_pockets *pockets, s_mdparams *par) {
     int xidx = 0, yidx = 0, zidx = 0; /*direct indices of the positions in the grid*/
     float vx, vy, vz;
     int i = 0;
     s_pdb_grid *g = pdb->grid;
-    short n_max = 25;
-    /*loop over all known vertices and CALCULATE the grid positions and increment grid values by 1*/
+    s_atom_ptr_list *cell = NULL;
+    /*loop over all heavy atoms, CALCULATE their grid cell and append them to it*/
     /*important : no distance calculations are done here, thus this routine is very fast*/
     for (i = 0; i < pdb->natoms; i++)
     {
@@ -214,29 +213,18 @@ void fill_coord_grid(s_pdb *pdb)
             xidx = (int)roundf((vx - g->origin[0]) / g->resolution); /*calculate the nearest grid point internal coordinates*/
             yidx = (int)roundf((vy - g->origin[1]) / g->resolution);
             zidx = (int)roundf((vz - g->origin[2]) / g->resolution);
-            // fprintf(stdout,"here %d:%d %d:%d %d:%d\n",xidx,g->nx,yidx,g->ny,zidx,g->nz);
-            fflush(stdout);
+            cell = &(g->atom_ptr[xidx][yidx][zidx]);
 
-            if (g->atom_ptr[xidx][yidx][zidx].natoms == 0)
-            { /*TODO : continue here !! */
-                g->atom_ptr[xidx][yidx][zidx].latoms = (s_atm **)my_malloc(sizeof(s_atm *) * n_max);
-                g->atom_ptr[xidx][yidx][zidx].latoms[0] = pdb->latoms_p[i];
-                g->atom_ptr[xidx][yidx][zidx].natoms = 1;
-            }
-            else
+            /* init_coord_grid gives every cell room for one atom; the
+               capacity is doubled each time the count reaches a power of
+               two, so a crowded cell (overlapping or alternate atoms,
+               several models...) never drops atoms or overflows. */
+            if (cell->natoms > 0 && (cell->natoms & (cell->natoms - 1)) == 0)
             {
-                // fprintf(stdout, "NUmber of atoms per coord grid point : %d\n", g->atom_ptr[xidx][yidx][zidx].natoms);
-                // printf("x:%d y:%d z:%d", xidx, yidx, zidx);
-                fflush(stdout);
-                if (g->atom_ptr[xidx][yidx][zidx].natoms < n_max)
-                {
-                    fflush(stdout);
-                    *(g->atom_ptr[xidx][yidx][zidx].latoms + g->atom_ptr[xidx][yidx][zidx].natoms) = *(pdb->latoms_p + i);
-                }
-                else
-                    fprintf(stderr, "exceeding memory size for each grid element\n");
-                g->atom_ptr[xidx][yidx][zidx].natoms += 1;
+                cell->latoms = (s_atm **)my_realloc(cell->latoms, sizeof(s_atm *) * cell->natoms * 2);
             }
+            cell->latoms[cell->natoms] = pdb->latoms_p[i];
+            cell->natoms += 1;
         }
     }
 }

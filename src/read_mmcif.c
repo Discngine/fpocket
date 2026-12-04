@@ -73,7 +73,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
         fprintf(stderr, "! Structure reading failed or file is empty!\n");
         exit( EXIT_FAILURE );
     }
-    at_in = (molfile_atom_t *)malloc(inatoms * sizeof(molfile_atom_t));
+    at_in = (molfile_atom_t *)calloc(inatoms, sizeof(molfile_atom_t));
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, optflags, at_in);
     rc = api->read_next_timestep(h_in, inatoms, &ts_in);
@@ -271,7 +271,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     int k;
 
     h_in = api->open_file_read(pdb->fname, filetype, &inatoms);
-    at_in = (molfile_atom_t *)malloc(inatoms * sizeof(molfile_atom_t));
+    at_in = (molfile_atom_t *)calloc(inatoms, sizeof(molfile_atom_t));
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, &optflags, at_in);
     rc = api->read_next_timestep(h_in, inatoms, &ts_in);
@@ -677,6 +677,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         }
     }
     int num_h_atoms = get_number_of_h_atoms(pdb);
+    pdb->natoms_h = num_h_atoms;
     pdb->avg_bfactor /= (iatoms - num_h_atoms);
     //        pdb->avg_bfactor=0.0;
 

@@ -47,6 +47,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 int main(int argc, char *argv[])
 {
+        int vi;
+        for (vi = 1; vi < argc; vi++)
+        {
+                if (strcmp(argv[vi], "--version") == 0)
+                {
+                        fprintf(stdout, "%s %s\n", "fpocket", M_FPOCKET_VERSION);
+                        return 0;
+                }
+        }
 
         s_fparams *params = get_fpocket_args(argc, argv);
 
@@ -80,6 +89,7 @@ int main(int argc, char *argv[])
                         {
                                 fprintf(stdout, "! Invalid pdb name given.\n");
                                 print_pocket_usage(stdout);
+                                m_flag_error();
                         }
                         else
                         {
@@ -100,7 +110,7 @@ int main(int argc, char *argv[])
                 print_number_of_objects_in_memory();
         free_all();
 
-        return 0;
+        return m_error_flagged() ? EXIT_FAILURE : EXIT_SUCCESS;
 }
 /**
    ## FUNCTION:
@@ -133,6 +143,7 @@ void process_pdb(char *pdbname, s_fparams *params)
         {
                 fprintf(stderr, "! Invalid length for the pdb file name. (Max: %d, Min 1)\n",
                         M_MAX_PDB_NAME_LEN);
+                m_flag_error();
                 return;
         }
 
@@ -153,7 +164,11 @@ void process_pdb(char *pdbname, s_fparams *params)
 
         if (params->topology_path[0] != 0)
         {
+#ifdef M_NO_MOLFILE
+                fprintf(stderr, "! This build ignores --topology_file; it needs the molfile plugins.\n");
+#else
                 read_topology(params->topology_path, pdb);
+#endif
         }
 
         if (pdb)
@@ -230,9 +245,13 @@ void process_pdb(char *pdbname, s_fparams *params)
 
 s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
-        s_pdb *pdb;
+        s_pdb *pdb = NULL;
         if (strstr(par->pdb_path, ".cif")) /*strstr finds the substring and here we search for the file extension we want */
+#ifdef M_NO_MOLFILE
+                fprintf(stderr, "! This build reads PDB only; mmCIF needs the molfile plugins.\n");
+#else
                 pdb = open_mmcif(fpath, NULL, keep_lig, par->model_number, par);
+#endif
         else if (strstr(par->pdb_path, ".pdb"))
                 pdb = rpdb_open(fpath, NULL, keep_lig, par->model_number, par);
 
@@ -244,7 +263,9 @@ void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int mod
 
         if (strstr(par->pdb_path, ".cif"))
         { /*strstr finds the substring and here we search for the file extension we want */
+#ifndef M_NO_MOLFILE
                 read_mmcif(pdb, NULL, keep_lig, par->model_number, par);
+#endif
         }
         else if (strstr(par->pdb_path, ".pdb"))
                 rpdb_read(pdb, NULL, keep_lig, par->model_number, par);
