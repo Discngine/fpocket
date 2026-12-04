@@ -76,13 +76,11 @@ jobs:
         UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
       run: python -m pytest -ra
 
-  # macOS on Apple silicon and on Intel. Not blocking for now: these builds
-  # have not been validated yet, and floating-point details may make some
-  # outputs differ from the Linux reference files.
+  # macOS on Apple silicon and on Intel. Outputs must match the Linux
+  # reference files exactly (the code is built with -ffp-contract=off).
   build-and-test-macos:
     name: macos-${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
-    continue-on-error: true
     timeout-minutes: 30
     strategy:
       fail-fast: false
