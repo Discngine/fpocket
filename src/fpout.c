@@ -83,6 +83,7 @@ void write_out_fpocket(c_lst_pockets *pockets, s_pdb *pdb, char *pdbname)
       if (status != 0)
       {
          fprintf(stderr, "! Cannot create the output directory %s: %s\n", out_path, strerror(errno));
+         m_flag_error();
          return;
       }
 
@@ -156,6 +157,7 @@ void write_out_fpocket_info_file(c_lst_pockets *pockets, char *output_file_name)
    if (f == NULL)
    {
       fprintf(stderr, "! Cannot write %s\n", output_file_name);
+      m_flag_error();
       return;
    }
    node_pocket *pcur = NULL;
@@ -275,6 +277,7 @@ void write_out_fpocket_info_json(c_lst_pockets *pockets, char *output_file_name,
    if (f == NULL)
    {
       fprintf(stderr, "! Cannot write %s\n", output_file_name);
+      m_flag_error();
       return;
    }
 
@@ -345,6 +348,7 @@ void write_out_fpocket_DB(c_lst_pockets *pockets, s_pdb *pdb, char *input_name) 
       if (status != 0)
       {
          fprintf(stderr, "! Cannot create the output directory %s: %s\n", out_path, strerror(errno));
+         m_flag_error();
          return;
       }
       // Writing full pdb

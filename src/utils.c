@@ -824,3 +824,19 @@ tab_str* str_split(const char *str, const int sep)
 	return ts ;
 
 }
+
+
+/* Set when a structure could not be processed (unreadable input, no
+   scratch or output directory...), so that the program can exit with a
+   non-zero status once every structure of the run has been handled. */
+static int ST_error_flagged = 0;
+
+void m_flag_error(void)
+{
+    ST_error_flagged = 1;
+}
+
+int m_error_flagged(void)
+{
+    return ST_error_flagged;
+}

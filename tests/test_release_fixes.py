@@ -63,8 +63,30 @@ def test_db_output_amino_acid_header_order(tmp_path):
 def test_unwritable_tmpdir_does_not_crash(tmp_path):
     env = dict(os.environ, TMPDIR=str(tmp_path / "does_not_exist"))
     result = run_fpocket(tmp_path, "1UYD.pdb", env=env)
-    assert result.returncode == 0, result.stderr  # no segmentation fault
+    assert result.returncode == 1, result.stderr  # an error, not a segmentation fault
     assert b"Cannot write scratch files" in result.stderr
+
+
+def test_unwritable_output_folder_fails(tmp_path):
+    shutil.copy(os.path.join(SAMPLE, "1UYD.pdb"), tmp_path)
+    os.chmod(tmp_path, 0o555)
+    try:
+        result = subprocess.run([FPOCKET, "-f", str(tmp_path / "1UYD.pdb")],
+                                capture_output=True, timeout=600)
+    finally:
+        os.chmod(tmp_path, 0o755)
+    assert result.returncode == 1
+    assert b"Cannot create the output directory" in result.stderr
+
+
+def test_missing_input_fails(tmp_path):
+    result = subprocess.run([FPOCKET, "-f", str(tmp_path / "missing.pdb")],
+                            capture_output=True, timeout=60)
+    assert result.returncode == 1
+
+
+def test_successful_run_exits_zero(tmp_path):
+    assert run_fpocket(tmp_path, "1UYD.pdb").returncode == 0
 
 
 @pytest.mark.parametrize("binary", [FPOCKET, MDPOCKET])

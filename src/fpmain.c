@@ -89,6 +89,7 @@ int main(int argc, char *argv[])
                         {
                                 fprintf(stdout, "! Invalid pdb name given.\n");
                                 print_pocket_usage(stdout);
+                                m_flag_error();
                         }
                         else
                         {
@@ -109,7 +110,7 @@ int main(int argc, char *argv[])
                 print_number_of_objects_in_memory();
         free_all();
 
-        return 0;
+        return m_error_flagged() ? EXIT_FAILURE : EXIT_SUCCESS;
 }
 /**
    ## FUNCTION:
@@ -142,6 +143,7 @@ void process_pdb(char *pdbname, s_fparams *params)
         {
                 fprintf(stderr, "! Invalid length for the pdb file name. (Max: %d, Min 1)\n",
                         M_MAX_PDB_NAME_LEN);
+                m_flag_error();
                 return;
         }
 

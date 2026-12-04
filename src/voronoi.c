@@ -115,6 +115,7 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
         if (!ftmp || !fvoro)
         {
             fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
+            m_flag_error();
             if (ftmp) fclose(ftmp);
             if (fvoro) fclose(fvoro);
             remove(tmpn1);
@@ -1265,6 +1266,7 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     if (!ftmp || !fvoro)
     {
         fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
+        m_flag_error();
         if (ftmp) fclose(ftmp);
         if (fvoro) fclose(fvoro);
         remove(tmpn1);

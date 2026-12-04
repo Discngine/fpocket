@@ -65,6 +65,9 @@ typedef struct tab_str
 int str_is_number(const char *str, const int sign) ;
 int str_is_float(const char *str, const int sign) ;
 void str_trim(char *str) ;
+
+void m_flag_error(void) ;
+int m_error_flagged(void) ;
 tab_str* str_split(const char *str, const int sep) ;
 
 short file_exists(const char * filename);
