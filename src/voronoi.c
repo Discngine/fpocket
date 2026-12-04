@@ -1267,6 +1267,8 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
         fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
         if (ftmp) fclose(ftmp);
         if (fvoro) fclose(fvoro);
+        remove(tmpn1);
+        remove(tmpn2);
         return (0.0);
     }
     /* Write the header for qvoronoi */
@@ -1288,11 +1290,19 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     ftmp = fopen(tmpn2, "r");
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, ftmp); /* Skip fir=st line */
-    // printf("cline : %s\n",cline);
-    status = fgets(cline, nchar_max, ftmp); /* Load 2nd line containing nbr of coors. */
+    if (ftmp)
+    {
+        status = fgets(cline, nchar_max, ftmp); /* Skip fir=st line */
+        // printf("cline : %s\n",cline);
+        if (status)
+            status = fgets(cline, nchar_max, ftmp); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status || int_status)
     {
+        if (ftmp)
+            fclose(ftmp);
+        remove(tmpn1);
+        remove(tmpn2);
         return (-1);
     }
     // printf("cline : %s\n",cline);
