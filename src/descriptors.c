@@ -417,7 +417,7 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
             }
 
             if(!desc->numResChain2) desc->numResChain2 = countResidues(all_atoms,all_natoms,curatom->chain);
-            strncpy(desc->nameChain2,curChainName,2);
+            snprintf(desc->nameChain2, sizeof(desc->nameChain2), "%s", curChainName);
 
             /*fprintf(stdout,":%s:",desc->ligTag);*/
             desc->hydrophobicity_score = desc->hydrophobicity_score/ (float) nb_res_ids ;
