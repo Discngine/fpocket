@@ -677,6 +677,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         }
     }
     int num_h_atoms = get_number_of_h_atoms(pdb);
+    pdb->natoms_h = num_h_atoms;
     pdb->avg_bfactor /= (iatoms - num_h_atoms);
     //        pdb->avg_bfactor=0.0;
 
