@@ -78,13 +78,19 @@ docker build -t fpocket/fpocket .
 
 #### Using the docker image
 
-This will build fpocket into your local fpocket/fpocket image. You can then run fpocket/mdpocket etc using: 
+You can then run fpocket/mdpocket etc. on files of your current directory using:
 
 ```bash
-docker run -v `pwd`:/workdir fpocket/fpocket fpocket -f /workdir/yourfile.pdb
+docker run --rm -v "$(pwd)":/workdir -w /workdir -u "$(id -u):$(id -g)" fpocket/fpocket fpocket -f yourfile.pdb
 ```
 
-Here you mount your current directory with your input files into the preconfigured `/workdir` in the docker container and then run fpocket on a file in that mounted folder. Make sure that the folder is writeable to others if you run it through docker.
+`-v` mounts your current directory as `/workdir` in the container, `-w` makes it the working directory, and `-u` runs fpocket with your own user and group IDs, so that fpocket can write its `yourfile_out` folder next to the input file and the results belong to you. Without `-u`, fpocket runs as an unprivileged `fpocket` user that usually cannot write to the mounted folder.
+
+To check which version the image contains:
+
+```bash
+docker run --rm fpocket/fpocket fpocket --version
+```
 
 ### Installing
 

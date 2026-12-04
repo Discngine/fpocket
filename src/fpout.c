@@ -82,6 +82,7 @@ void write_out_fpocket(c_lst_pockets *pockets, s_pdb *pdb, char *pdbname)
       status = m_mkdir_p(out_path);
       if (status != 0)
       {
+         fprintf(stderr, "! Cannot create the output directory %s: %s\n", out_path, strerror(errno));
          return;
       }
 
@@ -341,6 +342,11 @@ void write_out_fpocket_DB(c_lst_pockets *pockets, s_pdb *pdb, char *input_name) 
       else
          sprintf(out_path, "%s_out", pdb_code);
       int status = m_mkdir_p(out_path);
+      if (status != 0)
+      {
+         fprintf(stderr, "! Cannot create the output directory %s: %s\n", out_path, strerror(errno));
+         return;
+      }
       // Writing full pdb
       sprintf(pdb_out_path, "%s_out.pdb", out_path);
 
