@@ -45,6 +45,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 */
 int main(int argc, char *argv[])
 {
+        int vi;
+        for (vi = 1; vi < argc; vi++)
+        {
+                if (strcmp(argv[vi], "--version") == 0)
+                {
+                        fprintf(stdout, "%s %s\n", "mdpocket", M_FPOCKET_VERSION);
+                        return 0;
+                }
+        }
+
     s_mdparams *par = get_mdpocket_args(argc, argv) ;
 //    s_topology *topol=NULL;
 //    print_mdparams(par, stdout) ;

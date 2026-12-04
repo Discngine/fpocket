@@ -47,6 +47,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 int main(int argc, char *argv[])
 {
+        int vi;
+        for (vi = 1; vi < argc; vi++)
+        {
+                if (strcmp(argv[vi], "--version") == 0)
+                {
+                        fprintf(stdout, "%s %s\n", "fpocket", M_FPOCKET_VERSION);
+                        return 0;
+                }
+        }
 
         s_fparams *params = get_fpocket_args(argc, argv);
 
