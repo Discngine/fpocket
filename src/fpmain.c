@@ -88,7 +88,7 @@ int main(int argc, char *argv[])
                                 strcpy(params->pdb_path, params->pdb_lst[i]);
                                 /* default writing mode: the format of each input file */
                                 if (params->write_par[0] == 'd')
-                                        strcpy(write_mode, strstr(params->pdb_lst[i], ".cif") ? "m" : "p");
+                                        strcpy(write_mode, has_file_ext(params->pdb_lst[i], "cif") ? "m" : "p");
                                 process_pdb(params->pdb_lst[i], params);
                         }
                 }
@@ -255,13 +255,13 @@ void process_pdb(char *pdbname, s_fparams *params)
 s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
         s_pdb *pdb = NULL;
-        if (strstr(par->pdb_path, ".cif")) /*strstr finds the substring and here we search for the file extension we want */
+        if (has_file_ext(fpath, "cif")) /*the format is given by the extension of the file name*/
 #ifdef M_NO_MOLFILE
                 fprintf(stderr, "! This build reads PDB only; mmCIF needs the molfile plugins.\n");
 #else
                 pdb = open_mmcif(fpath, NULL, keep_lig, par->model_number, par);
 #endif
-        else if (strstr(par->pdb_path, ".pdb"))
+        else if (has_file_ext(fpath, "pdb"))
                 pdb = rpdb_open(fpath, NULL, keep_lig, par->model_number, par);
 
         return pdb;
@@ -270,12 +270,12 @@ s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int 
 void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
 
-        if (strstr(par->pdb_path, ".cif"))
-        { /*strstr finds the substring and here we search for the file extension we want */
+        if (has_file_ext(pdb->fname, "cif"))
+        { /*the format is given by the extension of the file name*/
 #ifndef M_NO_MOLFILE
                 read_mmcif(pdb, NULL, keep_lig, par->model_number, par);
 #endif
         }
-        else if (strstr(par->pdb_path, ".pdb"))
+        else if (has_file_ext(pdb->fname, "pdb"))
                 rpdb_read(pdb, NULL, keep_lig, par->model_number, par);
 }

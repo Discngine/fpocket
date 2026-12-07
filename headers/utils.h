@@ -67,6 +67,7 @@ int str_is_float(const char *str, const int sign) ;
 void str_trim(char *str) ;
 
 void m_flag_error(void) ;
+int has_file_ext(const char *path, const char *ext) ;
 int m_error_flagged(void) ;
 tab_str* str_split(const char *str, const int sep) ;
 
