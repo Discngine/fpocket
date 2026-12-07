@@ -148,7 +148,7 @@ void mdpocket_detect(s_mdparams *par) {
 
                     pockets = mdprocess_pdb(cpdb, par, i + 1); /*perform pocket detection*/
                     if (pockets) {
-                        if (i == 0) { /*TODO : this is a bit dangerous here*/
+                        if (!freqgrid) { /*first snapshot with pockets*/
                             freqgrid = init_md_grid(pockets, par); /*initialize the md grid, memory allocation*/
                             densgrid = init_md_grid(pockets, par);
                             refgrid = init_md_grid(pockets, par);
@@ -202,6 +202,11 @@ void mdpocket_detect(s_mdparams *par) {
                     return;
                 }
                 //                printf("Format of trajectory %s\n", par->traj_format);
+                if (!api) {
+                    fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
+                    m_flag_error();
+                    return;
+                }
                 h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
                 //print_number_of_objects_in_memory();
 
@@ -245,7 +250,7 @@ void mdpocket_detect(s_mdparams *par) {
                     fprintf(stdout, "<mdpocket> analysing snapshot %d", k);
                     pockets = mdprocess_pdb(topology_pdb, par, k); /*perform pocket detection*/
                     if (pockets) {
-                        if (k == 1) { /*TODO : this is a bit dangerous here*/
+                        if (!freqgrid) { /*first snapshot with pockets*/
                             freqgrid = init_md_grid(pockets, par); /*initialize the md grid, memory allocation*/
                             densgrid = init_md_grid(pockets, par);
                             refgrid = init_md_grid(pockets, par);
@@ -275,6 +280,17 @@ void mdpocket_detect(s_mdparams *par) {
                     api->close_file_read(h_in);
                 }
                 n_snapshots = k;
+            }
+            if (!freqgrid) {
+                fprintf(stderr, "! No pocket found in any snapshot, no grid written.\n");
+                m_flag_error();
+                fclose(fout1);
+                fclose(fout2);
+                fclose(fout3);
+                fclose(fout4);
+                fclose(fout5);
+                fclose(timef);
+                return;
             }
             freqgrid->n_snapshots = n_snapshots;
             densgrid->n_snapshots = n_snapshots;
@@ -373,6 +389,12 @@ void mdpocket_characterize(s_mdparams *par) {
     c_lst_pockets *pockets = NULL; /*handle for the pockets found in one snapshots*/
     //  c_lst_pockets *mdpockets=c_lst_pockets_alloc();     /*handle for one pocket per snapshot in a chained list*/
     s_pdb *wantedpocket = rpdb_open(par->fwantedpocket, NULL, M_DONT_KEEP_LIG, 0,params); /*open in the reference pocket (grid points)*/
+    if (!wantedpocket) {
+        fprintf(stderr, "! The selected pocket file '%s' could not be read.\n", par->fwantedpocket);
+        m_flag_error();
+        fclose(null);
+        return;
+    }
     rpdb_read(wantedpocket, NULL, M_DONT_KEEP_LIG, 0,params); /*read this pocket*/
 
     s_pdb *cpdb = NULL; /*pdb handle for the current snapshot structure*/
@@ -499,6 +521,11 @@ void mdpocket_characterize(s_mdparams *par) {
             }
             fprintf(stdout, "Format of trajectory %s %s %d\n", par->traj_format, par->f_traj, inatoms);
             fflush(stdout);
+            if (!api) {
+                fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
+                m_flag_error();
+                return;
+            }
             h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
 
             fflush(stdout);
