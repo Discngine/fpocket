@@ -197,9 +197,9 @@ void write_pocket_mmcif_DB(const char out[], s_pocket *pocket, s_pdb *pdb) {
     remove_ext(tmp);
     remove_path(tmp);
     FILE *f = fopen(out, "w");
-    fprintf(f,"data_%s\n# \n",tmp);
-    fprintf(f,"%s",atomSiteHeader);/*print the header*/
     if (f && pocket) {
+        fprintf(f,"data_%s\n# \n",tmp);
+        fprintf(f,"%s",atomSiteHeader);/*print the header*/
         // First get the list of atoms
         tab_vert = (s_vvertice **) my_malloc(pocket->v_lst->n_vertices * sizeof (s_vvertice*));
 
@@ -224,8 +224,12 @@ void write_pocket_mmcif_DB(const char out[], s_pocket *pocket, s_pdb *pdb) {
         fprintf(f, "#\n");
         fclose(f);
     } else {
+        m_flag_error();
         if (!f) fprintf(stderr, "! The file %s could not be opened!\n", out);
-        else fprintf(stderr, "! Invalid pocket to write in write_pocket_pqr !\n");
+        else {
+            fprintf(stderr, "! Invalid pocket to write in write_pocket_pqr !\n");
+            fclose(f);
+        }
     }
 
     my_free(atms);
@@ -312,9 +316,9 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
     remove_path(tmp);
 
     FILE *f = fopen(out, "w");
-    fprintf(f,"data_%s\n# \n",tmp);
-    fprintf(f,"%s",atomSiteHeader);/*print the header*/
     if (f) {
+        fprintf(f,"data_%s\n# \n",tmp);
+        fprintf(f,"%s",atomSiteHeader);/*print the header*/
         if (pdb) {
             if (pdb->latoms) write_mmcif_atoms(f, pdb->latoms, pdb->natoms);
             i = last_atom_id(pdb); /* _atom_site.id must be unique */
@@ -347,6 +351,7 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
       fclose(f);
     } else {
         fprintf(stderr, "! The file %s could not be opened!\n", out);
+        m_flag_error();
     }
 
 

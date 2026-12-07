@@ -95,13 +95,23 @@ void calculate_pocket_energy_grids(c_lst_pockets *pockets, s_fparams *params, s_
 
         snprintf(final_path, sizeof(final_path), "%s/pockets/pocket_%d_vdw.dx", out_path, pocket_number);
         f_vdw = fopen(final_path, "w");
-        write_grid(pocket_vdw_grid, f_vdw);
-        fclose(f_vdw);
+        if (f_vdw) {
+            write_grid(pocket_vdw_grid, f_vdw);
+            fclose(f_vdw);
+        } else {
+            fprintf(stderr, "! The file %s could not be opened!\n", final_path);
+            m_flag_error();
+        }
 
         snprintf(final_path, sizeof(final_path), "%s/pockets/pocket_%d_elec.dx", out_path, pocket_number);
         f_elec = fopen(final_path, "w");
-        write_grid(pocket_elec_grid, f_elec);
-        fclose(f_elec);
+        if (f_elec) {
+            write_grid(pocket_elec_grid, f_elec);
+            fclose(f_elec);
+        } else {
+            fprintf(stderr, "! The file %s could not be opened!\n", final_path);
+            m_flag_error();
+        }
         cur_node_pocket = cur_node_pocket->next;
         pocket_number++;
     }
@@ -388,9 +398,10 @@ s_grid * init_pocket_grid(s_pocket * p) {
 
     g->resolution = G_GRID_RESOLUTION;
 
-    g->nx = 1 + (int) (xmax - xmin) / (g->resolution);
-    g->ny = 1 + (int) (ymax - ymin) / (g->resolution);
-    g->nz = 1 + (int) (zmax - zmin) / (g->resolution);
+    /* Divide before truncating: the grid has to span the whole extent */
+    g->nx = 1 + (int) ((xmax - xmin) / g->resolution);
+    g->ny = 1 + (int) ((ymax - ymin) / g->resolution);
+    g->nz = 1 + (int) ((zmax - zmin) / g->resolution);
 
     
     g->gridvalues = (float ***) malloc(sizeof (float **) * g->nx);
@@ -438,11 +449,11 @@ s_min_max_pocket * float_get_min_max_from_pocket(s_pocket * pocket) {
         while (cur_vert) { /*loop over all vertices*/
             /*store the positions and radius of the vertices*/
             if (minx > cur_vert->vertice->x - cur_vert->vertice->ray) minx = cur_vert->vertice->x - cur_vert->vertice->ray;
-            else if (maxx < cur_vert->vertice->x + cur_vert->vertice->ray)maxx = cur_vert->vertice->x + cur_vert->vertice->ray;
+            if (maxx < cur_vert->vertice->x + cur_vert->vertice->ray)maxx = cur_vert->vertice->x + cur_vert->vertice->ray;
             if (miny > cur_vert->vertice->y - cur_vert->vertice->ray) miny = cur_vert->vertice->y - cur_vert->vertice->ray;
-            else if (maxy < cur_vert->vertice->y + cur_vert->vertice->ray)maxy = cur_vert->vertice->y + cur_vert->vertice->ray;
+            if (maxy < cur_vert->vertice->y + cur_vert->vertice->ray)maxy = cur_vert->vertice->y + cur_vert->vertice->ray;
             if (minz > cur_vert->vertice->z - cur_vert->vertice->ray) minz = cur_vert->vertice->z - cur_vert->vertice->ray;
-            else if (maxz < cur_vert->vertice->z + cur_vert->vertice->ray)maxz = cur_vert->vertice->z + cur_vert->vertice->ray;
+            if (maxz < cur_vert->vertice->z + cur_vert->vertice->ray)maxz = cur_vert->vertice->z + cur_vert->vertice->ray;
             cur_vert = cur_vert->next;
         }
         s_min_max_pocket *r = (s_min_max_pocket *) my_malloc(sizeof (s_min_max_pocket));
