@@ -440,6 +440,13 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             int nn = 0;
             while (pt != NULL)
             {
+                if (nn >= M_MAX_CHAINS_DELETE)
+                {
+                    fprintf(stderr, "! Too many chains given to -%c: at most %d chains are supported.\n", M_PAR_CHAIN_AS_LIGAND, M_MAX_CHAINS_DELETE);
+                    m_flag_error();
+                    free_fparams(par);
+                    return NULL;
+                }
                 par->chain_as_ligand[nn] = (char *)malloc((M_MAX_CHAIN_NAME_LENGTH + 1) * sizeof(char));
                 strncpy(par->chain_as_ligand[nn], pt, M_MAX_CHAIN_NAME_LENGTH);
                 par->chain_as_ligand[nn][M_MAX_CHAIN_NAME_LENGTH]='\0';
@@ -456,6 +463,13 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             int n = 0;
             while (pt != NULL)
             {
+                if (n >= M_MAX_CHAINS_DELETE)
+                {
+                    fprintf(stderr, "! Too many chains given to -%c: at most %d chains are supported.\n", M_PAR_DROP_CHAINS, M_MAX_CHAINS_DELETE);
+                    m_flag_error();
+                    free_fparams(par);
+                    return NULL;
+                }
                 par->chain_delete[n] = (char *)malloc((M_MAX_CHAIN_NAME_LENGTH + 1) * sizeof(char));
                 strncpy(par->chain_delete[n], pt, M_MAX_CHAIN_NAME_LENGTH);
                 par->chain_delete[n][M_MAX_CHAIN_NAME_LENGTH]='\0';
@@ -475,6 +489,13 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             int nk = 0;
             while (pt != NULL)
             {
+                if (nk >= M_MAX_CHAINS_DELETE)
+                {
+                    fprintf(stderr, "! Too many chains given to -%c: at most %d chains are supported.\n", M_PAR_KEEP_CHAINS, M_MAX_CHAINS_DELETE);
+                    m_flag_error();
+                    free_fparams(par);
+                    return NULL;
+                }
                 
                 par->chain_delete[nk] = (char *)malloc((M_MAX_CHAIN_NAME_LENGTH + 1) * sizeof(char));
                 strncpy(par->chain_delete[nk], pt, M_MAX_CHAIN_NAME_LENGTH);
