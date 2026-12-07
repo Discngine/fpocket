@@ -300,6 +300,10 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
     char *prt,
         ctmp;
 
+    /* The end of line is not part of the record */
+    while (rlen > 0 && (pdb_line[rlen - 1] == '\n' || pdb_line[rlen - 1] == '\r'))
+        pdb_line[--rlen] = '\0';
+
     /* Record type */
     strncpy(type, pdb_line, 6);
 
@@ -345,8 +349,9 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
         strncpy(symbol, pdb_line + 76, 2);
         symbol[2] = '\0';
         str_trim(symbol); /* remove spaces */
-        if (strlen(symbol) < 1)
+        if (is_valid_element(symbol, 1) == -1)
         {
+            /* empty, or not an element symbol */
             guess_element(name, symbol, res_name);
             *guess_flag += 1;
         }
