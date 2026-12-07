@@ -1467,7 +1467,7 @@ void DEPR_write_pdb_vert(FILE *f, s_vvertice *v)
 void write_pdb_vert(FILE *f, s_vvertice *v, int i)
 {
     if(v->electrostatic_energy!=0.0){
-        if (v->electrostatic_energy <= -0.05)
+        if (v->electrostatic_energy >= 0.05) /* same test as write_pqr_vert */
         {
             write_pdb_atom_line(f, "HETATM", i, " POL",
                                 ' ', "ACC", "O", v->resid, ' ',
@@ -1478,7 +1478,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
                                 v->x, v->y, v->z, 0.0, 0.0, 0,
                                 "Ve", -1, 0.0);*/
         }
-        else if (v->electrostatic_energy >= 0.05)
+        else if (v->electrostatic_energy <= -0.05)
         {
             write_pdb_atom_line(f, "HETATM", i, " POL", ' ', "DON", "N",
                                 v->resid, ' ', v->x, v->y, v->z, 0.0, 0.0, 0,
@@ -1506,7 +1506,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
                                 "Ve", -1, 0.0);
 
         else
-            write_pdb_atom_line(f, "HETATM", v->id, " POL", ' ', "STP", "C",
+            write_pdb_atom_line(f, "HETATM", i, " POL", ' ', "STP", "C",
                                 v->resid, ' ', v->x, v->y, v->z, 0.0, 0.0, 0,
                                 "Ve", -1, 0.0);
     }
@@ -1515,7 +1515,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
 
 void write_mmcif_vert(FILE *f, s_vvertice *v, int i)
 {
-    if (v->electrostatic_energy <= -0.05)
+    if (v->electrostatic_energy >= 0.05) /* same test as write_pqr_vert */
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "POL",
@@ -1523,17 +1523,23 @@ void write_mmcif_vert(FILE *f, s_vvertice *v, int i)
                               v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }
-    else if (v->electrostatic_energy >= 0.05)
+    else if (v->electrostatic_energy <= -0.05)
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "POL", '.', "DON", "N",
                               v->resid, "N",v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }
-    else
+    else if (v->type == M_APOLAR_AS)
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "APOL", '.', "STP", "C",
+                              v->resid, "C", v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
+                              "V", -1, 0.0);
+    }
+    else
+    {
+        write_mmcif_atom_line(f, "HETATM", i, "POL", '.', "STP", "C",
                               v->resid, "C", v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }
