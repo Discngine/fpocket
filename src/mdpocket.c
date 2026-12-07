@@ -178,7 +178,8 @@ void mdpocket_detect(s_mdparams *par) {
 
                 b = clock(); /*init starting time for this snapshot*/
                 //                                topology_pdb=rpdb_open(par->fpar->pdb_path, NULL, M_DONT_KEEP_LIG);
-                topology_pdb = open_pdb_file(par->fpar->pdb_path,par);
+                /*same ligand flag as in rpdb_read below: the trajectory holds every atom*/
+                topology_pdb = rpdb_open(par->fpar->pdb_path, NULL, M_KEEP_LIG, 0, par->fpar);
                 //                fprintf(stdout, "topology pdb : %p\n", topology_pdb);
                 //                fflush(stdout);
 
@@ -501,7 +502,7 @@ void mdpocket_characterize(s_mdparams *par) {
             }
         } else {
 
-            topology_pdb = open_pdb_file(par->fpar->pdb_path,par); /*open the snapshot*/
+            topology_pdb = rpdb_open(par->fpar->pdb_path, NULL, M_KEEP_LIG, 0, params); /*open the snapshot, same ligand flag as in rpdb_read*/
             rpdb_read(topology_pdb, NULL, M_KEEP_LIG, 0,params);
 
 
