@@ -115,6 +115,8 @@ typedef struct s_min_max_coords
 
 s_pdb* rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_number,s_fparams *params) ;
 void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number,s_fparams *params) ;
+s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par);
+void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number, s_fparams *par);
 
 void rpdb_extract_atm_resname(char *pdb_line, char *res_name) ;
 int rpdb_extract_atm_resumber(char *pdb_line);

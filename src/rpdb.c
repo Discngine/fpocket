@@ -1,5 +1,6 @@
 
 #include "../headers/rpdb.h"
+#include "../headers/read_mmcif.h"
 /*
  * Copyright <2012> <Vincent Le Guilloux,Peter Schmidtke, Pierre Tuffery>
  * Copyright <2013-2018> <Peter Schmidtke, Vincent Le Guilloux>
@@ -1593,4 +1594,42 @@ int is_ligand(char *chains_selected[20], char *current_line_chain, unsigned shor
         }
     }
     return is_a_ligand;
+}
+
+
+/**
+   ## FUNCTION:
+        open_file_format, read_file_format
+
+   ## SPECIFICATION:
+        Open / read a structure with the reader of its format (PDB or mmCIF).
+        Shared by fpocket, dpocket and tpocket. The format is the one of
+        par->pdb_path, which the caller sets to the file being read.
+ */
+s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
+{
+        s_pdb *pdb = NULL;
+        if (has_file_ext(fpath, "cif")) /*the format is given by the extension of the file name*/
+#ifdef M_NO_MOLFILE
+                fprintf(stderr, "! This build reads PDB only; mmCIF needs the molfile plugins.\n");
+#else
+                pdb = open_mmcif(fpath, ligan, keep_lig, par->model_number, par);
+#endif
+        else if (has_file_ext(fpath, "pdb"))
+                pdb = rpdb_open(fpath, ligan, keep_lig, par->model_number, par);
+
+        return pdb;
+}
+
+void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
+{
+
+        if (has_file_ext(pdb->fname, "cif"))
+        { /*the format is given by the extension of the file name*/
+#ifndef M_NO_MOLFILE
+                read_mmcif(pdb, ligan, keep_lig, par->model_number, par);
+#endif
+        }
+        else if (has_file_ext(pdb->fname, "pdb"))
+                rpdb_read(pdb, ligan, keep_lig, par->model_number, par);
 }
