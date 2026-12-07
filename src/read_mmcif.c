@@ -52,12 +52,19 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
 
     pdb->fpdb = fopen_pdb_check_case(fpath, "r"); /*just so free pdb doesnt crash*/
 
+    if (!pdb->fpdb)
+    {
+        my_free(pdb);
+        fprintf(stderr, "! File %s does not exist\n", fpath);
+        return NULL;
+    }
+
     /***************************************************************/
 
     molfile_pdbxplugin_init();
     molfile_pdbxplugin_register(NULL, register_cb);
     const char *filetype = "cif";
-    int inatoms; /*number of atoms in the  file determined by molfile api*/
+    int inatoms = 0; /*number of atoms in the  file determined by molfile api*/
     // printf("%s | %s |%d", fpath, filetype, inatoms);
     // printf("\n");
     void *h_in;
@@ -69,7 +76,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     int j;
     int k;
     h_in = api->open_file_read(fpath, filetype, &inatoms);
-    if(inatoms==0){
+    if(!h_in || inatoms<=0){
         fprintf(stderr, "! Structure reading failed or file is empty!\n");
         exit( EXIT_FAILURE );
     }
@@ -201,6 +208,10 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     if (natoms == 0)
     {
         fprintf(stderr, "! File '%s' contains no atoms...\n", fpath);
+        api->close_file_read(h_in);
+        free(at_in);
+        free(ts_in.coords);
+        fclose(pdb->fpdb);
         my_free(pdb);
 
         return NULL;
@@ -226,6 +237,8 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     strcpy(pdb->fname, fpath);
 
     api->close_file_read(h_in);
+    free(at_in);
+    free(ts_in.coords);
     return pdb;
 }
 
@@ -259,7 +272,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     molfile_pdbxplugin_init();
     molfile_pdbxplugin_register(NULL, register_cb);
     const char *filetype = "cif";
-    int inatoms; /*number of atoms in the  file determined by molfile api*/
+    int inatoms = 0; /*number of atoms in the  file determined by molfile api*/
 
     void *h_in;
     molfile_timestep_t ts_in;
@@ -271,6 +284,11 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     int k;
 
     h_in = api->open_file_read(pdb->fname, filetype, &inatoms);
+    if (!h_in || inatoms <= 0)
+    {
+        fprintf(stderr, "! Structure reading failed or file is empty!\n");
+        exit(EXIT_FAILURE);
+    }
     at_in = (molfile_atom_t *)calloc(inatoms, sizeof(molfile_atom_t));
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, &optflags, at_in);
@@ -707,6 +725,8 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     }
     // write_files(at_in,ts_in,inatoms,0,filetype);
     api->close_file_read(h_in);
+    free(at_in);
+    free(ts_in.coords);
 }
 
 void print_molfile_atom_t(molfile_atom_t *at_in, molfile_timestep_t ts_in, int inatoms)

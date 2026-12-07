@@ -705,21 +705,23 @@ FILE* fopen_pdb_check_case(char *name, const char *mode)
 {
 	FILE *f = fopen(name, mode) ;
 	if(!f) {
-		int len = strlen(name) ;
-		name[len-5] = toupper(name[len-5]);
-		name[len-6] = toupper(name[len-6]);
-		name[len-7] = toupper(name[len-7]);
-		name[len-8] = toupper(name[len-8]);
+		int i, len = strlen(name) ;
+		char *buf = NULL ;
+		/* Too short to hold a 4 letter code and an extension: nothing to try */
+		if(len < 8) return NULL ;
 
-		f = fopen(name, mode) ;
+		/* Work on a copy, so that the name is left as given if nothing opens */
+		buf = (char *) my_malloc((len + 1) * sizeof(char)) ;
+		strcpy(buf, name) ;
+		for(i = 5 ; i <= 8 ; i++) buf[len-i] = toupper((unsigned char) buf[len-i]) ;
+
+		f = fopen(buf, mode) ;
 		if(!f) {
-			name[len-5] = tolower(name[len-5]);
-			name[len-6] = tolower(name[len-6]);
-			name[len-7] = tolower(name[len-7]);
-			name[len-8] = tolower(name[len-8]);
-			f = fopen(name, mode) ;
-			
+			for(i = 5 ; i <= 8 ; i++) buf[len-i] = tolower((unsigned char) buf[len-i]) ;
+			f = fopen(buf, mode) ;
 		}
+		if(f) strcpy(name, buf) ;
+		my_free(buf) ;
 	}
 
 	return f ;
