@@ -78,9 +78,6 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     char tmpn2[250] = "";
 
     const char *env = m_tmpdir();
-    pid_t pid = getpid();
-    sprintf(tmpn1, "%s/qvoro_in_fpocket_%d.dat", env, pid);
-    sprintf(tmpn2, "%s/qvoro_out_fpocket_%d.dat", env, pid);
 
     srand(time(NULL));
 
@@ -110,16 +107,16 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
     for (j = 0; j < M_N_REPLICAS; j++)
     {
-        FILE *ftmp = fopen(tmpn2, "w");
-        FILE *fvoro = fopen(tmpn1, "w+");
+        FILE *ftmp = m_scratch_file(tmpn2, sizeof(tmpn2), "qvoro_out_fpocket", "w");
+        FILE *fvoro = m_scratch_file(tmpn1, sizeof(tmpn1), "qvoro_in_fpocket", "w+");
         if (!ftmp || !fvoro)
         {
             fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
             m_flag_error();
             if (ftmp) fclose(ftmp);
             if (fvoro) fclose(fvoro);
-            remove(tmpn1);
-            remove(tmpn2);
+            if (tmpn1[0]) remove(tmpn1);
+            if (tmpn2[0]) remove(tmpn2);
             free_vert_lst(lvvert);
             return NULL;
         }
@@ -167,6 +164,8 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
         //        printf("nverts : %d\n", lvvert->nvert);
         fclose(fvoro);
         fclose(ftmp);
+        remove(tmpn1); /* each replica has its own scratch files */
+        remove(tmpn2);
         // else {
         //     my_free(lvvert) ;
         //    lvvert = NULL ;
@@ -184,9 +183,6 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     //    lvvert->pvertices = (s_vvertice **) my_realloc((void *) lvvert->pvertices, sizeof (s_vvertice *) * lvvert->nvert);
 
     //    lvvert->vertices = (s_vvertice *) my_realloc((void *) lvvert->vertices, sizeof (s_vvertice) * (lvvert->nvert));
-
-    remove(tmpn1);
-    remove(tmpn2);
 
     /*        FILE *tmp=open("test.xyz","w+");
             ffprintf()
@@ -412,12 +408,24 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
 
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, f);    /* Skip fir=st line */
-    status = fgets(cline, nchar_max, f);    /* Load 2nd line containing nbr of coors. */
-    status = fgets(nbline, nchar_max, fNb); /* Skip first line */
-    status = fgets(nbline, nchar_max, fNb); /* Load 2nd line containing nbr of coors. */
+    if (f && fNb)
+    {
+        status = fgets(cline, nchar_max, f);    /* Skip fir=st line */
+        if (status)
+            status = fgets(cline, nchar_max, f);    /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb); /* Skip first line */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status)
     {
+        /* The qhull output could not be read or is too short */
+        if (f)
+            fclose(f);
+        if (fNb)
+            fclose(fNb);
+        my_free(s_nvert);
         return;
     }
     // status = fgets(vNbline, nchar_max, fvNb) ; /* Skip first line */
@@ -590,14 +598,31 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
 
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, f);      /* Skip fir=st line */
-    status = fgets(cline, nchar_max, f);      /* Load 2nd line containing nbr of coors. */
-    status = fgets(nbline, nchar_max, fNb);   /* Skip first line */
-    status = fgets(nbline, nchar_max, fNb);   /* Load 2nd line containing nbr of coors. */
-    status = fgets(vNbline, nchar_max, fvNb); /* Skip first line */
-    status = fgets(vNbline, nchar_max, fvNb); /* Load 2nd line containing nbr of coors. */
+    if (f && fNb && fvNb)
+    {
+        status = fgets(cline, nchar_max, f);      /* Skip fir=st line */
+        if (status)
+            status = fgets(cline, nchar_max, f);      /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb);   /* Skip first line */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb);   /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(vNbline, nchar_max, fvNb); /* Skip first line */
+        if (status)
+            status = fgets(vNbline, nchar_max, fvNb); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status)
     {
+        /* The qhull output could not be read or is too short */
+        if (f)
+            fclose(f);
+        if (fNb)
+            fclose(fNb);
+        if (fvNb)
+            fclose(fvNb);
+        my_free(s_nvert);
+        my_free(tmpv);
         return;
     }
     int nverttmp = 0;
@@ -1252,25 +1277,22 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     s_vvertice *vcur = NULL;
     char tmpn1[250] = "";
     char tmpn2[250] = "";
-    pid_t pid = getpid();
     int nchar_max = 255;
     char cline[nchar_max];
     if (nvert < 10)
         return (0.0);
 
     const char *env = m_tmpdir();
-    sprintf(tmpn1, "%s/qhull_in_fpocket_%d.dat", env, pid);
-    sprintf(tmpn2, "%s/qhull_out_fpocket_%d.dat", env, pid);
-    FILE *ftmp = fopen(tmpn2, "w");
-    FILE *fvoro = fopen(tmpn1, "w+");
+    FILE *ftmp = m_scratch_file(tmpn2, sizeof(tmpn2), "qhull_out_fpocket", "w");
+    FILE *fvoro = m_scratch_file(tmpn1, sizeof(tmpn1), "qhull_in_fpocket", "w+");
     if (!ftmp || !fvoro)
     {
         fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
         m_flag_error();
         if (ftmp) fclose(ftmp);
         if (fvoro) fclose(fvoro);
-        remove(tmpn1);
-        remove(tmpn2);
+        if (tmpn1[0]) remove(tmpn1);
+        if (tmpn2[0]) remove(tmpn2);
         return (0.0);
     }
     /* Write the header for qvoronoi */
