@@ -332,7 +332,7 @@ void project_grid_on_atoms(s_mdgrid *g, s_pdb *pdb) {
             ix++;
         }
         /*transform the density to something more contrasted for the bfactor column*/
-        ca->bfactor = log(1 + density / (ngridpoints1D) / (float) g->n_snapshots);
+        ca->bfactor = log(1 + density / (ngridpoints1D)); /*the grid is already normalized by the number of snapshots*/
     }
 }
 
