@@ -235,14 +235,18 @@ int add_list_data(char *str_list_file, s_tparams *par)
 	char buf[M_MAX_PDB_NAME_LEN*2 + 6],
 		 apobuf[M_MAX_PDB_NAME_LEN],
 		 complexbuf[M_MAX_PDB_NAME_LEN],
-		 ligbuf[5];
+		 ligbuf[6];
 
 	/* Loading data. */
 	f = fopen(str_list_file, "r") ;
 	if(f) {
 		while(fgets(buf, 210, f)) {
 			//n = par->nfiles ;
-			status = sscanf(buf, "%s\t%s\t%s", apobuf, complexbuf, ligbuf) ;
+			status = sscanf(buf, "%s\t%s\t%5s", apobuf, complexbuf, ligbuf) ;
+			if(status == 3 && strlen(ligbuf) > 4) {
+				fprintf(stderr, "! Skipping '%s': the ligand code is longer than 4 characters.\n", complexbuf) ;
+				continue ;
+			}
 /* peter : why is this here?			if(strlen(ligbuf) == 1) {
 				ligbuf [2] = ligbuf[0] ;
 				ligbuf [0] = ' ' ;

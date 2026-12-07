@@ -187,7 +187,7 @@ void desc_pocket(char fcomplexe[], const char ligname[], s_dparams *par,
 	s_pdb *pdb_cplx_nl = rpdb_open(fcomplexe, ligname, M_DONT_KEEP_LIG, 0,par->fpar) ;
 	
 	if(! pdb_cplx_l || !pdb_cplx_nl || pdb_cplx_l->natm_lig <= 0) {
-		if(pdb_cplx_l->natm_lig <= 0) {
+		if(pdb_cplx_l && pdb_cplx_nl && pdb_cplx_l->natm_lig <= 0) {
 			fprintf(stdout, "ERROR - No ligand %s found in %s.\n", ligname, fcomplexe) ;
 
 		}
