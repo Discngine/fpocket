@@ -218,8 +218,10 @@ void mdpocket_detect(s_mdparams *par) {
 
                 if (inatoms != topology_pdb->natoms) {
                     if (strncmp(par->traj_format, "crd", 3)) {
-                        fprintf(stderr, "Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
-
+                        fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
+                        m_flag_error();
+                        api->close_file_read(h_in);
+                        return;
                     } else {
                         fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");
                         inatoms = topology_pdb->natoms;
@@ -539,8 +541,10 @@ void mdpocket_characterize(s_mdparams *par) {
 
             if (inatoms != topology_pdb->natoms) {
                 if (strncmp(par->traj_format, "crd", 3)) {
-                    fprintf(stderr, "Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
-
+                    fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
+                    m_flag_error();
+                    api->close_file_read(h_in);
+                    return;
                 } else {
                     fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");
                     inatoms = topology_pdb->natoms;
