@@ -38,6 +38,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #define M_MAX_CUSTOM_POCKET_LEN 8000 /** maximum length for a custom pocket string*/
 #define M_SIGN 1
 #define M_NO_SIGN 0
+#define M_RAND_SEED 1 /**< Fixed seed of the random generator: Monte Carlo volumes are reproducible */
 
 
 #ifdef MD_USE_GSL	/* GSL */
@@ -88,6 +89,7 @@ void extract_ext(char *str, char *dest) ;
 void extract_path(char *str, char *dest) ;
 
 void start_rand_generator(void) ;
+void reset_rand_generator(void) ;
 float rand_uniform(float min, float max) ;
 
 FILE* fopen_pdb_check_case(char *name, const char *mode)  ;

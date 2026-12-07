@@ -78,7 +78,7 @@ void start_rand_generator(void)
 			gsl_rng_free(ST_r);
 		}
 
-		gsl_rng_default_seed = time(NULL);
+		gsl_rng_default_seed = M_RAND_SEED;
 
 		const gsl_rng_type *T = M_GEN_MTWISTER ;
 		ST_r = gsl_rng_alloc(T);
@@ -87,13 +87,35 @@ void start_rand_generator(void)
 	#else				/* /GSL */
 
 /* 		fprintf(stdout, "> Standard C generator used\n"); */
-		srand((int)time(NULL));
+		srand(M_RAND_SEED);
 
 	#endif
 		ST_is_rand_init = 1 ;
 	}
 }
 
+
+/**
+   ## FONCTION: 
+	reset_rand_generator
+  
+   ## SPECIFICATION: 
+	Seed the generator again with the fixed seed M_RAND_SEED, so that what
+	follows draws the same random numbers whatever was drawn before (the
+	Monte Carlo volumes of a structure are the same from run to run, alone
+	or in a list of structures).
+  
+   ## PARAMETRES:
+  
+   ## RETURN: 
+	void
+  
+*/
+void reset_rand_generator(void) 
+{
+	ST_is_rand_init = 0 ;
+	start_rand_generator() ;
+}
 
 /**
    ## FONCTION: 

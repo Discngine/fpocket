@@ -82,7 +82,9 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     sprintf(tmpn1, "%s/qvoro_in_fpocket_%d.dat", env, pid);
     sprintf(tmpn2, "%s/qvoro_out_fpocket_%d.dat", env, pid);
 
-    srand(time(NULL));
+    /* Same random numbers for every structure and every run, so that the
+     * Monte Carlo volumes are reproducible. */
+    reset_rand_generator();
 
     lvvert = (s_lst_vvertice *)my_malloc(sizeof(s_lst_vvertice));
     lvvert->h_tr = NULL;
@@ -1193,29 +1195,29 @@ float get_verts_volume_ptr(s_vvertice **verts, int nvert, int niter, float corre
 
         if (i == 0)
         {
-            xmin = vcur->x - vcur->ray + correct;
+            xmin = vcur->x - (vcur->ray + correct);
             xmax = vcur->x + vcur->ray + correct;
-            ymin = vcur->y - vcur->ray + correct;
+            ymin = vcur->y - (vcur->ray + correct);
             ymax = vcur->y + vcur->ray + correct;
-            zmin = vcur->z - vcur->ray + correct;
+            zmin = vcur->z - (vcur->ray + correct);
             zmax = vcur->z + vcur->ray + correct;
         }
         else
         {
             /* Update the minimum and maximum extreme point */
-            if (xmin > (xtmp = vcur->x - vcur->ray + correct))
+            if (xmin > (xtmp = vcur->x - (vcur->ray + correct)))
                 xmin = xtmp;
-            else if (xmax < (xtmp = vcur->x + vcur->ray + correct))
+            if (xmax < (xtmp = vcur->x + vcur->ray + correct))
                 xmax = xtmp;
 
-            if (ymin > (ytmp = vcur->y - vcur->ray + correct))
+            if (ymin > (ytmp = vcur->y - (vcur->ray + correct)))
                 ymin = ytmp;
-            else if (ymax < (ytmp = vcur->y + vcur->ray + correct))
+            if (ymax < (ytmp = vcur->y + vcur->ray + correct))
                 ymax = ytmp;
 
-            if (zmin > (ztmp = vcur->z - vcur->ray + correct))
+            if (zmin > (ztmp = vcur->z - (vcur->ray + correct)))
                 zmin = ztmp;
-            else if (zmax < (ztmp = vcur->z + vcur->ray + correct))
+            if (zmax < (ztmp = vcur->z + vcur->ray + correct))
                 zmax = ztmp;
         }
     }
