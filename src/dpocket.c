@@ -250,7 +250,7 @@ void desc_pocket(char fcomplexe[], const char ligname[], s_dparams *par,
 	while(cur) {
 		/* Get the natomic overlap */
 		patoms = get_vert_contacted_atms(cur->pocket->v_lst, &nbpa) ;
-		ovlp = atm_corsp(interface, nai, patoms, nbpa) ;
+		ovlp = atm_corsp_same_struct(interface, nai, patoms, nbpa) ;
 
 		/* Get the smallest distance of the ligand to the pocket
 		   (PocketPicker criteria) */
