@@ -5,7 +5,7 @@ Pocket 1 :
 	Total SASA : 	3.373
 	Polar SASA : 	2.165
 	Apolar SASA : 	1.208
-	Volume : 	249.228
+	Volume : 	252.262
 	Mean local hydrophobic density : 	29.000
 	Mean alpha sphere radius :	3.834
 	Mean alp. sph. solvent access : 	0.459
@@ -26,7 +26,7 @@ Pocket 2 :
 	Total SASA : 	4.558
 	Polar SASA : 	2.143
 	Apolar SASA : 	2.415
-	Volume : 	239.551
+	Volume : 	239.192
 	Mean local hydrophobic density : 	31.000
 	Mean alpha sphere radius :	3.836
 	Mean alp. sph. solvent access : 	0.465
@@ -47,7 +47,7 @@ Pocket 3 :
 	Total SASA : 	177.285
 	Polar SASA : 	47.277
 	Apolar SASA : 	130.008
-	Volume : 	626.629
+	Volume : 	613.071
 	Mean local hydrophobic density : 	28.108
 	Mean alpha sphere radius :	3.830
 	Mean alp. sph. solvent access : 	0.491
@@ -68,7 +68,7 @@ Pocket 4 :
 	Total SASA : 	83.977
 	Polar SASA : 	45.333
 	Apolar SASA : 	38.644
-	Volume : 	361.311
+	Volume : 	358.100
 	Mean local hydrophobic density : 	4.000
 	Mean alpha sphere radius :	3.942
 	Mean alp. sph. solvent access : 	0.458
@@ -89,14 +89,14 @@ Pocket 5 :
 	Total SASA : 	49.856
 	Polar SASA : 	7.589
 	Apolar SASA : 	42.267
-	Volume : 	192.352
+	Volume : 	197.273
 	Mean local hydrophobic density : 	12.000
 	Mean alpha sphere radius :	3.857
 	Mean alp. sph. solvent access : 	0.635
 	Apolar alpha sphere proportion : 	0.722
-	Hydrophobicity score:	-21.000
-	Volume score: 	 2.667
-	Polarity score:	 5
+	Hydrophobicity score:	-22.000
+	Volume score: 	 2.714
+	Polarity score:	 6
 	Charge score :	 -1
 	Proportion of polar atoms: 	38.889
 	Alpha sphere density : 	2.689
@@ -110,7 +110,7 @@ Pocket 6 :
 	Total SASA : 	39.835
 	Polar SASA : 	20.513
 	Apolar SASA : 	19.322
-	Volume : 	172.784
+	Volume : 	174.248
 	Mean local hydrophobic density : 	2.000
 	Mean alpha sphere radius :	3.717
 	Mean alp. sph. solvent access : 	0.438
@@ -131,7 +131,7 @@ Pocket 7 :
 	Total SASA : 	31.473
 	Polar SASA : 	19.397
 	Apolar SASA : 	12.076
-	Volume : 	107.110
+	Volume : 	109.353
 	Mean local hydrophobic density : 	0.000
 	Mean alpha sphere radius :	3.648
 	Mean alp. sph. solvent access : 	0.384
@@ -152,7 +152,7 @@ Pocket 8 :
 	Total SASA : 	32.570
 	Polar SASA : 	19.286
 	Apolar SASA : 	13.284
-	Volume : 	159.023
+	Volume : 	160.787
 	Mean local hydrophobic density : 	10.000
 	Mean alpha sphere radius :	3.963
 	Mean alp. sph. solvent access : 	0.732
@@ -173,7 +173,7 @@ Pocket 9 :
 	Total SASA : 	35.324
 	Polar SASA : 	17.210
 	Apolar SASA : 	18.114
-	Volume : 	108.345
+	Volume : 	107.452
 	Mean local hydrophobic density : 	1.000
 	Mean alpha sphere radius :	3.648
 	Mean alp. sph. solvent access : 	0.348
@@ -194,7 +194,7 @@ Pocket 10 :
 	Total SASA : 	102.865
 	Polar SASA : 	49.730
 	Apolar SASA : 	53.136
-	Volume : 	336.078
+	Volume : 	332.617
 	Mean local hydrophobic density : 	26.000
 	Mean alpha sphere radius :	3.963
 	Mean alp. sph. solvent access : 	0.608
@@ -215,7 +215,7 @@ Pocket 11 :
 	Total SASA : 	102.317
 	Polar SASA : 	22.633
 	Apolar SASA : 	79.683
-	Volume : 	294.505
+	Volume : 	290.044
 	Mean local hydrophobic density : 	13.625
 	Mean alpha sphere radius :	3.845
 	Mean alp. sph. solvent access : 	0.450
@@ -236,7 +236,7 @@ Pocket 12 :
 	Total SASA : 	69.821
 	Polar SASA : 	44.461
 	Apolar SASA : 	25.360
-	Volume : 	297.134
+	Volume : 	296.502
 	Mean local hydrophobic density : 	0.000
 	Mean alpha sphere radius :	3.976
 	Mean alp. sph. solvent access : 	0.603
@@ -257,7 +257,7 @@ Pocket 13 :
 	Total SASA : 	68.664
 	Polar SASA : 	31.227
 	Apolar SASA : 	37.436
-	Volume : 	229.836
+	Volume : 	229.198
 	Mean local hydrophobic density : 	4.000
 	Mean alpha sphere radius :	3.899
 	Mean alp. sph. solvent access : 	0.482
@@ -278,15 +278,15 @@ Pocket 14 :
 	Total SASA : 	403.294
 	Polar SASA : 	132.785
 	Apolar SASA : 	270.509
-	Volume : 	1457.830
+	Volume : 	1477.289
 	Mean local hydrophobic density : 	22.111
 	Mean alpha sphere radius :	3.889
 	Mean alp. sph. solvent access : 	0.554
 	Apolar alpha sphere proportion : 	0.257
-	Hydrophobicity score:	2.368
-	Volume score: 	 3.263
-	Polarity score:	 12
-	Charge score :	 -4
+	Hydrophobicity score:	-2.387
+	Volume score: 	 3.161
+	Polarity score:	 21
+	Charge score :	 -7
 	Proportion of polar atoms: 	48.454
 	Alpha sphere density : 	8.948
 	Cent. of mass - Alpha Sphere max dist: 	23.720
@@ -299,7 +299,7 @@ Pocket 15 :
 	Total SASA : 	48.694
 	Polar SASA : 	29.372
 	Apolar SASA : 	19.322
-	Volume : 	184.705
+	Volume : 	186.580
 	Mean local hydrophobic density : 	12.000
 	Mean alpha sphere radius :	4.043
 	Mean alp. sph. solvent access : 	0.651
@@ -320,7 +320,7 @@ Pocket 16 :
 	Total SASA : 	100.972
 	Polar SASA : 	34.552
 	Apolar SASA : 	66.420
-	Volume : 	266.429
+	Volume : 	267.421
 	Mean local hydrophobic density : 	12.000
 	Mean alpha sphere radius :	3.874
 	Mean alp. sph. solvent access : 	0.704
@@ -341,7 +341,7 @@ Pocket 17 :
 	Total SASA : 	89.644
 	Polar SASA : 	40.131
 	Apolar SASA : 	49.513
-	Volume : 	314.094
+	Volume : 	318.263
 	Mean local hydrophobic density : 	6.000
 	Mean alpha sphere radius :	3.887
 	Mean alp. sph. solvent access : 	0.574
@@ -362,7 +362,7 @@ Pocket 18 :
 	Total SASA : 	78.749
 	Polar SASA : 	41.313
 	Apolar SASA : 	37.436
-	Volume : 	239.041
+	Volume : 	240.754
 	Mean local hydrophobic density : 	1.000
 	Mean alpha sphere radius :	3.810
 	Mean alp. sph. solvent access : 	0.558
@@ -383,15 +383,15 @@ Pocket 19 :
 	Total SASA : 	71.419
 	Polar SASA : 	50.890
 	Apolar SASA : 	20.530
-	Volume : 	161.761
+	Volume : 	159.613
 	Mean local hydrophobic density : 	4.000
 	Mean alpha sphere radius :	3.703
 	Mean alp. sph. solvent access : 	0.506
 	Apolar alpha sphere proportion : 	0.172
 	Hydrophobicity score:	-27.667
 	Volume score: 	 2.333
-	Polarity score:	 2
-	Charge score :	 -1
+	Polarity score:	 4
+	Charge score :	 -2
 	Proportion of polar atoms: 	50.000
 	Alpha sphere density : 	1.957
 	Cent. of mass - Alpha Sphere max dist: 	5.209
@@ -404,7 +404,7 @@ Pocket 20 :
 	Total SASA : 	127.966
 	Polar SASA : 	31.139
 	Apolar SASA : 	96.828
-	Volume : 	392.994
+	Volume : 	397.342
 	Mean local hydrophobic density : 	23.000
 	Mean alpha sphere radius :	3.947
 	Mean alp. sph. solvent access : 	0.552
@@ -425,7 +425,7 @@ Pocket 21 :
 	Total SASA : 	54.142
 	Polar SASA : 	22.744
 	Apolar SASA : 	31.398
-	Volume : 	163.550
+	Volume : 	161.991
 	Mean local hydrophobic density : 	6.000
 	Mean alpha sphere radius :	3.985
 	Mean alp. sph. solvent access : 	0.605
@@ -446,7 +446,7 @@ Pocket 22 :
 	Total SASA : 	133.420
 	Polar SASA : 	46.471
 	Apolar SASA : 	86.949
-	Volume : 	390.381
+	Volume : 	397.783
 	Mean local hydrophobic density : 	8.182
 	Mean alpha sphere radius :	4.093
 	Mean alp. sph. solvent access : 	0.650
@@ -467,13 +467,13 @@ Pocket 23 :
 	Total SASA : 	133.638
 	Polar SASA : 	62.388
 	Apolar SASA : 	71.250
-	Volume : 	384.015
+	Volume : 	387.163
 	Mean local hydrophobic density : 	3.000
 	Mean alpha sphere radius :	3.859
 	Mean alp. sph. solvent access : 	0.458
 	Apolar alpha sphere proportion : 	0.194
-	Hydrophobicity score:	-7.364
-	Volume score: 	 3.455
+	Hydrophobicity score:	-6.750
+	Volume score: 	 3.250
 	Polarity score:	 7
 	Charge score :	 0
 	Proportion of polar atoms: 	41.667
@@ -488,7 +488,7 @@ Pocket 24 :
 	Total SASA : 	103.955
 	Polar SASA : 	41.158
 	Apolar SASA : 	62.797
-	Volume : 	238.084
+	Volume : 	236.519
 	Mean local hydrophobic density : 	2.000
 	Mean alpha sphere radius :	3.976
 	Mean alp. sph. solvent access : 	0.458

@@ -1,26 +1,26 @@
 data_pocket69_atm
 # 
-loop_
 _struct.pdbx_descriptor
-This is a mmcif format file writen by the programm fpocket.                 
+;This is a mmcif format file writen by the programm fpocket.                 
 It represents the atoms contacted by the voronoi vertices of the pocket.  
                                                                            
 Information about the pocket    69:
-0  - Pocket Score                      : -0.2477
-1  - Drug Score                        : 0.0002
-2  - Number of alpha spheres           :    36
-3  - Mean alpha-sphere radius          : 3.9364
-4  - Mean alpha-sphere Solvent Acc.    : 0.5190
-5  - Mean B-factor of pocket residues  : 0.6185
-6  - Hydrophobicity Score              : 2.6154
-7  - Polarity Score                    :    10
+0  - Pocket Score                      : -0.2405
+1  - Drug Score                        : 0.0001
+2  - Number of alpha spheres           :    28
+3  - Mean alpha-sphere radius          : 4.0824
+4  - Mean alpha-sphere Solvent Acc.    : 0.5163
+5  - Normalized mean B-factor          : 0.2596
+6  - Hydrophobicity Score              : 1.0769
+7  - Polarity Score                    :     9
 8  - Amino Acid based volume Score     : 4.2308
-9  - Pocket volume (Monte Carlo)       : 500.0859
-10  -Pocket volume (convex hull)       : 52.2971
-11 - Charge Score                      :    -1
-12 - Local hydrophobic density Score   : 6.8889
-13 - Number of apolar alpha sphere     :     9
-14 - Proportion of apolar alpha sphere : 0.2500
+9  - Pocket volume (Monte Carlo)       : 512.2135
+10  -Pocket volume (convex hull)       : 44.6196
+11 - Charge Score                      :     0
+12 - Local hydrophobic density Score   : 4.6667
+13 - Number of apolar alpha sphere     :     6
+14 - Proportion of apolar alpha sphere : 0.2143
+;
 # 
 loop_
 _atom_site.group_PDB
@@ -36,38 +36,33 @@ _atom_site.Cartn_x
 _atom_site.Cartn_y
 _atom_site.Cartn_z
 _atom_site.occupancy
+_atom_site.B_iso_or_equiv
 _atom_site.pdbx_formal_charge
 _atom_site.auth_seq_id
 _atom_site.auth_asym_id
-ATOM    372      C   CB ?  PHE    Axp 56 ?   10.872   12.562   28.697   0.00  0 283 A
-ATOM    293      N   NZ ?  LYS    Axp 44 ?   14.875   14.916   24.640  -1.51  0 271 A
-ATOM    341      O  OE1 ?  GLU    Axp 52 ?   13.671   17.533   31.277  -2.69  0 279 A
-ATOM    374      C  CD1 ?  PHE    Axp 56 ?   12.808   11.490   27.469   0.00  0 283 A
-ATOM    369      C   CA ?  PHE    Axp 56 ?   10.008   13.594   27.929   0.00  0 283 A
-ATOM    327      O  OG1 ?  THR    Axp 50 ?   17.895   12.680   34.851  -0.14  0 277 A
-ATOM    313      C   CB ?  LYS    Axp 47 ?   18.667    9.764   33.789   0.00  0 274 A
-ATOM    309      N    N ?  LYS    Axp 47 ?   17.569    9.037   31.708   0.00  0 274 A
-ATOM    158      C   CG ?  GLU    Axp 28 ?   21.158   10.718   28.684   0.00  0 255 A
-ATOM    340      C   CD ?  GLU    Axp 52 ?   14.639   17.538   32.077   0.00  0 279 A
-ATOM    342      O  OE2 ?  GLU    Axp 52 ?   15.436   18.506   32.153  -0.54  0 279 A
-ATOM    361      C    C ?  GLU    Axp 55 ?    9.132   15.840   28.388   0.00  0 282 A
-ATOM    363      C   CB ?  GLU    Axp 55 ?    9.802   18.010   29.678   0.00  0 282 A
-ATOM    337      O    O ?  GLU    Axp 52 ?   11.370   14.476   31.588  -2.14  0 279 A
-ATOM    1174     N    N ?  ARG    Axp 159 ?   20.573   22.620   27.542   0.00  0 386 A
-ATOM    1173     O   OG ?  SER    Axp 158 ?   17.408   24.103   25.862   0.00  0 385 A
-ATOM    1178     C   CB ?  ARG    Axp 159 ?   20.444   21.513   29.788   0.00  0 386 A
-ATOM    1172     C   CB ?  SER    Axp 158 ?   18.551   24.447   26.597   0.00  0 385 A
-ATOM    1157     C   CA ?  GLY    Axp 156 ?   16.836   19.696   23.400   0.00  0 383 A
-ATOM    366      O  OE1 ?  GLU    Axp 55 ?   11.414   20.025   30.928  -4.69  0 282 A
-ATOM    368      N    N ?  PHE    Axp 56 ?    9.699   14.718   28.811  -1.09  0 283 A
-ATOM    1159     O    O ?  GLY    Axp 156 ?   18.767   19.704   24.811   0.00  0 383 A
-ATOM    307      C  CD1 ?  LEU    Axp 46 ?   15.091   11.595   30.704   0.00  0 273 A
-ATOM    157      C   CB ?  GLU    Axp 28 ?   20.391   10.428   27.388   0.00  0 255 A
-ATOM    297      O    O ?  THR    Axp 45 ?   16.706    9.730   27.421  -1.07  0 272 A
-ATOM    292      C   CE ?  LYS    Axp 44 ?   15.812   13.774   24.522   0.00  0 271 A
-ATOM    338      C   CB ?  GLU    Axp 52 ?   13.930   15.145   32.718   0.00  0 279 A
-ATOM    339      C   CG ?  GLU    Axp 52 ?   14.880   16.324   32.991   0.00  0 279 A
-ATOM    1179     C   CG ?  ARG    Axp 159 ?   19.803   22.526   30.803   0.00  0 386 A
-ATOM    399      O  OE1 ?  GLU    Axp 59 ?   11.933   14.979   24.035  -0.54  0 286 A
-ATOM    362      O    O ?  GLU    Axp 55 ?    8.846   16.029   27.207  -4.29  0 282 A
+ATOM    5199     N  NH1 ?  ARG    Cxp 135 ?   46.983   62.955    6.822   0.00   0.00  0 362 C
+ATOM    5467     C   CZ ?  PHE    Cxp 174 ?   42.999   57.240    4.939   0.00   0.00  0 401 C
+ATOM    5586     C  CE1 ?  PHE    Cxp 189 ?   42.475   59.937    7.928   0.00   0.00  0 416 C
+ATOM    5572     N  ND2 ?  ASN    Cxp 187 ?   41.797   62.120    4.812   0.70   8.75  0 414 C
+ATOM    5466     C  CE2 ?  PHE    Cxp 174 ?   44.006   56.807    5.781   0.00   0.00  0 401 C
+ATOM    5571     O  OD1 ?  ASN    Cxp 187 ?   41.266   60.244    3.646   0.00   0.00  0 414 C
+ATOM    5369     C   CB ?  SER    Cxp 158 ?   50.030   52.336    6.523   0.00   0.00  0 385 C
+ATOM    5409     C  CE2 ?  TYR    Cxp 166 ?   48.366   51.354    9.734   0.00   0.00  0 393 C
+ATOM    5208     O  OD2 ?  ASP    Cxp 136 ?   50.099   53.619   11.504   0.62   2.14  0 363 C
+ATOM    5451     O    O ?  LYS    Cxp 173 ?   45.939   53.831    5.611   0.57   8.57  0 400 C
+ATOM    5193     O    O ?  ARG    Cxp 135 ?   46.759   57.566   12.019   0.57   5.36  0 362 C
+ATOM    5370     O   OG ?  SER    Cxp 158 ?   50.613   53.457    5.918   0.00   0.00  0 385 C
+ATOM    5354     C   CA ?  GLY    Cxp 156 ?   55.185   54.289    9.070   0.00   0.00  0 383 C
+ATOM    5340     O  OD1 ?  ASP    Cxp 154 ?   54.160   56.484   12.072   0.53   2.14  0 381 C
+ATOM    5341     O  OD2 ?  ASP    Cxp 154 ?   53.714   58.561   12.241   0.22   5.36  0 381 C
+ATOM    5196     C   CD ?  ARG    Cxp 135 ?   47.306   61.416    9.264   0.00   0.00  0 362 C
+ATOM    5587     C  CE2 ?  PHE    Cxp 189 ?   43.380   58.843    9.912   0.00   0.00  0 416 C
+ATOM    5194     C   CB ?  ARG    Cxp 135 ?   48.071   60.093   11.338   0.00   0.00  0 362 C
+ATOM    5205     C   CB ?  ASP    Cxp 136 ?   49.456   55.632   12.561   0.00   0.00  0 363 C
+ATOM    5183     O    O ?  HIS    Cxp 134 ?   50.262   60.307   13.190   0.00   0.00  0 361 C
+ATOM    5206     C   CG ?  ASP    Cxp 136 ?   49.286   54.146   12.280   0.00   0.00  0 363 C
+ATOM    5464     C  CD2 ?  PHE    Cxp 174 ?   43.836   55.575    6.454   0.00   0.00  0 401 C
+ATOM    5588     C   CZ ?  PHE    Cxp 189 ?   42.798   58.752    8.637   0.00   0.00  0 416 C
+ATOM    5474     C   CD ?  PRO    Cxp 175 ?   44.919   52.786    9.923   0.00   0.00  0 402 C
+ATOM    4557     O  OE1 ?  GLU    Cxp 55 ?   54.968   62.335    4.361   0.00   0.00  0 282 C
 # 

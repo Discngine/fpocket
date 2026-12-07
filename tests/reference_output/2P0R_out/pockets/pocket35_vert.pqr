@@ -9,11 +9,11 @@ HEADER 1  - Drug Score                        : 0.0003
 HEADER 2  - Number of V. Vertices             :    18
 HEADER 3  - Mean alpha-sphere radius          : 4.1419
 HEADER 4  - Mean alpha-sphere SA              : 0.5999
-HEADER 5  - Mean B-factor                     : 0.6913
+HEADER 5  - Normalized mean B-factor          : 0.6913
 HEADER 6  - Hydrophobicity Score              : -32.8333
 HEADER 7  - Polarity Score                    :     6
 HEADER 8  - Volume Score                      : 4.3333
-HEADER 9  - Real volume (approximation)       : 208.1544
+HEADER 9  - Real volume (approximation)       : 211.2695
 HEADER 10 - Charge Score                      :    -1
 HEADER 11 - Local hydrophobic density Score   : 5.0000
 HEADER 12 - Number of apolar alpha sphere     :     6

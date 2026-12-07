@@ -1,8 +1,7 @@
 data_pocket79_atm
 # 
-loop_
 _struct.pdbx_descriptor
-This is a mmcif format file writen by the programm fpocket.                 
+;This is a mmcif format file writen by the programm fpocket.                 
 It represents the atoms contacted by the voronoi vertices of the pocket.  
                                                                            
 Information about the pocket    79:
@@ -11,16 +10,17 @@ Information about the pocket    79:
 2  - Number of alpha spheres           :    31
 3  - Mean alpha-sphere radius          : 3.7767
 4  - Mean alpha-sphere Solvent Acc.    : 0.4700
-5  - Mean B-factor of pocket residues  : 0.1507
+5  - Normalized mean B-factor          : 0.1507
 6  - Hydrophobicity Score              : 26.9000
 7  - Polarity Score                    :     4
 8  - Amino Acid based volume Score     : 4.0000
-9  - Pocket volume (Monte Carlo)       : 327.0331
+9  - Pocket volume (Monte Carlo)       : 326.9567
 10  -Pocket volume (convex hull)       : 21.2571
 11 - Charge Score                      :     2
 12 - Local hydrophobic density Score   : 11.2308
 13 - Number of apolar alpha sphere     :    13
 14 - Proportion of apolar alpha sphere : 0.4194
+;
 # 
 loop_
 _atom_site.group_PDB
@@ -36,28 +36,29 @@ _atom_site.Cartn_x
 _atom_site.Cartn_y
 _atom_site.Cartn_z
 _atom_site.occupancy
+_atom_site.B_iso_or_equiv
 _atom_site.pdbx_formal_charge
 _atom_site.auth_seq_id
 _atom_site.auth_asym_id
-ATOM    18398    O  OG1 ?  THR      F 121 ?  -49.006  -42.783   34.636   0.00  0 121 H
-ATOM    18399    C  CG2 ?  THR      F 121 ?  -48.063  -44.999   34.870   0.00  0 121 H
-ATOM    19016    C   CB ?  ALA      F 206 ?  -46.873  -47.283   31.231   0.00  0 206 H
-ATOM    19015    O    O ?  ALA      F 206 ?  -44.718  -45.864   33.181   0.00  0 206 H
-ATOM    18619    C   CG ?  PRO      F 152 ?  -50.644  -46.471   30.067   0.00  0 152 H
-ATOM    17543    C  CD2 ?  LEU      F 11 ?  -51.187  -43.160   26.981   0.00  0 11 H
-ATOM    18620    C   CD ?  PRO      F 152 ?  -50.289  -46.776   31.507   0.00  0 152 H
-ATOM    17541    C   CG ?  LEU      F 11 ?  -52.391  -43.145   27.929   0.00  0 11 H
-ATOM    18611    C  CE1 ?  PHE      F 151 ?  -54.466  -44.328   31.877   0.00  0 151 H
-ATOM    18609    C  CD1 ?  PHE      F 151 ?  -53.877  -45.151   32.833   0.00  0 151 H
-ATOM    18370    O    O ?  SER      F 117 ?  -58.570  -39.832   32.003  -1.07  0 117 H
-ATOM    17539    O    O ?  LEU      F 11 ?  -53.656  -39.045   28.286  -2.28  0 11 H
-ATOM    17538    C    C ?  LEU      F 11 ?  -54.424  -39.757   27.644   0.00  0 11 H
-ATOM    18382    O    O ?  ALA      F 119 ?  -55.380  -40.896   34.833  -4.29  0 119 H
-ATOM    17540    C   CB ?  LEU      F 11 ?  -52.999  -41.737   28.138   0.00  0 11 H
-ATOM    18613    C   CZ ?  PHE      F 151 ?  -55.732  -44.619   31.390   0.00  0 151 H
-ATOM    17547    O    O ?  MET      F 12 ?  -57.831  -39.120   29.053  -1.07  0 12 H
-ATOM    17559    C   CE ?  LYS      F 13 ?  -54.476  -37.033   33.213   0.00  0 13 H
-ATOM    17560    N   NZ ?  LYS      F 13 ?  -54.003  -38.082   34.169   0.00  0 13 H
-ATOM    18385    C   CA ?  LYS      F 120 ?  -53.294  -42.104   36.319   0.00  0 120 H
-ATOM    18393    N    N ?  THR      F 121 ?  -51.180  -43.239   36.019  -1.09  0 121 H
+ATOM    18398    O  OG1 ?  THR      F 121 ?  -49.006  -42.783   34.636   0.00   0.00  0 121 H
+ATOM    18399    C  CG2 ?  THR      F 121 ?  -48.063  -44.999   34.870   0.00   0.00  0 121 H
+ATOM    19016    C   CB ?  ALA      F 206 ?  -46.873  -47.283   31.231   0.00   0.00  0 206 H
+ATOM    19015    O    O ?  ALA      F 206 ?  -44.718  -45.864   33.181   0.00   0.00  0 206 H
+ATOM    18619    C   CG ?  PRO      F 152 ?  -50.644  -46.471   30.067   0.00   0.00  0 152 H
+ATOM    17543    C  CD2 ?  LEU      F 11 ?  -51.187  -43.160   26.981   0.00   0.00  0 11 H
+ATOM    18620    C   CD ?  PRO      F 152 ?  -50.289  -46.776   31.507   0.00   0.00  0 152 H
+ATOM    17541    C   CG ?  LEU      F 11 ?  -52.391  -43.145   27.929   0.00   0.00  0 11 H
+ATOM    18611    C  CE1 ?  PHE      F 151 ?  -54.466  -44.328   31.877   0.00   0.00  0 151 H
+ATOM    18609    C  CD1 ?  PHE      F 151 ?  -53.877  -45.151   32.833   0.00   0.00  0 151 H
+ATOM    18370    O    O ?  SER      F 117 ?  -58.570  -39.832   32.003   0.67   1.07  0 117 H
+ATOM    17539    O    O ?  LEU      F 11 ?  -53.656  -39.045   28.286   0.55   7.50  0 11 H
+ATOM    17538    C    C ?  LEU      F 11 ?  -54.424  -39.757   27.644   0.00   0.00  0 11 H
+ATOM    18382    O    O ?  ALA      F 119 ?  -55.380  -40.896   34.833   0.47   4.29  0 119 H
+ATOM    17540    C   CB ?  LEU      F 11 ?  -52.999  -41.737   28.138   0.00   0.00  0 11 H
+ATOM    18613    C   CZ ?  PHE      F 151 ?  -55.732  -44.619   31.390   0.00   0.00  0 151 H
+ATOM    17547    O    O ?  MET      F 12 ?  -57.831  -39.120   29.053   0.66   1.07  0 12 H
+ATOM    17559    C   CE ?  LYS      F 13 ?  -54.476  -37.033   33.213   0.00   0.00  0 13 H
+ATOM    17560    N   NZ ?  LYS      F 13 ?  -54.003  -38.082   34.169   0.00   0.00  0 13 H
+ATOM    18385    C   CA ?  LYS      F 120 ?  -53.294  -42.104   36.319   0.00   0.00  0 120 H
+ATOM    18393    N    N ?  THR      F 121 ?  -51.180  -43.239   36.019   0.43   1.09  0 121 H
 # 

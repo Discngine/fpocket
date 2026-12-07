@@ -3,21 +3,21 @@ HEADER This is a pdb format file writen by the programm fpocket.
 HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
 HEADER                                                                           
 HEADER Information about the pocket     3:
-HEADER 0  - Pocket Score                      : 0.0868
+HEADER 0  - Pocket Score                      : 0.0873
 HEADER 1  - Drug Score                        : 0.1155
-HEADER 2  - Number of alpha spheres           :    70
-HEADER 3  - Mean alpha-sphere radius          : 3.9288
-HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5299
-HEADER 5  - Mean B-factor of pocket residues  : 0.4841
+HEADER 2  - Number of alpha spheres           :    68
+HEADER 3  - Mean alpha-sphere radius          : 3.9389
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5262
+HEADER 5  - Normalized mean B-factor          : 0.4841
 HEADER 6  - Hydrophobicity Score              : 20.9333
 HEADER 7  - Polarity Score                    :    10
 HEADER 8  - Amino Acid based volume Score     : 4.4000
-HEADER 9  - Pocket volume (Monte Carlo)       : 748.9551
-HEADER 10 - Pocket volume (convex hull)       : 184.9001
+HEADER 9  - Pocket volume (Monte Carlo)       : 788.3965
+HEADER 10 - Pocket volume (convex hull)       : 184.7765
 HEADER 11 - Charge Score                      :    -1
 HEADER 12 - Local hydrophobic density Score   : 27.4815
 HEADER 13 - Number of apolar alpha sphere     :    54
-HEADER 14 - Proportion of apolar alpha sphere : 0.7714
+HEADER 14 - Proportion of apolar alpha sphere : 0.7941
 ATOM    809   CB MET A 119      18.047   8.438  13.304  0.00  0.00           C 0
 ATOM    812   CE MET A 119      18.896  12.204  13.031  0.00  0.00           C 0
 ATOM    103  OE1 GLN A  28      21.519  12.799  16.414  0.00  0.00           O 0
@@ -55,7 +55,6 @@ ATOM    785   CG LYS A 116      20.367   4.281  17.674  0.00  0.00           C 0
 ATOM     78   CB GLU A  25      19.262  11.053  20.713  0.00  0.00           C 0
 ATOM    813    N GLU A 120      18.338   5.404  12.039  0.00  0.00           N 0
 ATOM    818   CG GLU A 120      20.403   3.337  13.075  0.00  0.00           C 0
-ATOM    807    C MET A 119      18.017   6.580  11.507  0.00  0.00           C 0
 ATOM    866    N ILE A 128       9.827   9.471   6.497  0.00  0.00           N 0
 ATOM    183  CD1 TYR A  38       8.575  12.993   3.679  0.00  0.00           C 0
 ATOM    862   CB ASP A 127       9.804   7.990   3.839  0.00  0.00           C 0
