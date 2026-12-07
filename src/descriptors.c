@@ -254,7 +254,14 @@ void set_descriptors(s_atm **atoms, int natoms, s_vvertice **tvert, int nvert,
 	desc->masph_sacc =  masph_sacc / nvert ;
 	desc->mean_asph_ray = mean_ashape_radius / (float)nvert ;
 	desc->nb_asph = nvert ;
-	desc->as_density = as_density / ((nvert*nvert - nvert) * 0.5) ;
+	/* A pocket with a single alpha sphere has no pair of spheres: no density
+	 * and no maximum distance (0/0 gave NaN). The number of pairs is computed
+	 * in floating point, nvert*nvert overflows an int for large pockets. */
+	if(nvert < 2) {
+		desc->as_density = 0.0 ;
+		desc->as_max_dst = 0.0 ;
+	}
+	else desc->as_density = as_density / ((float)nvert * ((float)nvert - 1.0) * 0.5) ;
 
 	desc->as_max_r = as_max_r ;
         if (nvert==0){
