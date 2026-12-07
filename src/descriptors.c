@@ -312,25 +312,36 @@ int get_vert_apolar_density(s_vvertice **tvert, int nvert, s_vvertice *vert)
 	return apol_neighbours ;
 }
 
-int countResidues(s_atm *atoms, int natoms, char chain[2]){
+int countResidues(s_atm *atoms, int natoms, char *chain){
     int i,
             n=0,
-            curRes=-1,
-            firstRes=-1,
-            lastRes=-1;
+            nhet=0,     /* Hetero residues seen since the last ATOM residue */
+            nres=0,
+            curRes=-1;
+    char curInsert='\0';
     s_atm *curatom = NULL ;
     for(i=0;i<natoms;i++){
         curatom = &(atoms[i]) ;
-        if(!strncmp(curatom->chain,chain,2) ){
-            if(firstRes==-1) firstRes=curatom->res_id;
-            lastRes=curatom->res_id;
-            if(curRes!=curatom->res_id){
+        if(!strcmp(curatom->chain,chain) ){
+            /* A new residue starts when the residue number or the insertion
+             * code changes (52 and 52A are two residues). */
+            if(nres==0 || curRes!=curatom->res_id || curInsert!=curatom->pdb_insert){
                 curRes=curatom->res_id;
-                n+=1;
+                curInsert=curatom->pdb_insert;
+                nres+=1;
+                /* Hetero residues count when ATOM residues of the chain follow
+                 * them (modified residues such as MSE), not the ligands and
+                 * cofactors that come after the last residue of the chain. */
+                if(!strncmp(curatom->type,"HETATM",6)) nhet+=1;
+                else {
+                    n+=nhet+1;
+                    nhet=0;
+                }
             }
         }
     }
-    return lastRes-firstRes;
+    /* A chain made of hetero groups only: count them. */
+    return (n>0) ? n : nhet;
 }
 
 
