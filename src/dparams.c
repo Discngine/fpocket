@@ -90,26 +90,31 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
     int i,
             status = 0,
             nstats = 0,
+            dist_given = 0,
+            nfargs = 0,
             res;
 
     char *str_list_file = NULL;
 
     s_dparams *par = init_def_dparams();
-    par->fpar = get_fpocket_args(nargs, args);
-    if (!par->fpar) {
-        /* invalid fpocket parameter, the error has been printed */
-        free_dparams(par);
-        print_dpocket_usage(stdout);
-        return NULL;
-    }
+
+    /* dpocket's own options are read here, on the untouched command line.
+       Everything else is collected in fargs for get_fpocket_args, whose
+       getopt_long permutes the array it is given and gives another meaning
+       to -e and -d. */
+    char **fargs = (char **) my_malloc((nargs + 1) * sizeof (char*));
+    fargs[nfargs++] = args[0];
 
     /* Read arguments by flags */
     for (i = 1; i < nargs; i++) {
-        if (strlen(args[i]) == 2 && args[i][0] == '-') {
+        if (!(strlen(args[i]) == 2 && args[i][0] == '-')) fargs[nfargs++] = args[i];
+        else {
             switch (args[i][1]) {
                 case M_DPAR_DISTANCE_CRITERIA:
-                    if (i < nargs - 1) status += parse_dist_crit(args[++i], par);
-                    else {
+                    if (i < nargs - 1) {
+                        status += parse_dist_crit(args[++i], par);
+                        dist_given = 1;
+                    } else {
                         fprintf(stdout, "! Distance criteria defining the protein-ligand interface is missing.\n");
                         status += 1;
                     }
@@ -117,12 +122,10 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
 
                 case M_DPAR_INTERFACE_METHOD1:
                     par->interface_method = M_INTERFACE_METHOD1;
-                    par->interface_dist_crit = M_VERT_LIG_NEIG_DIST;
                     break;
 
                 case M_DPAR_INTERFACE_METHOD2:
                     par->interface_method = M_INTERFACE_METHOD2;
-                    par->interface_dist_crit = M_LIG_NEIG_DIST;
                     break;
 
                 case M_DPAR_OUTPUT_FILE:
@@ -143,8 +146,12 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
                     break;
 
                 case M_DPAR_INPUT_FILE:
-                    if (i < nargs - 1) str_list_file = args[++i];
-                    else {
+                    if (i < nargs - 1) {
+                        /* Also given to fpocket, as before */
+                        fargs[nfargs++] = args[i];
+                        str_list_file = args[++i];
+                        fargs[nfargs++] = args[i];
+                    } else {
                         fprintf(stdout, "! Input file name argument missing.\n");
                         status += 1;
                     }
@@ -156,9 +163,28 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
                         fprintf(stdout, "> Unknown option '%s'. Ignoring it.\n",
                                 args[i]);
                     }
+                    fargs[nfargs++] = args[i];
                     break;
             }
         }
+    }
+
+    /* The default distance depends on the interface definition, unless -d
+       was given (wherever it is on the command line). */
+    if (!dist_given) {
+        if (par->interface_method == M_INTERFACE_METHOD2)
+            par->interface_dist_crit = M_LIG_NEIG_DIST;
+        else par->interface_dist_crit = M_VERT_LIG_NEIG_DIST;
+    }
+
+    fargs[nfargs] = NULL;
+    par->fpar = get_fpocket_args(nfargs, fargs);
+    my_free(fargs);
+    if (!par->fpar) {
+        /* invalid fpocket parameter, the error has been printed */
+        free_dparams(par);
+        print_dpocket_usage(stdout);
+        return NULL;
     }
 
     if (status > 0) {
