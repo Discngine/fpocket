@@ -644,7 +644,7 @@ void write_pocket_pdb(const char out[], s_pocket *pocket) {
 
         while (vcur) {
             for (i = 0; i < 4; i++) {
-                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i]->id)) {
+                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i])) {
                     if (cur_size >= cur_allocated - 1) {
                         cur_allocated *= 2;
                         atms = (s_atm**) my_realloc(atms, sizeof (s_atm) * cur_allocated);
@@ -723,7 +723,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f,"%s",atomSiteHeader);
         while (vcur) {
             for (i = 0; i < 4; i++) {
-                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i]->id)) {
+                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i])) {
                     if (cur_size >= cur_allocated - 1) {
                         cur_allocated *= 2;
                         atms = (s_atm**) my_realloc(atms, sizeof (s_atm) * cur_allocated);

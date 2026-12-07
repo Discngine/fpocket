@@ -99,7 +99,7 @@ float get_mol_mass_ptr(s_atm **latoms, int natoms);
 void set_mol_barycenter_ptr(s_atm **latoms, int natoms, float bary[3]) ;
 float get_mol_volume_ptr(s_atm **atoms, int natoms, int niter) ;
 
-int is_in_lst_atm(s_atm **lst_atm, int nb_atm, int atm_id) ;	
+int is_in_lst_atm(s_atm **lst_atm, int nb_atm, s_atm *atm) ;	
 float atm_corsp(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ; 
 
 void print_atoms(FILE *f, s_atm *atoms, int natoms) ;

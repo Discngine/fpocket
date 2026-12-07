@@ -221,22 +221,23 @@ float get_mol_volume_ptr(s_atm **atoms, int natoms, int niter)
 	is_in_lst_atm
   
    ## SPECIFICATION: 
-	Says wether an atom of id atm_id is in a list of atoms or not 
+	Says wether an atom is in a list of atoms or not. Atoms are compared by
+	address: the id read from the file (PDB serial) is not unique.
   
    ## PARAMETRES:
 	@ s_atm **lst_atm :  List of atoms
     @ int nb_atms     : Number of atoms in the list
-    @ int atm_id      : ID of the atom to look for.
+    @ s_atm *atm      : The atom to look for.
   
    ## RETURN:
 	1 if the atom is in the tab, 0 if not
   
 */
-int is_in_lst_atm(s_atm **lst_atm, int nb_atm, int atm_id) 
+int is_in_lst_atm(s_atm **lst_atm, int nb_atm, s_atm *atm) 
 {
 	int i ;
 	for(i = 0 ; i < nb_atm ; i++) {
-		if(atm_id == lst_atm[i]->id) return 1 ;
+		if(atm == lst_atm[i]) return 1 ;
 	}
 
 	return 0 ;

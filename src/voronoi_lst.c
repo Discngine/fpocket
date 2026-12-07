@@ -250,7 +250,6 @@ s_atm** get_vert_contacted_atms(c_lst_vertices *v_lst, int *nneigh)
 {
 	int i ;
 	int nb_neigh = 0 ;
-	int atm_seen[v_lst->n_vertices * 4] ;
 
 	s_atm **neigh = (s_atm **)my_malloc(sizeof(s_atm*)*v_lst->n_vertices * 4) ;
 	
@@ -261,9 +260,8 @@ s_atm** get_vert_contacted_atms(c_lst_vertices *v_lst, int *nneigh)
 		
 		for(i = 0 ; i < 4 ; i++) {
 		/* For each neighbor, if this atom has not been see yet, add it. */
-			if(!in_tab(atm_seen, nb_neigh, vcur->neigh[i]->id)) {
+			if(!is_in_lst_atm(neigh, nb_neigh, vcur->neigh[i])) {
 				neigh[nb_neigh] = vcur->neigh[i] ;
-				atm_seen[nb_neigh] = neigh[nb_neigh]->id ;
 				nb_neigh++ ;
 			}
 		}
