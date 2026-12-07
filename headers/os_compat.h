@@ -15,6 +15,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 /* ------------------------------ INCLUDES ---------------------------------- */
 
 #include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -22,6 +24,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 #ifdef _WIN32
 #include <direct.h>
+#include <io.h>
 #else
 #include <unistd.h>
 #endif
@@ -164,6 +167,65 @@ static const char *m_tmpdir(void)
 #else
     return "/tmp";
 #endif
+}
+
+/**
+   ## FUNCTION:
+        m_scratch_file
+
+   ## SPECIFICATION:
+        Creates a scratch file with a unique name in m_tmpdir() and opens it.
+        The name used to be built from the process id alone, which is
+        predictable and is the same for two processes in different containers
+        or on different nodes that share TMPDIR. mkstemp() creates the file
+        exclusively, for its owner only; Windows has no mkstemp, so the name
+        comes from _mktemp_s and the file is created with _O_EXCL.
+
+   ## PARAMETRES:
+        @ char *path         : receives the name of the file ("" on failure)
+        @ size_t size        : size of path
+        @ const char *prefix : first part of the file name
+        @ const char *mode   : fopen mode, "w" or "w+"
+
+   ## RETURN:
+        FILE * : the open file, NULL if it could not be created. The caller
+                 closes it and removes path.
+
+*/
+static FILE *m_scratch_file(char *path, size_t size, const char *prefix, const char *mode)
+{
+    FILE *f = NULL;
+    int fd = -1,
+        n;
+
+#ifdef _WIN32
+    int tries;
+
+    for (tries = 0; tries < 100 && fd < 0; tries++) {
+        n = snprintf(path, size, "%s/%s_XXXXXX", m_tmpdir(), prefix);
+        if (n < 0 || (size_t) n >= size || _mktemp_s(path, (size_t) n + 1) != 0) break;
+
+        fd = _open(path, _O_CREAT | _O_EXCL | _O_RDWR, _S_IREAD | _S_IWRITE);
+        if (fd < 0 && errno != EEXIST) break;
+    }
+    if (fd >= 0) f = _fdopen(fd, mode);
+    if (fd >= 0 && !f) {
+        _close(fd);
+        remove(path);
+    }
+#else
+    n = snprintf(path, size, "%s/%s_XXXXXX", m_tmpdir(), prefix);
+    if (n >= 0 && (size_t) n < size) fd = mkstemp(path);
+    if (fd >= 0) f = fdopen(fd, mode);
+    if (fd >= 0 && !f) {
+        close(fd);
+        remove(path);
+    }
+#endif
+
+    if (!f && size > 0) path[0] = '\0';
+
+    return f;
 }
 
 /**
