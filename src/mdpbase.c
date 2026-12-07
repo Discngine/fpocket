@@ -111,6 +111,7 @@ void calculate_md_dens_grid(s_mdgrid *g, c_lst_pockets *pockets, s_mdparams *par
     int sxi = 0, syi = 0, szi = 0;
     float vx, vy, vz;
     float incre = 1.0;
+    int outside = 0; /*1 if an alpha sphere center is outside the grid*/
     node_pocket *cp = NULL;
     s_pocket *pocket = NULL;
     node_vertice *cnv = NULL;
@@ -150,7 +151,9 @@ void calculate_md_dens_grid(s_mdgrid *g, c_lst_pockets *pockets, s_mdparams *par
                             else if (szi > 0) szidx = (int) floor(((float) szi + vz - g->origin[2]) / g->resolution);
                             else if (szi == 0) szidx = zidx;
                             /*TODO : double check if we are not on the already incremented grid point this is incomplete, fix please!!!*/
+                            /*a shifted index equal to the nearest one is the grid point of the unshifted combination: count it once*/
                             if (((sxidx != xidx) || (syidx != yidx) || (szidx != zidx))
+                                    && !((sxi != 0 && sxidx == xidx) || (syi != 0 && syidx == yidx) || (szi != 0 && szidx == zidx))
                                     && (sxidx >= 0 && syidx >= 0 && szidx >= 0 && sxidx < g->nx && syidx < g->ny && szidx < g->nz)) {
                                 g->gridvalues[sxidx][syidx][szidx] += incre;
                             } /*added condition if grid value already set, do not update, to better density measurements and match drug score*/
@@ -158,16 +161,16 @@ void calculate_md_dens_grid(s_mdgrid *g, c_lst_pockets *pockets, s_mdparams *par
                     }
                 }
             }
+            if (xidx < g->nx && yidx < g->ny && zidx < g->nz && xidx >= 0 && yidx >= 0 && zidx >= 0) {
+
+                g->gridvalues[xidx][yidx][zidx] += incre; /*increment the already known grid point value*/
+
+            } else outside = 1;
             cnv = cnv->next;
         }
-
-        if (xidx < g->nx && yidx < g->ny && zidx < g->nz && xidx >= 0 && yidx >= 0 && zidx >= 0) {
-
-            g->gridvalues[xidx][yidx][zidx] += incre; /*increment the already known grid point value*/
-
-        } else fprintf(stderr, "\n\nWarning (oh oh!!) : Your structure is not aligned or is moving a lot. Results might not reflect what you expect. Consider first structural alignemnt\nIf your structure is moving a lot, consider to split up analysis in two distinct parts.\n\n");
         cp = cp->next;
     }
+    if (outside) fprintf(stderr, "\n\nWarning (oh oh!!) : Your structure is not aligned or is moving a lot. Results might not reflect what you expect. Consider first structural alignemnt\nIf your structure is moving a lot, consider to split up analysis in two distinct parts.\n\n");
 }
 
 /**
@@ -191,6 +194,7 @@ void update_md_grid(s_mdgrid *g, s_mdgrid *refg, c_lst_pockets *pockets, s_mdpar
     int sxi = 0, syi = 0, szi = 0;
     float vx, vy, vz;
     float incre = 1.0;
+    int outside = 0; /*1 if an alpha sphere center is outside the grid*/
     node_pocket *cp = NULL;
     s_pocket *pocket = NULL;
     node_vertice *cnv = NULL;
@@ -245,17 +249,17 @@ void update_md_grid(s_mdgrid *g, s_mdgrid *refg, c_lst_pockets *pockets, s_mdpar
                     }
                 }
             }
+            if (xidx < g->nx && yidx < g->ny && zidx < g->nz && xidx >= 0 && yidx >= 0 && zidx >= 0) {
+                if (refg->gridvalues[xidx][yidx][zidx] < 1.0) {
+                    g->gridvalues[xidx][yidx][zidx] += incre; /*increment the already known grid point value*/
+                    refg->gridvalues[xidx][yidx][zidx] = 1.0;
+                }
+            } else outside = 1;
             cnv = cnv->next;
         }
-
-        if (xidx < g->nx && yidx < g->ny && zidx < g->nz && xidx >= 0 && yidx >= 0 && zidx >= 0) {
-            if (refg->gridvalues[xidx][yidx][zidx] < 1.0) {
-                g->gridvalues[xidx][yidx][zidx] += incre; /*increment the already known grid point value*/
-                refg->gridvalues[xidx][yidx][zidx] = 1.0;
-            }
-        } else fprintf(stderr, "\n\nWarning (oh oh!!) : Your structure is not aligned or is moving a lot. Results might not reflect what you expect. Consider first structural alignemnt\nIf your structure is moving a lot, consider to split up analysis in two distinct parts.\n\n");
         cp = cp->next;
     }
+    if (outside) fprintf(stderr, "\n\nWarning (oh oh!!) : Your structure is not aligned or is moving a lot. Results might not reflect what you expect. Consider first structural alignemnt\nIf your structure is moving a lot, consider to split up analysis in two distinct parts.\n\n");
     //return g;
 }
 
