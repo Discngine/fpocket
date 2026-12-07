@@ -605,7 +605,7 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             // strcpy(par->distance_measure,optarg);      /*might be problematic*/
             /* dpocket has its own -e, a flag: the argument seen here is then
                not a distance measure and is ignored */
-            if (strlen(optarg) != 1 || !strchr("ebcauxsk", optarg[0]))
+            if (strlen(optarg) != 1 || !strchr("eb", optarg[0]))
             {
                 if (ST_strict_args)
                     return invalid_fpocket_arg(par, "Invalid distance measure (%s) given for -%c: e or b is expected.", optarg, c);
