@@ -62,6 +62,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 	77 - 78      LString(2)       element    Element symbol, right-justified.
 	79 - 80      LString(2)       charge     Charge on the atom.
 
+	The occupancy column holds the ABPA probability of the atom (abpa_prob,
+	0 when abpa is not set) and the temperature factor column the bfactor
+	argument, for which the callers pass a0 (the solvent accessible surface
+	area of the atom); the occ argument is not written.
+	write_mmcif_atom_line writes the same two quantities.
   
    ## PARAMETRES:
   
@@ -204,6 +209,17 @@ void write_pqr_atom_line(FILE *f, const char *rec_name, int id, const char *atom
 					 res_id_buf, insert, x, y, z, charge, radius);
 }
 
+/**
+   ## FUNCTION:
+	write_mmcif_atom_line
+
+   ## SPECIFICATION:
+	Write an atom as a row of the _atom_site loop (see atomSiteHeader in
+	writepocket.c). As in write_pdb_atom_line, the occupancy column holds the
+	ABPA probability of the atom (0 when it has none) and the B-factor column
+	(_atom_site.B_iso_or_equiv) holds the bfactor argument, for which the
+	callers pass a0; the occ argument is not written.
+*/
 void write_mmcif_atom_line(FILE *f, const char rec_name[], int id, const char atom_name[],
 						   char alt_loc, const char res_name[], const char chain[],
 						   int res_id, const char label_asym_id[],int label_seq_id, char insert, float x, float y, float z, float occ,
@@ -231,8 +247,8 @@ void write_mmcif_atom_line(FILE *f, const char rec_name[], int id, const char at
 	if (abpa)
 		finalabpa = abpa_prob;
 
-	status = fprintf(f, "%-7s %-6s %3s %4s %c %4s %6s %d %c %8.3f %8.3f %8.3f %6.2f %2s %d %s\n",
-					 rec_name, id_buf, symbol, atom_name,alt_loc, res_name, label_asym_id, label_seq_id,insert, x, y, z, occ, charge_buf, res_id,chain);
+	status = fprintf(f, "%-7s %-6s %3s %4s %c %4s %6s %d %c %8.3f %8.3f %8.3f %6.2f %6.2f %2s %d %s\n",
+					 rec_name, id_buf, symbol, atom_name,alt_loc, res_name, label_asym_id, label_seq_id,insert, x, y, z, finalabpa, bfactor, charge_buf, res_id,chain);
 
 }
 
