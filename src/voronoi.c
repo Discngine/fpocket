@@ -108,6 +108,15 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
     lvvert->n_h_tr = pdb->natoms - nb_h;
 
+    if (lvvert->n_h_tr < 4)
+    {
+        /* qvoronoi needs four points for a tessellation in 3D */
+        fprintf(stderr, "! Too few atoms for a pocket search: %d heavy atom(s), at least 4 are needed.\n", lvvert->n_h_tr);
+        m_flag_error();
+        free_vert_lst(lvvert);
+        return NULL;
+    }
+
     for (j = 0; j < M_N_REPLICAS; j++)
     {
         FILE *ftmp = fopen(tmpn2, "w");

@@ -164,15 +164,15 @@ s_min_max_coords *float_get_min_max_from_pdb(s_pdb *pdb)
             /*store the positions and radius of the vertices*/
             if (minx > pdb->latoms[z].x)
                 minx = pdb->latoms[z].x;
-            else if (maxx < pdb->latoms[z].x)
+            if (maxx < pdb->latoms[z].x)
                 maxx = pdb->latoms[z].x;
             if (miny > pdb->latoms[z].y)
                 miny = pdb->latoms[z].y;
-            else if (maxy < pdb->latoms[z].y)
+            if (maxy < pdb->latoms[z].y)
                 maxy = pdb->latoms[z].y;
             if (minz > pdb->latoms[z].z)
                 minz = pdb->latoms[z].z;
-            else if (maxz < pdb->latoms[z].z)
+            if (maxz < pdb->latoms[z].z)
                 maxz = pdb->latoms[z].z;
         }
         s_min_max_coords *r = (s_min_max_coords *)my_malloc(sizeof(s_min_max_coords));
