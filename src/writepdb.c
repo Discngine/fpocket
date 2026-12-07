@@ -122,9 +122,25 @@ void write_pdb_atom_line(FILE *f, const char rec_name[], int id, const char atom
 	if (abpa)
 		finalabpa = abpa_prob;
 
+	/* The PDB format has one column for the chain and 8.3 coordinates: keep
+	 * the columns in place and say once what cannot be represented. */
+	static int warned_chain = 0,
+			   warned_coord = 0;
+	char chain_buf = (chain && chain[0] != '\0') ? chain[0] : ' ';
 
-	status = fprintf(f, "%-6s%5s %4s%c%-4s%s%4s%c   %8.3f%8.3f%8.3f%6.2f%6.2f          %2s%2s\n",
-					 rec_name, id_buf, atom_name, alt_loc, res_name, chain,
+	if (!warned_chain && chain && strlen(chain) > 1)
+	{
+		warned_chain = 1;
+		fprintf(stderr, "! PDB output: chain name %s is longer than one character, only its first character is written. Use the mmCIF output (-w m) for this structure.\n", chain);
+	}
+	if (!warned_coord && (x <= -999.9995 || x >= 9999.9995 || y <= -999.9995 || y >= 9999.9995 || z <= -999.9995 || z >= 9999.9995))
+	{
+		warned_coord = 1;
+		fprintf(stderr, "! PDB output: coordinates (%.3f %.3f %.3f) do not fit the PDB format, the columns of the file are shifted. Use the mmCIF output (-w m) for this structure.\n", x, y, z);
+	}
+
+	status = fprintf(f, "%-6s%5s %4s%c%-4s%c%4s%c   %8.3f%8.3f%8.3f%6.2f%6.2f          %2s%2s\n",
+					 rec_name, id_buf, atom_name, alt_loc, res_name, chain_buf,
 					 res_id_buf, insert_buf, x, y, z, finalabpa, bfactor, symbol, charge_buf);
 
 }
