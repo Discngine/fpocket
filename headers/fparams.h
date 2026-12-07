@@ -231,6 +231,7 @@ typedef struct s_fparams
 
 s_fparams *init_def_fparams(void);
 s_fparams *get_fpocket_args(int nargs, char **args);
+void set_fpocket_args_strict(int strict);
 
 int parse_clust_max_dist(char *str, s_fparams *p);
 int parse_clustering_method(char *str, s_fparams *p);

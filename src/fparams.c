@@ -94,6 +94,17 @@ s_fparams *init_def_fparams(void)
     return par;
 }
 
+/* Set by fpocket before it parses its command line, which holds fpocket
+   options only: an invalid value is then an error. dpocket, tpocket and
+   mdpocket also pass their own options (some with the same letters, e.g.
+   mdpocket -w) through get_fpocket_args, so they stay tolerant. */
+static int ST_strict_args = 0;
+
+void set_fpocket_args_strict(int strict)
+{
+    ST_strict_args = strict;
+}
+
 /**
    ## FUNCTION:
         get_fpocket_args
@@ -166,8 +177,15 @@ s_fparams *get_fpocket_args(int nargs, char **args)
 
         case M_PAR_WRITE_MODE: /*write mode : d -> default | b -> both pdb and mmcif | p ->pdb | m  -> mmcif*/
             status++;
-            if (optarg[0] != 'd' && optarg[0] != 'b' && optarg[0] != 'p' && optarg[0] != 'm' && strcmp(optarg, "both") && strcmp(optarg, "pdb") && strcmp(optarg, "cif") && strcmp(optarg, "mmcif"))
+            if (strcmp(optarg, "d") && strcmp(optarg, "default") && strcmp(optarg, "b") && strcmp(optarg, "p") && strcmp(optarg, "m") && strcmp(optarg, "both") && strcmp(optarg, "pdb") && strcmp(optarg, "cif") && strcmp(optarg, "mmcif"))
             { /*if args is not a correct arg break*/
+                if (ST_strict_args)
+                {
+                    fprintf(stderr, "! Invalid writing mode (%s): use d, b or both, p or pdb, m or cif or mmcif.\n", optarg);
+                    m_flag_error();
+                    free_fparams(par);
+                    return NULL;
+                }
                 printf("Writing mode invalid, set to default\n");
                 break;
             }
