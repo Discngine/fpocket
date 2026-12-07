@@ -45,6 +45,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 */
 
+extern char write_mode[10];
+
 int main(int argc, char *argv[])
 {
         int vi;
@@ -81,6 +83,12 @@ int main(int argc, char *argv[])
                                 else
                                         fprintf(stdout, "\r");
                                 fflush(stdout);
+                                /* the readers and the grid output use pdb_path (a line of
+                                   the list is shorter than M_MAX_PDB_NAME_LEN) */
+                                strcpy(params->pdb_path, params->pdb_lst[i]);
+                                /* default writing mode: the format of each input file */
+                                if (params->write_par[0] == 'd')
+                                        strcpy(write_mode, strstr(params->pdb_lst[i], ".cif") ? "m" : "p");
                                 process_pdb(params->pdb_lst[i], params);
                         }
                 }
