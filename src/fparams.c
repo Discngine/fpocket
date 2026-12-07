@@ -94,6 +94,18 @@ s_fparams *init_def_fparams(void)
     return par;
 }
 
+/* Set by fpocket before it parses its command line, which holds fpocket
+   options only: an unknown option or an invalid value is then an error.
+   dpocket, tpocket and mdpocket also pass their own options (some with the
+   same letters, e.g. dpocket -e, mdpocket -w) through get_fpocket_args, so
+   they stay tolerant for unknown options and for those letters. */
+static int ST_strict_args = 0;
+
+void set_fpocket_args_strict(int strict)
+{
+    ST_strict_args = strict;
+}
+
 /**
    ## FUNCTION:
         get_fpocket_args
@@ -352,6 +364,19 @@ s_fparams *get_fpocket_args(int nargs, char **args)
         case M_PAR_DISTANCE_MEASURE:
             //                printf("option -e with value %s\n", optarg);
             // strcpy(par->distance_measure,optarg);      /*might be problematic*/
+            /* dpocket has its own -e, a flag: the argument seen here is then
+               not a distance measure and is ignored */
+            if (strlen(optarg) != 1 || !strchr("eb", optarg[0]))
+            {
+                if (ST_strict_args)
+                {
+                    fprintf(stderr, "! Invalid distance measure (%s) given for -%c: e or b is expected.\n", optarg, c);
+                    m_flag_error();
+                    free_fparams(par);
+                    return NULL;
+                }
+                break;
+            }
             strncpy(&(par->distance_measure), optarg, 1);
             status++;
 

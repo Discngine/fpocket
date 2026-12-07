@@ -1088,7 +1088,8 @@ Otherwise, the distance between two columns in the matrix is calculated.
     }
   }
   if (!tweight) return 0; /* usually due to empty clusters */
-  result /= tweight;
+  /* fpocket: no division by the total weight (3 for x, y, z), so that -D is
+     compared with the Manhattan distance itself, as for euclid above */
   return result;
 }
 
