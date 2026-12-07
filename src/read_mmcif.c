@@ -655,6 +655,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     pdb->avg_bfactor = 0.0;
     pdb->min_bfactor = 0.0;
     pdb->max_bfactor = 0.0;
+    int n_bfactor = 0;
     
     for (i = 0; i < iatoms; i++)
     {
@@ -663,22 +664,27 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         atom->dA = 0.0;
         atom->abpa_sourrounding_prob = 0.0;
         atom->abpa = 0;
-        pdb->avg_bfactor += atom->bfactor;
         atom->ff_charge = 0.0;
         atom->ff_mass = 0.0;
         atom->ff_radius = 0.0;
         atom->ff_well_depth = 0.0;
         atom->ff_well_depth_set = 0;
-        if(atom->bfactor<pdb->min_bfactor){
-            pdb->min_bfactor=atom->bfactor;
-        }
-        if(atom->bfactor>pdb->max_bfactor){
-            pdb->max_bfactor=atom->bfactor;
+        /* Statistics over the heavy atoms, the ones the B-factor filter of
+           alpha spheres works on */
+        if (strcmp(atom->symbol, "H") != 0)
+        {
+            pdb->avg_bfactor += atom->bfactor;
+            if (n_bfactor == 0 || atom->bfactor < pdb->min_bfactor)
+                pdb->min_bfactor = atom->bfactor;
+            if (n_bfactor == 0 || atom->bfactor > pdb->max_bfactor)
+                pdb->max_bfactor = atom->bfactor;
+            n_bfactor++;
         }
     }
     int num_h_atoms = get_number_of_h_atoms(pdb);
     pdb->natoms_h = num_h_atoms;
-    pdb->avg_bfactor /= (iatoms - num_h_atoms);
+    if (n_bfactor > 0)
+        pdb->avg_bfactor /= n_bfactor;
     //        pdb->avg_bfactor=0.0;
 
     /*if(guess_flag>0) {
