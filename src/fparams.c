@@ -394,13 +394,13 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             break;
         }
     }
-    if (strstr(par->pdb_path, ".cif") && par->write_par[0] == 'd')
+    if (has_file_ext(par->pdb_path, "cif") && par->write_par[0] == 'd')
     {
         strcpy(par->write_par, "m");
         strcpy(write_mode, par->write_par);
         // printf("%c", write_mode[0]);
     }
-    else if (strstr(par->pdb_path, ".pdb") && par->write_par[0] == 'd')
+    else if (has_file_ext(par->pdb_path, "pdb") && par->write_par[0] == 'd')
     {
         strcpy(par->write_par, "p");
         strcpy(write_mode, par->write_par);

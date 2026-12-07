@@ -613,6 +613,46 @@ void extract_ext(char *str, char *dest)
 
 /**
    ## FUNCTION: 
+	has_file_ext
+  
+   ## SPECIFICATION: 
+	Tell if a file has a given extension, whatever the case. Only the file
+	name is looked at: a dot in a directory name is not an extension.
+  
+   ## PARAMETRES:
+	@ const char *path : Path of the file
+	@ const char *ext  : The extension, without the dot ("pdb", "cif")
+  
+   ## RETURN:
+	1 if the file name ends with .ext, 0 otherwise
+  
+*/
+int has_file_ext(const char *path, const char *ext) 
+{
+	const char *pstr = path,
+			   *last_dot = NULL ;
+
+	if(!path || !ext) return 0 ;
+
+	while(*pstr) {
+		if(*pstr == '/') last_dot = NULL ;
+		else if(*pstr == '.') last_dot = pstr ;
+		pstr ++ ;
+	}
+	if(!last_dot) return 0 ;
+
+	pstr = last_dot + 1 ;
+	while(*pstr && *ext) {
+		if(tolower((unsigned char) *pstr) != tolower((unsigned char) *ext)) return 0 ;
+		pstr ++ ;
+		ext ++ ;
+	}
+
+	return (*pstr == '\0' && *ext == '\0') ;
+}
+
+/**
+   ## FUNCTION: 
 	remove_path
   
    ## SPECIFICATION: 

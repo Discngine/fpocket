@@ -268,9 +268,9 @@ void write_pockets_single_pdb(const char out[], s_pdb *pdb, c_lst_pockets *pocke
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
                     
-                    if(strstr(out,".pdb"))
+                    if(has_file_ext(out, "pdb"))
                     write_pdb_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
-                    else if(strstr(out,".cif"))
+                    else if(has_file_ext(out, "cif"))
                     write_mmcif_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
                     nextVertice = pockets->current->pocket->v_lst->current->next;
                     pockets->current->pocket->v_lst->current = nextVertice;
@@ -315,9 +315,9 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
 
-                    if(strstr(out,".pdb"))
+                    if(has_file_ext(out, "pdb"))
                     write_pdb_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
-                    else if(strstr(out,".cif"))
+                    else if(has_file_ext(out, "cif"))
                     write_mmcif_vert(f, pockets->current->pocket->v_lst->current->vertice,i);    
                     
                     nextVertice = pockets->current->pocket->v_lst->current->next;
