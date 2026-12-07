@@ -25,6 +25,11 @@ need root priveledges for this operation :
 
 >>> make
 
+The regression tests compare the results on the sample structures with
+reference results. They need python3 with pytest :
+
+>>> make test
+
 If no errors occur during the compilation and during the test, you
 can install fpocket in your distribution by typing the following line. 
 Be careful, for this you might need root priveledges. 
