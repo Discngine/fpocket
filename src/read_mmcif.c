@@ -165,7 +165,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
                         {
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
                             {
-                                if (ST_keep_hetatm[j][0] == at_in[i].resname[0] && ST_keep_hetatm[j][1] == at_in[i].resname[1] && ST_keep_hetatm[j][2] == at_in[i].resname[2])
+                                if (!strncmp(ST_keep_hetatm[j], at_in[i].resname, 3))
                                 {
                                     nhetatm++;
                                     natoms++;
@@ -586,7 +586,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
                             {
-                                if (ST_keep_hetatm[j][0] == at_in[i].resname[0] && ST_keep_hetatm[j][1] == at_in[i].resname[1] && ST_keep_hetatm[j][2] == at_in[i].resname[2])
+                                if (!strncmp(ST_keep_hetatm[j], at_in[i].resname, 3))
                                 {
 
                                     atom = atoms + iatoms;
