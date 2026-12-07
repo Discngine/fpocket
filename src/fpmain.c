@@ -162,21 +162,23 @@ void process_pdb(char *pdbname, s_fparams *params)
         if (DEBUG)
                 print_number_of_objects_in_memory();
 
-        if (params->topology_path[0] != 0)
-        {
-#ifdef M_NO_MOLFILE
-                fprintf(stderr, "! This build ignores --topology_file; it needs the molfile plugins.\n");
-#else
-                read_topology(params->topology_path, pdb);
-#endif
-        }
-
         if (pdb)
         {
                 /* Actual reading of pdb data and then calculation */
 
                 read_file_format(pdb, NULL, M_DONT_KEEP_LIG, params->model_number, params);
                 read_file_format(pdb_w_lig, NULL, M_KEEP_LIG, params->model_number, params);
+
+                /* The topology is read once the atoms are: reading the
+                   structure resets the force field parameters of each atom */
+                if (params->topology_path[0] != 0)
+                {
+#ifdef M_NO_MOLFILE
+                        fprintf(stderr, "! This build ignores --topology_file; it needs the molfile plugins.\n");
+#else
+                        read_topology(params->topology_path, pdb);
+#endif
+                }
 
                 // read_mmcif(pdb, NULL, M_DONT_KEEP_LIG, params->model_number, params);
                 // read_mmcif(pdb_w_lig, NULL, M_KEEP_LIG, params->model_number, params);
