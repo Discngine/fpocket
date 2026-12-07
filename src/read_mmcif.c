@@ -138,6 +138,31 @@ static int mmcif_has_too_long_atom_name(FILE *f, const char *fpath)
     return found;
 }
 
+/* Model to read: the requested one (1 by default) or, if no atom has it, the
+   first model number of the file. The plugin gives model 0 to every atom of a
+   file without _atom_site.pdbx_PDB_model_num. Used by both passes. */
+static int mmcif_model_to_read(const molfile_atom_t *at_in, int inatoms, int model_number)
+{
+    int i;
+    int requested = model_number;
+
+    if (!model_number)
+        model_number = 1;
+    for (i = 0; i < inatoms; i++)
+        if (at_in[i].modelnumber == model_number)
+            return model_number;
+    if (inatoms < 1)
+        return model_number;
+    if (requested)
+    {
+        static int warned = 0;
+        if (!warned)
+            fprintf(stderr, "! Warning: model %d not found, reading model %d instead.\n", requested, at_in[0].modelnumber);
+        warned = 1;
+    }
+    return at_in[0].modelnumber;
+}
+
 s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
     /*COPY FROM rpdb_open of rpdb.c*/
@@ -205,8 +230,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, optflags, at_in);
     rc = api->read_next_timestep(h_in, inatoms, &ts_in);
-    if (!model_number)
-        model_number = 1;
+    model_number = mmcif_model_to_read(at_in, inatoms, model_number);
     model_flag = 1;
     for (i = 0; i < inatoms; i++) /*loop to go through all atoms*/
     {
@@ -422,8 +446,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     // printf("READ : %s | %s |%d\n", pdb->fname, filetype, inatoms);
     /* Loop over the pdb file */
     model_flag = 1;
-    if (!model_number)
-        model_number = 1;
+    model_number = mmcif_model_to_read(at_in, inatoms, model_number);
     ; /*here we indicate that a particular model should be read only*/
     for (i = 0; i < inatoms; i++)
     {
