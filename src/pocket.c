@@ -894,7 +894,7 @@ void swap_pockets(c_lst_pockets *pockets, node_pocket *p1, node_pocket *p2)
 		else pockets->first = p2 ; /* P1 is the first of the list */
 
 		if(p2->next) p2->next->prev = p1 ;
-		else pockets->last = p2 ; /* P2 is the last one */
+		else pockets->last = p1 ; /* P2 was the last one, P1 is now */
 
 		p2->next = p1 ;
 		p2->prev = p1prev ;

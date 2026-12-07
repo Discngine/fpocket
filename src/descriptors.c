@@ -433,6 +433,7 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
             desc->prop_polar_atm=0.0;
         }
 
+        my_free(curChainName);
 }
 
 /**
