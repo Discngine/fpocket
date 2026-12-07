@@ -394,7 +394,11 @@ void write_descriptors_DB(c_lst_pockets *pockets, FILE *f)
               p->pdesc->surf_apol_vdw22, p->pdesc->surf_pol_vdw22, p->pdesc->n_abpa);
       for (i = 0; i < 20; i++)
          fprintf(f, " %d", p->pdesc->aa_compo[i]);
-      fprintf(f, " %d %d %d %d %s %s %s", p->pdesc->characterChain1, p->pdesc->characterChain2, p->pdesc->numResChain1, p->pdesc->numResChain2, p->pdesc->ligTag, p->pdesc->nameChain1, p->pdesc->nameChain2);
+      /* A blank chain name is written as "-", so that every row keeps the
+       * same number of space-separated columns. */
+      fprintf(f, " %d %d %d %d %s %s %s", p->pdesc->characterChain1, p->pdesc->characterChain2, p->pdesc->numResChain1, p->pdesc->numResChain2, p->pdesc->ligTag,
+              p->pdesc->nameChain1[strspn(p->pdesc->nameChain1, " ")] ? p->pdesc->nameChain1 : "-",
+              p->pdesc->nameChain2[strspn(p->pdesc->nameChain2, " ")] ? p->pdesc->nameChain2 : "-");
       //fprintf(f,"%s %s %s",p->pdesc->nameChain1,p->pdesc->nameChain2);
       fprintf(f, "\n");
       fflush(f);
