@@ -420,8 +420,13 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
             snprintf(desc->nameChain2, sizeof(desc->nameChain2), "%s", curChainName);
 
             /*fprintf(stdout,":%s:",desc->ligTag);*/
-            desc->hydrophobicity_score = desc->hydrophobicity_score/ (float) nb_res_ids ;
-            desc->volume_score = desc->volume_score / (float) nb_res_ids ;
+            /* Mean over the residues that were scored (standard amino acids) */
+            nb_res_ids = 0 ;
+            for(i = 0 ; i < M_NB_AA ; i++) nb_res_ids += desc->aa_compo[i] ;
+            if(nb_res_ids > 0) {
+                desc->hydrophobicity_score = desc->hydrophobicity_score/ (float) nb_res_ids ;
+                desc->volume_score = desc->volume_score / (float) nb_res_ids ;
+            }
 			
             desc->flex /= natoms ;
             desc->prop_polar_atm = ((float) nb_polar_atm) / ((float) natoms) * 100.0 ;
@@ -453,53 +458,11 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
 void set_aa_desc(s_desc *desc, const char *aa_name) 
 {	
 	int aa_idx = -1;
-	char l1 = aa_name[0], 
-		 l2 = aa_name[1], 
-		 l3 = aa_name[2] ;
 
-	/* Ok, lets use the less comparisons possible... (may be used in the aa.c
-	 * file later!) 
-	 * Only A, C, G, H, I, L, M, P, S, T and V possibility for the first letter:
-	 **/
-	switch(l1) {
-		case 'A' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'L') aa_idx = M_ALA_IDX ; 				/* ALA amino acid! */
-			else if(l2 == 'R') aa_idx = M_ARG_IDX ; 		/* ARG amino acid! */
-			else if(l2 == 'S' && l3 ==  'P') 
-				aa_idx = M_ASP_IDX ;						/* ASP amino acid! */
-			else aa_idx = M_ASN_IDX ; break ;				/* ASN amino acid! */
-			
-		case 'C' : aa_idx = M_CYS_IDX ; break ;				/* CYS amino acid! */
-			
-		case 'G' : /* Either GLU, GLY, or GLN, so just check the 3rd letter */
-			if(l3 == 'U') aa_idx = M_GLU_IDX ; 				/* GLU amino acid! */
-			else if(l3 == 'Y') aa_idx = M_GLY_IDX ; 		/* GLY amino acid! */
-			else aa_idx = M_GLN_IDX ; break ;				/* GLN amino acid! */
-
-		case 'H' : aa_idx = M_HIS_IDX ; break ;				/* HIS amino acid! */
-		case 'I' : aa_idx = M_ILE_IDX ; break ;				/* ILE amino acid! */
-			
-		case 'L' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'Y') aa_idx = M_LYS_IDX ; 				/* LYS amino acid! */
-			else aa_idx = M_LEU_IDX ; break ;				/* LEU amino acid! */
-			
-		case 'M' : aa_idx = M_MET_IDX ; break ;				/* MET amino acid! */
-		case 'P' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'H') aa_idx = M_PHE_IDX ; 				/* PHE amino acid! */
-			else aa_idx = M_PRO_IDX ; break ;				/* PRO amino acid! */
-
-		case 'S' : aa_idx = M_SER_IDX ; break ;				/* SER amino acid! */
-
-		case 'T' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'H') aa_idx = M_THR_IDX ; 				/* THR amino acid! */
-			else if(l2 == 'R') aa_idx = M_TRP_IDX ; 		/* TRP amino acid! */
-			else aa_idx = M_TYR_IDX ; break ;				/* TYR amino acid! */
-
-		case 'V' : aa_idx = M_VAL_IDX ; break ;				/* VAL amino acid! */
-
-                default: /*fprintf(stderr, "! Amno acid %s does not exists!\n", aa_name) ;*/
-			break ;
-	}
+	/* Only the 20 standard amino acids are scored, on an exact match of the
+	 * three-letter name: cofactors, nucleotides and modified residues that
+	 * merely start with the same letters (HEM, SF4, A, C, G...) are not. */
+	if(strlen(aa_name) == 3) aa_idx = get_aa_index(aa_name) ;
 
 	/* Ok now we have our amino acid, lets update statistics! */
 
