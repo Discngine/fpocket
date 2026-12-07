@@ -945,7 +945,7 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
                             {
                                 for (i = 0; i < ST_nb_keep_hetatm; i++)
                                 {
-                                    if (ST_keep_hetatm[i][0] == resb[0] && ST_keep_hetatm[i][1] == resb[1] && ST_keep_hetatm[i][2] == resb[2])
+                                    if (!strncmp(ST_keep_hetatm[i], resb, 3))
                                     {
                                         nhetatm++;
                                         natoms++;
@@ -1354,7 +1354,7 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
 
                                 for (i = 0; i < ST_nb_keep_hetatm; i++)
                                 {
-                                    if (ST_keep_hetatm[i][0] == resb[0] && ST_keep_hetatm[i][1] == resb[1] && ST_keep_hetatm[i][2] == resb[2])
+                                    if (!strncmp(ST_keep_hetatm[i], resb, 3))
                                     {
 
                                         atom = atoms + iatoms;
