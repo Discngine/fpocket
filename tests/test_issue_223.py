@@ -31,8 +31,8 @@ def pocket1_atoms(tmp_path):
     fpocket(base, "-f", "1UYD.cif")
     atoms = [l.split() for l in open(str(base / "1UYD_out" / "pockets" / "pocket1_atm.cif"))
              if l.startswith("ATOM")]
-    first = (atoms[0][3], atoms[0][14])
-    second = next((a[3], a[14]) for a in atoms if a[14] != first[1])
+    first = (atoms[0][3], atoms[0][-2])
+    second = next((a[3], a[-2]) for a in atoms if a[-2] != first[1])
     return first, second
 
 

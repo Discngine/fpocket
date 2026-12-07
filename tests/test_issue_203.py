@@ -53,7 +53,8 @@ def test_unknown_type_symbol_is_guessed(tmp_path):
     (tmp_path / "el.cif").write_text("\n".join(lines))
 
     result = run(tmp_path, "el.cif")
-    assert b"2 atom(s) without a known element symbol" in result.stderr
+    # the deuterium is recognised as hydrogen; only the X atom needs a guess
+    assert b"1 atom(s) without a known element symbol" in result.stderr
     atoms = [l.split() for l in (tmp_path / "el_out" / "el_out.cif").read_text().split("\n")
              if l.startswith("ATOM")]
     assert atoms[0][2:4] == ["H", "D1"]
