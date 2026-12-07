@@ -145,6 +145,12 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
 
     //    for (i = 0; i < nargs; i++) printf(" %s ", args_copy[i]);
     par->fpar = get_fpocket_args(nargs, args_copy);
+    if (!par->fpar) {
+        /* invalid fpocket parameter, the error has been printed */
+        free_mdparams(par);
+        print_mdpocket_usage(stdout);
+        return NULL;
+    }
 
 
     int c = 0;

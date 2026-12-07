@@ -156,6 +156,12 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 		}
 	}
         par->fpar = get_fpocket_args(nargs, args) ;
+	if(!par->fpar) {
+		/* invalid fpocket parameter, the error has been printed */
+		free_tparams(par) ;
+		print_test_usage(stdout);
+		return NULL ;
+	}
 	if(status > 0) {
             
 		free_tparams(par) ;

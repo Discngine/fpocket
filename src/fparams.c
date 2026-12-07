@@ -1,5 +1,8 @@
 
 #include "../headers/fparams.h"
+#include <errno.h>
+#include <float.h>
+#include <stdarg.h>
 /*
  * Copyright <2012> <Vincent Le Guilloux,Peter Schmidtke, Pierre Tuffery>
  * Copyright <2013-2018> <Peter Schmidtke, Vincent Le Guilloux>
@@ -94,6 +97,138 @@ s_fparams *init_def_fparams(void)
     return par;
 }
 
+/* Set by fpocket before it parses its command line, which holds fpocket
+   options only: an unknown option or an invalid value is then an error.
+   dpocket, tpocket and mdpocket also pass their own options (some with the
+   same letters, e.g. dpocket -e, mdpocket -w) through get_fpocket_args, so
+   they stay tolerant for unknown options and for those letters. */
+static int ST_strict_args = 0;
+
+void set_fpocket_args_strict(int strict)
+{
+    ST_strict_args = strict;
+}
+
+/**
+   ## FUNCTION:
+        get_float_arg, get_int_arg
+
+   ## SPECIFICATION:
+        Convert the argument of an option, checking that the whole string is
+        a number and that it lies in [min, max].
+
+   ## RETURN:
+        int: 1 if the value is valid (and stored in *value), 0 if not
+
+ */
+static int get_float_arg(const char *str, float min, float max, float *value)
+{
+    char *end = NULL;
+    double v;
+
+    if (!str || !isdigit((unsigned char)str[strspn(str, "+-.")]))
+        return 0; /* also rejects "", "nan" and "inf" */
+    errno = 0;
+    v = strtod(str, &end);
+    if (errno || *end != '\0' || !(v >= min && v <= max))
+        return 0;
+    *value = (float)v;
+    return 1;
+}
+
+static int get_int_arg(const char *str, int min, int max, int *value)
+{
+    char *end = NULL;
+    long v;
+
+    if (!str || !isdigit((unsigned char)str[strspn(str, "+-")]))
+        return 0;
+    errno = 0;
+    v = strtol(str, &end, 10);
+    if (errno || *end != '\0' || v < min || v > max)
+        return 0;
+    *value = (int)v;
+    return 1;
+}
+
+/**
+   ## FUNCTION:
+        invalid_fpocket_arg
+
+   ## SPECIFICATION:
+        Report an invalid command line and give up: the caller prints the
+        usage and the program exits with status 1.
+
+   ## RETURN:
+        s_fparams*: always NULL
+
+ */
+static s_fparams *invalid_fpocket_arg(s_fparams *par, const char *format, ...)
+{
+    va_list ap;
+
+    fprintf(stderr, "! ");
+    va_start(ap, format);
+    vfprintf(stderr, format, ap);
+    va_end(ap);
+    fprintf(stderr, "\n");
+    m_flag_error();
+    free_fparams(par);
+    return NULL;
+}
+
+/**
+   ## FUNCTION:
+        read_pdb_list
+
+   ## SPECIFICATION:
+        Read the file given with -F: one structure file name per line.
+
+   ## PARAMETRES:
+        @ const char *path : The list file
+        @ s_fparams *par   : The parameters, pdb_lst and npdb are set
+
+   ## RETURN:
+        int: Number of file names read, -1 if the list cannot be read
+
+ */
+static int read_pdb_list(const char *path, s_fparams *par)
+{
+    char cline[M_MAX_PDB_NAME_LEN + 1];
+    int n = 0, i = 0, l;
+    FILE *f = fopen(path, "r");
+
+    if (f == NULL)
+        return -1;
+
+    /* Count the lines first, then store each of them */
+    while (fgets(cline, M_MAX_PDB_NAME_LEN, f) != NULL)
+    {
+        if (cline[strspn(cline, " \t\r\n")] != '\0')
+            n++;
+    }
+    if (n > 0)
+    {
+        par->pdb_lst = (char **)my_calloc(n, sizeof(char *));
+        rewind(f);
+        while (i < n && fgets(cline, M_MAX_PDB_NAME_LEN, f) != NULL)
+        {
+            if (cline[strspn(cline, " \t\r\n")] != '\0')
+            {
+                l = strcspn(cline, "\r\n");
+                cline[l] = '\0';
+                par->pdb_lst[i] = (char *)my_malloc((l + 1) * sizeof(char));
+                memcpy(par->pdb_lst[i], cline, l + 1);
+                i++;
+            }
+        }
+        par->npdb = i;
+    }
+    fclose(f);
+
+    return n;
+}
+
 /**
    ## FUNCTION:
         get_fpocket_args
@@ -124,16 +259,21 @@ s_fparams *get_fpocket_args(int nargs, char **args)
     char *apt;
     char residue_string[M_MAX_CUSTOM_POCKET_LEN];
     short custom_ligand_i = 0;
+    int ival = 0;
+    char *pdb_lst = NULL;
     const char *separators = ",:";
     static struct option fplong_options[] = {/*long options args located in fparams.h*/
                                              {"file", required_argument, 0, M_PAR_PDB_FILE},
+                                             {M_PAR_LONG_PDB_LIST, required_argument, 0, M_PAR_PDB_LIST},
                                              {"min_alpha_size", required_argument, 0, M_PAR_MIN_ASHAPE_SIZE},
                                              {"max_alpha_size", required_argument, 0, M_PAR_MAX_ASHAPE_SIZE},
                                              {"min_spheres_per_pocket", required_argument, 0, M_PAR_MIN_POCK_NB_ASPH},
                                              {"min_ratio_apolar_spheres_per_pocket", required_argument, 0, M_PAR_REFINE_MIN_NAPOL_AS},
+                                             {M_PAR_LONG_REFINE_MIN_NAPOL_AS, required_argument, 0, M_PAR_REFINE_MIN_NAPOL_AS}, /*name given in the usage*/
                                              {"clustering_distance", required_argument, 0, M_PAR_CLUST_MAX_DIST},
                                              {"clustering_method", required_argument, 0, M_PAR_CLUSTERING_METHOD},
                                              {"clustering_distance_measure", required_argument, 0, M_PAR_DISTANCE_MEASURE},
+                                             {M_PAR_LONG_DISTANCE_MEASURE, required_argument, 0, M_PAR_DISTANCE_MEASURE}, /*name given in the usage*/
                                              {"pocket_descr_stdout", no_argument, 0, M_PAR_DB_RUN},
                                              {"calculate_interaction_grids", no_argument, 0, M_PAR_GRID_CALCULATION},
                                              {"number_apol_asph_pocket", required_argument, 0, M_PAR_MIN_APOL_NEIGH},
@@ -155,13 +295,29 @@ s_fparams *get_fpocket_args(int nargs, char **args)
         /* getopt_long stores the option index here. */
         int option_index = 0;
         optarg = 0;
-        c = getopt_long(nargs, args, "f:m:M:i:p:D:C:e:dxp:v:y:l:r:P:u:c:a:k:w:",
+        c = getopt_long(nargs, args, "f:F:m:M:i:p:D:C:e:dxp:v:y:l:r:P:u:c:a:k:w:A:",
                         fplong_options, &option_index);
         //        printf("C: %d nargs : %d optindex:%d\n", c, nargs, option_index);
 
         switch (c)
         {
         case 0:
+            break;
+
+        case '?': /*unknown option, ambiguous long option or missing argument*/
+            if (ST_strict_args)
+            {
+                if (optopt && strchr("fFmMipDCevylrPucakwA", optopt))
+                    return invalid_fpocket_arg(par, "Option -%c requires an argument.", optopt);
+                if (optopt)
+                    return invalid_fpocket_arg(par, "Unknown option -%c.", optopt);
+                return invalid_fpocket_arg(par, "Unknown or ambiguous option %s.", args[optind - 1]);
+            }
+            break;
+
+        case M_PAR_PDB_LIST:
+            status++;
+            pdb_lst = optarg;
             break;
 
         case M_PAR_WRITE_MODE: /*write mode : d -> default | b -> both pdb and mmcif | p ->pdb | m  -> mmcif*/
@@ -315,7 +471,8 @@ s_fparams *get_fpocket_args(int nargs, char **args)
 
         case M_PAR_MIN_N_EXPLICIT_POCKET:
             status++;
-            par->min_n_explicit_pocket_atoms = (int)atoi(optarg);
+            if (!get_int_arg(optarg, 0, 4, &(par->min_n_explicit_pocket_atoms)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for -%c: an integer between 0 and 4 is expected.", optarg, c);
             break;
 
         case M_PAR_PDB_FILE:
@@ -326,32 +483,46 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             break;
         case M_PAR_MIN_ASHAPE_SIZE:
             //                printf("option -m with value `%s'\n", optarg);
-            par->asph_min_size = (float)atof(optarg);
+            if (!get_float_arg(optarg, 0.0, FLT_MAX, &(par->asph_min_size)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the minimum alpha sphere radius (-%c): a positive number is expected.", optarg, c);
             status++;
             break;
         case M_PAR_MAX_ASHAPE_SIZE:
             //                printf("option -M with value `%s'\n", optarg);
-            par->asph_max_size = (float)atof(optarg);
+            if (!get_float_arg(optarg, 0.0, FLT_MAX, &(par->asph_max_size)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the maximum alpha sphere radius (-%c): a positive number is expected.", optarg, c);
             status++;
             break;
         case M_PAR_MIN_POCK_NB_ASPH:
             //                printf("option -i with value `%s'\n", optarg);
-            par->min_pock_nb_asph = (int)atoi(optarg);
+            if (!get_int_arg(optarg, 0, USHRT_MAX, &ival))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the minimum number of alpha spheres per pocket (-%c): an integer between 0 and %d is expected.", optarg, c, USHRT_MAX);
+            par->min_pock_nb_asph = (unsigned short)ival;
             status++;
             break;
         case M_PAR_REFINE_MIN_NAPOL_AS:
             //                printf("option -p with value `%s'\n", optarg);
-            par->refine_min_apolar_asphere_prop = (float)atof(optarg);
+            if (!get_float_arg(optarg, 0.0, 1.0, &(par->refine_min_apolar_asphere_prop)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the minimum proportion of apolar alpha spheres (-%c): a number between 0 and 1 is expected.", optarg, c);
             status++;
             break;
         case M_PAR_CLUST_MAX_DIST:
             //                printf("option -D with value `%s'\n", optarg);
-            par->clust_max_dist = (float)atof(optarg);
+            if (!get_float_arg(optarg, 0.0, FLT_MAX, &(par->clust_max_dist)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the clustering distance (-%c): a positive number is expected.", optarg, c);
             status++;
             break;
         case M_PAR_DISTANCE_MEASURE:
             //                printf("option -e with value %s\n", optarg);
             // strcpy(par->distance_measure,optarg);      /*might be problematic*/
+            /* dpocket has its own -e, a flag: the argument seen here is then
+               not a distance measure and is ignored */
+            if (strlen(optarg) != 1 || !strchr("ebcauxsk", optarg[0]))
+            {
+                if (ST_strict_args)
+                    return invalid_fpocket_arg(par, "Invalid distance measure (%s) given for -%c: e or b is expected.", optarg, c);
+                break;
+            }
             strncpy(&(par->distance_measure), optarg, 1);
             status++;
 
@@ -360,6 +531,8 @@ s_fparams *get_fpocket_args(int nargs, char **args)
         case M_PAR_CLUSTERING_METHOD:
             //                printf("option -C with value %s\n", optarg);
             status++;
+            if (strlen(optarg) != 1 || !strchr("smac", optarg[0]))
+                return invalid_fpocket_arg(par, "Invalid clustering method (%s) given for -%c: s, m, a or c is expected.", optarg, c);
             strncpy(&(par->clustering_method), optarg, 1);
             /*memcpy ( (void *)par->clustering_method,optarg,sizeof(optarg));*/
             break;
@@ -376,17 +549,22 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             break;
         case M_PAR_MIN_APOL_NEIGH:
             //                printf("option -A with value %s", optarg);
-            par->min_apol_neigh = (float)atof(optarg);
+            if (!get_int_arg(optarg, 0, INT_MAX, &(par->min_apol_neigh)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the minimum number of apolar neighbours (-%c): an integer between 0 and 4 is expected.", optarg, c);
+            if (par->min_apol_neigh > 4)
+                par->min_apol_neigh = 4;
             status++;
             break;
         case M_PAR_MC_ITER:
             //                printf("option -v with value %s", optarg);
-            par->nb_mcv_iter = (int)atoi(optarg);
+            if (!get_int_arg(optarg, 0, INT_MAX, &(par->nb_mcv_iter)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the number of Monte-Carlo iterations (-%c): a positive integer is expected.", optarg, c);
             status++;
             break;
         case M_PAR_MODEL_FLAG:
             // printf("option -l with value %s", optarg);
-            par->model_number = (int)atoi(optarg);
+            if (!get_int_arg(optarg, 0, INT_MAX, &(par->model_number)))
+                return invalid_fpocket_arg(par, "Invalid value (%s) given for the model number (-%c): a positive integer is expected.", optarg, c);
             status++;
             break;
         case 'L':
@@ -394,6 +572,16 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             break;
         }
     }
+    if (par->asph_min_size > par->asph_max_size)
+        return invalid_fpocket_arg(par, "The minimum alpha sphere radius (%g) is larger than the maximum (%g).", par->asph_min_size, par->asph_max_size);
+
+    if (pdb_lst != NULL)
+    {
+        int nread = read_pdb_list(pdb_lst, par);
+        if (nread <= 0)
+            return invalid_fpocket_arg(par, (nread < 0) ? "The list of input files %s cannot be read." : "The list of input files %s is empty.", pdb_lst);
+    }
+
     if (strstr(par->pdb_path, ".cif") && par->write_par[0] == 'd')
     {
         strcpy(par->write_par, "m");

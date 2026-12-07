@@ -96,6 +96,12 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
 
     s_dparams *par = init_def_dparams();
     par->fpar = get_fpocket_args(nargs, args);
+    if (!par->fpar) {
+        /* invalid fpocket parameter, the error has been printed */
+        free_dparams(par);
+        print_dpocket_usage(stdout);
+        return NULL;
+    }
 
     /* Read arguments by flags */
     for (i = 1; i < nargs; i++) {
