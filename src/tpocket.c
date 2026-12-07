@@ -112,6 +112,8 @@ void test_fpocket(s_tparams *par)
 						ddata[i][M_OREL1], ddata[i][M_OREL2], ddata[i][M_OREL3], ddata[i][M_OREL4], ddata[i][M_OREL5], ddata[i][M_OREL6],
 						ddata[i][M_LIGMASS], ddata[i][M_LIGVOL], ddata[i][M_POCKETVOL_C3], idata[i][M_NATM3], ddata[i][M_POCKETVOL_C6], idata[i][M_NATM6]) ;
 
+				mean_lvol += ddata[i][M_LIGVOL] ;
+
 				if(idata[i][M_POS1] > 0) {
 					mean_ov1 += ddata[i][M_MAXPCT1] ;
 					mean_ovr1 += ddata[i][M_OREL1];
@@ -145,7 +147,7 @@ void test_fpocket(s_tparams *par)
 				}
 
 				if(idata[i][M_POS6] > 0) {
-					mean_ovr6 += ddata[i][M_OREL5];
+					mean_ovr6 += ddata[i][M_OREL6];
 					mean_pvol6 += ddata[i][M_POCKETVOL_C6] ;
 					mean_nbatm6 += idata[i][M_NATM6] ;
 					n6 ++ ;
@@ -159,7 +161,6 @@ void test_fpocket(s_tparams *par)
 						-1.0, -1.0, -1.0, -1.0, -1.0, -1.0,
 						-1.0, -1.0, -1.0, -1, -1.0, -1) ;
 			}
-			mean_lvol += ddata[i][M_LIGVOL] ;
 		}
 
 		mean_ov1 /= (float) n1 ; mean_ovr1 /= (float) n1 ;
@@ -176,7 +177,7 @@ void test_fpocket(s_tparams *par)
 		mean_pvol6 /= (float) n6 ;
 		mean_nbatm6 /= (float) n6 ;
 
-		mean_lvol /= (float) par->nfiles ;
+		mean_lvol /= (float) N ;
 
 		fclose(fp) ;
 	}
@@ -483,7 +484,7 @@ int test_set(s_tparams *par, int i, float ddata [][M_NDDATA], int idata [][M_NID
 											 par->fpar->nb_mcv_iter);
 
 	/* Get atoms involved in the actual pocket */
-	accpck = get_actual_pocket_DEPRECATED(cpdb, M_CRIT2_D, &naccpck) ;
+	accpck = get_actual_pocket_DEPRECATED(cpdb, par->lig_neigh_dist, &naccpck) ;
 	accpck2 = get_actual_pocket(cpdb, cpdb_nolig, i, par, &naccpck2) ;
 
 	fflush(stdout) ;
@@ -547,7 +548,7 @@ s_atm** get_actual_pocket(s_pdb *cpdb, s_pdb *cpdb_nolig, int i, s_tparams *par,
 
 		neigh = get_mol_ctd_atm_neigh(cpdb->latm_lig, cpdb->natm_lig,
 									  pockets->vertices->pvertices,
-									  pockets->vertices->nvert, M_CRIT1_D,
+									  pockets->vertices->nvert, par->lig_neigh_dist,
 									  M_INTERFACE_SEARCH, nb_atm) ;
 
 		c_lst_pocket_free(pockets) ;
@@ -689,6 +690,8 @@ void check_pockets(c_lst_pockets *pockets, s_atm **accpck, int naccpck, s_atm **
 				if(dst < M_CRIT3_VAL) {
 				/* Criteria 3 OK  */
 					ddata[i][M_MINDST] = dst ;
+					/* Atoms of this pocket (npneigh is only set below) */
+					npneigh = count_pocket_contacted_atms(pcur) ;
 					ddata[i][M_OREL3] = (naccpck <= 0.0)?-1.0 :(float)npneigh/(float)naccpck*100.0 ;
 					ddata[i][M_POCKETVOL_C3] = pcur->pdesc->volume ;
 					idata[i][M_POS3] = pos ;
