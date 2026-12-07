@@ -433,9 +433,13 @@ int test_set(s_tparams *par, int i, float ddata [][M_NDDATA], int idata [][M_NID
 	  * atoms contacted by voronoi vertices detected by fpocket on the complexe 
 	  * form and then detect which atoms are involved in the interaction.
 	 **/
-	s_pdb *apdb = rpdb_open(fa, lig, M_DONT_KEEP_LIG, 0,par->fpar);
-	s_pdb *cpdb = rpdb_open(fc, lig, M_KEEP_LIG, 0,par->fpar);
-	s_pdb *cpdb_nolig = rpdb_open(fc, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	/* The reader (PDB or mmCIF) is chosen from the name in fpar->pdb_path:
+	   the apo and holo files may have different formats. */
+	strcpy(par->fpar->pdb_path, fc) ;
+	s_pdb *cpdb = open_file_format(fc, lig, M_KEEP_LIG, 0,par->fpar);
+	s_pdb *cpdb_nolig = open_file_format(fc, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	strcpy(par->fpar->pdb_path, fa) ;
+	s_pdb *apdb = open_file_format(fa, lig, M_DONT_KEEP_LIG, 0,par->fpar);
 	
 	/* Check that both pdb files are opened */
 	if(! apdb || !cpdb) {
@@ -460,9 +464,11 @@ int test_set(s_tparams *par, int i, float ddata [][M_NDDATA], int idata [][M_NID
 	/* PDBs and ligand OK, now read PDB and launch fpocket */
 	
 	/* Get rid of HETATM in the apo structure*/
-	rpdb_read(apdb, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
-	rpdb_read(cpdb, lig, M_KEEP_LIG, 0,par->fpar) ;
-	rpdb_read(cpdb_nolig, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	strcpy(par->fpar->pdb_path, fc) ;
+	read_file_format(cpdb, lig, M_KEEP_LIG, 0,par->fpar) ;
+	read_file_format(cpdb_nolig, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	strcpy(par->fpar->pdb_path, fa) ;
+	read_file_format(apdb, lig, M_DONT_KEEP_LIG, 0,par->fpar) ;
         print_number_of_objects_in_memory();
 	c_lst_pockets *pockets = search_pocket(apdb, par->fpar,cpdb);
         print_number_of_objects_in_memory();

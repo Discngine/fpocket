@@ -183,8 +183,10 @@ void desc_pocket(char fcomplexe[], const char ligname[], s_dparams *par,
 /*
 	fprintf(stdout, "dpocket: Loading pdb... ") ; fflush(stdout) ;
 */
-	s_pdb *pdb_cplx_l = rpdb_open(fcomplexe, ligname, M_KEEP_LIG, 0,par->fpar);
-	s_pdb *pdb_cplx_nl = rpdb_open(fcomplexe, ligname, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	/* The reader (PDB or mmCIF) is chosen from the name of the current file */
+	strcpy(par->fpar->pdb_path, fcomplexe) ;
+	s_pdb *pdb_cplx_l = open_file_format(fcomplexe, ligname, M_KEEP_LIG, 0,par->fpar);
+	s_pdb *pdb_cplx_nl = open_file_format(fcomplexe, ligname, M_DONT_KEEP_LIG, 0,par->fpar) ;
 	
 	if(! pdb_cplx_l || !pdb_cplx_nl || pdb_cplx_l->natm_lig <= 0) {
 		if(pdb_cplx_l->natm_lig <= 0) {
@@ -196,8 +198,8 @@ void desc_pocket(char fcomplexe[], const char ligname[], s_dparams *par,
 		return ;
 	}
 
-	rpdb_read(pdb_cplx_l, ligname, M_KEEP_LIG, 0,par->fpar) ;
-	rpdb_read(pdb_cplx_nl, ligname, M_DONT_KEEP_LIG, 0,par->fpar) ;
+	read_file_format(pdb_cplx_l, ligname, M_KEEP_LIG, 0,par->fpar) ;
+	read_file_format(pdb_cplx_nl, ligname, M_DONT_KEEP_LIG, 0,par->fpar) ;
 /*
 	fprintf(stdout, " OK\n") ;
 */
