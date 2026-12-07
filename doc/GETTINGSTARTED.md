@@ -746,7 +746,7 @@ This descriptor is normalized with other pockets of the same protein.
 - mean_loc_hyd_dens : mean local hydrophobic density
 - mean_loc_hyd_dens_norm : normalized mean local hydrophobic density
 - polarity_score_norm : normalized polarity score
-- flex : measure of the flexibility of the pocket (B-factor based)
+- flex : measure of the flexibility of the pocket (mean B-factor of the pocket atoms, normalized between 0 and 1 over the pockets of the structure)
 - prop_polar_atm : proportion of polar atoms
 - as_density : alpha sphere density
 - as_density_norm : normalized alpha sphere density

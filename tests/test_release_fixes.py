@@ -50,7 +50,7 @@ def test_info_json_matches_info_txt(tmp_path, filename):
         assert pj["druggability_score"] == pytest.approx(pt["Druggability Score"], abs=1e-3)
         assert pj["number_of_alpha_spheres"] == pt["Number of Alpha Spheres"]
         assert pj["volume"] == pytest.approx(pt["Volume"], abs=1e-3)
-        assert pj["flexibility"] == pytest.approx(pt["Flexibility"], abs=1e-3)
+        assert pj["normalized_flexibility"] == pytest.approx(pt["Flexibility"], abs=1e-3)
 
 
 def test_db_output_amino_acid_header_order(tmp_path):
