@@ -100,7 +100,8 @@ void set_mol_barycenter_ptr(s_atm **latoms, int natoms, float bary[3]) ;
 float get_mol_volume_ptr(s_atm **atoms, int natoms, int niter) ;
 
 int is_in_lst_atm(s_atm **lst_atm, int nb_atm, int atm_id) ;	
-float atm_corsp(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ; 
+float atm_corsp(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ;
+float atm_corsp_same_struct(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ; 
 
 void print_atoms(FILE *f, s_atm *atoms, int natoms) ;
 float get_charge_from_mm_atom_charge_ST(char c[2]);

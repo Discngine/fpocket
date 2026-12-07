@@ -256,12 +256,15 @@ int is_in_lst_atm(s_atm **lst_atm, int nb_atm, int atm_id)
 	@ int nal1    : Number of atoms of the first list
 	@ s_atm **al2 : Second list
 	@ int nal2    : Number of atoms of the second list
+	@ int same_chain : If not 0, two atoms only match if they are in the
+	                   same chain
   
    ## RETURN:
 	float: % of atoms of the first list present in the second list
   
 */
-float atm_corsp(s_atm **al1, int nal1, s_atm **al2, int nal2) 
+static float atm_corsp_generic(s_atm **al1, int nal1, s_atm **al2, int nal2,
+							   int same_chain) 
 {
 	int i, j,
 		nb_atm_found = 0 ;
@@ -278,6 +281,7 @@ float atm_corsp(s_atm **al1, int nal1, s_atm **al2, int nal2)
 			curap = al2[j] ;
 
 			if(curap->res_id == cural->res_id && 
+			(!same_chain || strcmp(cural->chain, curap->chain) == 0) &&
 			( (curap->id == cural->id) || strcmp(cural->name, curap->name) == 0 ) ) {
 				nb_atm_found++ ;
 				break ;
@@ -287,6 +291,43 @@ float atm_corsp(s_atm **al1, int nal1, s_atm **al2, int nal2)
 
 	
 	return ((float)nb_atm_found)/((float)nal1)*100.0 ;
+}
+
+/**
+   ## FUNCTION: 
+	atm_corsp
+  
+   ## SPECIFICATION: 
+	Correspondance between two list of atoms that may come from two different
+	structures (e.g. apo and holo forms), using the first list as reference.
+	Atoms are matched on the residue number and the atom id or name; the chain
+	is ignored, as the same chain can be named differently in the two files.
+  
+   ## RETURN:
+	float: % of atoms of the first list present in the second list
+  
+*/
+float atm_corsp(s_atm **al1, int nal1, s_atm **al2, int nal2) 
+{
+	return atm_corsp_generic(al1, nal1, al2, nal2, 0) ;
+}
+
+/**
+   ## FUNCTION: 
+	atm_corsp_same_struct
+  
+   ## SPECIFICATION: 
+	Same as atm_corsp for two lists of atoms read from the same structure:
+	the chain has to match too, so that the same residue of another chain
+	(e.g. the symmetric site of a homodimer) is not counted.
+  
+   ## RETURN:
+	float: % of atoms of the first list present in the second list
+  
+*/
+float atm_corsp_same_struct(s_atm **al1, int nal1, s_atm **al2, int nal2) 
+{
+	return atm_corsp_generic(al1, nal1, al2, nal2, 1) ;
 }
 
 /**
