@@ -161,8 +161,8 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
         {"pdb_list", required_argument, 0, M_MDPAR_INPUT_FILE},
         {"selected_pocket", required_argument, 0, M_MDPAR_INPUT_FILE2},
         {"output_prefix", required_argument, 0, M_MDPAR_OUTPUT_FILE},
-        {"druggability_score", required_argument, 0, M_MDPAR_SCORING_MODE},
-        {"output_all_snapshots", required_argument, 0, M_MDPAR_OUTPUT_ALL_SNAPSHOTS},
+        {"druggability_score", no_argument, 0, M_MDPAR_SCORING_MODE},
+        {"output_all_snapshots", no_argument, 0, M_MDPAR_OUTPUT_ALL_SNAPSHOTS},
 
 
         {0, 0, 0, 0}
@@ -237,6 +237,10 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
 
             case M_MDPAR_SCORING_MODE:
                 par->flag_scoring = 1;
+                break;
+
+            case M_MDPAR_OUTPUT_ALL_SNAPSHOTS:
+                par->bfact_on_all = 1;
                 break;
         }
     }
@@ -472,6 +476,7 @@ void print_mdpocket_usage(FILE *f) {
     fprintf(f, "\n\n\033[1mOptional output parameters\033[0m\n");
     fprintf(f, "\t-%c --%s output_prefix\t: specify the prefix of all output files here\n", M_MDPAR_OUTPUT_FILE, M_MDPAR_LONG_OUTPUT_FILE);
     fprintf(f, "\t-%c --%s\t: put this flag to score pockets by druggability\n", M_MDPAR_SCORING_MODE, M_MDPAR_LONG_SCORING_MODE);
+    fprintf(f, "\t-%c --%s\t: put this flag to write one <snapshot>_out.pdb per snapshot of the pdb list, with the pocket density in the B-factor column\n", M_MDPAR_OUTPUT_ALL_SNAPSHOTS, M_MDPAR_LONG_OUTPUT_ALL_SNAPSHOTS);
 
     fprintf(f, "\n\033[1mFor more information: http://fpocket.sourceforge.net\033[0m\n");
 
