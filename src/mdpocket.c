@@ -717,6 +717,7 @@ s_pocket* extract_wanted_vertices(c_lst_pockets *pockets, s_pdb *pdb) {
                     cura = pdb->latoms_p[z]; /*get wanted vertice in an atom object*/
                     if (dist(cura->x, cura->y, cura->z, pverts[i]->x, pverts[i]->y, pverts[i]->z) <= (float) M_MDP_CUBE_SIDE / 2.0) {
                         c_lst_vertices_add_last(p->v_lst, pverts[i]); /*if the current vertice is near the wanted one, add it to the new pocket*/
+                        break; /*add it only once*/
                     }
                 }
             }
