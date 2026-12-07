@@ -1099,6 +1099,8 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
         }
         if (pdb->model_flag == 0 || model_read == 1)
         {
+            /* Same chain as rpdb_open uses, before any is_ligand test */
+            chainbuf[0]=pdb_line[21];
 
             if (strncmp(pdb_line, "ATOM ", 5) == 0 && !is_ligand(params->chain_as_ligand, chainbuf,params->n_chains_as_ligand))
             {
