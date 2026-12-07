@@ -163,6 +163,43 @@ static int mmcif_model_to_read(const molfile_atom_t *at_in, int inatoms, int mod
     return at_in[0].modelnumber;
 }
 
+/* Set the element symbol of an atom, and the mass and van der Waals radius
+   from fpocket's periodic table, as the PDB reader does (the radii of the
+   molfile plugin differ, e.g. for Cl). The plugin gives no atomic number for a
+   type_symbol it does not know (D, X, ?): the element is then guessed from the
+   atom name as for a PDB file without element column, deuterium being
+   treated as hydrogen. Returns 1 if the element had to be guessed. */
+static int mmcif_set_element(s_atm *atom, molfile_atom_t *at)
+{
+    int guessed = 0;
+    char *symbol = pte_get_element_from_number(at->atomicnumber);
+
+    if (at->atomicnumber > 0 && strcmp(symbol, "-1"))
+    {
+        strncpy(atom->symbol, symbol, 3);
+    }
+    else
+    {
+        char *name = at->type;
+        char guess[sizeof(at->type) + 1];
+
+        if (isdigit((unsigned char)name[0]))
+            name++;
+        if (name[0] == 'D')
+            strcpy(guess, "H");
+        else
+            guess_element(at->type, guess, at->resname);
+        strncpy(atom->symbol, guess, 2);
+        atom->symbol[2] = '\0';
+        guessed = 1;
+    }
+    free(symbol);
+
+    atom->mass = pte_get_mass(atom->symbol);
+    atom->radius = pte_get_vdw_ray(atom->symbol);
+    return guessed;
+}
+
 s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
     /*COPY FROM rpdb_open of rpdb.c*/
@@ -410,6 +447,8 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     s_atm **atoms_p = pdb->latoms_p;
     s_atm **atm_lig = pdb->latm_lig;
     int guess_flag = 0;
+    int nguessed = 0; /* atoms whose element is not known by the plugin */
+    static int guess_warned = 0;
     iatoms = 0;
     int i_explicit_ligand_atom = 0; // counter to know on which atom of the ligand we are to define an explicit pocket
     ihetatm = 0;
@@ -497,11 +536,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -536,11 +573,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
 
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
@@ -585,13 +620,11 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom->z = ts_in.coords[(3 * i) + 2];
                         atom->occupancy = at_in[i].occupancy;
                         atom->bfactor = at_in[i].bfactor;
-                        strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                        nguessed += mmcif_set_element(atom, &at_in[i]);
 
                         atom->charge = at_in[i].charge;
-                        atom->mass = at_in[i].mass;
-                        atom->radius = at_in[i].radius;
 
-                        atom->electroneg = pte_get_enegativity_from_number(at_in[i].atomicnumber);
+                        atom->electroneg = pte_get_enegativity(atom->symbol);
                         guess_flag += 1;
 
                         /* Store additional information not given in the pdb */
@@ -657,11 +690,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom->z = ts_in.coords[(3 * i) + 2];
                         atom->occupancy = at_in[i].occupancy;
                         atom->bfactor = at_in[i].bfactor;
-                        strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                        nguessed += mmcif_set_element(atom, &at_in[i]);
 
                         atom->charge = at_in[i].charge;
-                        atom->mass = at_in[i].mass;
-                        atom->radius = at_in[i].radius;
                         atom->electroneg = pte_get_enegativity(atom->symbol);
                         guess_flag += 1;
                         atom->sort_x = -1;
@@ -696,11 +727,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -737,11 +766,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -777,11 +804,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                                     atom->z = ts_in.coords[(3 * i) + 2];
                                     atom->occupancy = at_in[i].occupancy;
                                     atom->bfactor = at_in[i].bfactor;
-                                    strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                                    nguessed += mmcif_set_element(atom, &at_in[i]);
 
                                     atom->charge = at_in[i].charge;
-                                    atom->mass = at_in[i].mass;
-                                    atom->radius = at_in[i].radius;
                                     atom->electroneg = pte_get_enegativity(atom->symbol);
                                     guess_flag += 1;
                                     atom->sort_x = -1;
@@ -822,6 +847,12 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
             break;
     }
     altloc_filter_free(&altloc_filter);
+
+    if (nguessed > 0 && !guess_warned)
+    {
+        fprintf(stderr, "! Warning: %d atom(s) without a known element symbol (_atom_site.type_symbol): element guessed from the atom name.\n", nguessed);
+        guess_warned = 1;
+    }
 
     pdb->avg_bfactor = 0.0;
     pdb->min_bfactor = 0.0;
