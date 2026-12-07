@@ -501,7 +501,7 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
                     lvvert->pvertices[vInMem] = v;
 
                     vInMem++; /* Vertices actually read */
-                    v->id = natoms + i + 1 - vInMem;
+                    v->id = natoms + vInMem; /* unique: used to de-duplicate vertices */
 
                     if (tmpApolar >= min_apol_neigh)
                         v->type = M_APOLAR_AS;
