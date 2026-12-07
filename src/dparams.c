@@ -210,7 +210,7 @@ int add_list_complexes(char *str_list_file, s_dparams *par) {
 
     char buf[M_MAX_PDB_NAME_LEN * 2 + 6],
             complexbuf[M_MAX_PDB_NAME_LEN],
-            ligbuf[5];
+            ligbuf[6];
 
     /* Loading data. */
     f = fopen(str_list_file, "r");
@@ -223,9 +223,12 @@ int add_list_complexes(char *str_list_file, s_dparams *par) {
                                     printf("B: %s\n" , buf);
              */
             //			n = par->nfiles ;
-            status = sscanf(buf, "%s\t%s", complexbuf, ligbuf);
+            status = sscanf(buf, "%s\t%5s", complexbuf, ligbuf);
 
-            if (status < 2) {
+            if (status == 2 && strlen(ligbuf) > 4) {
+                fprintf(stderr, "! Skipping '%s': the ligand code is longer than 4 characters.\n",
+                        complexbuf);
+            } else if (status < 2) {
                 /*
                                                 fprintf(stderr, "! Skipping row '%s' with bad format (status %d).\n",
                                                                                 buf, status) ;
