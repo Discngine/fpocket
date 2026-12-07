@@ -57,6 +57,7 @@ int main(int argc, char *argv[])
                 }
         }
 
+        set_fpocket_args_strict(1);
         s_fparams *params = get_fpocket_args(argc, argv);
 
         /* If parameters parsing is ok */
