@@ -1,5 +1,6 @@
 
 #include "../headers/fparams.h"
+#include <errno.h>
 /*
  * Copyright <2012> <Vincent Le Guilloux,Peter Schmidtke, Pierre Tuffery>
  * Copyright <2013-2018> <Peter Schmidtke, Vincent Le Guilloux>
@@ -98,12 +99,101 @@ s_fparams *init_def_fparams(void)
 /* Set by fpocket before it parses its command line, which holds fpocket
    options only: an invalid value is then an error. dpocket, tpocket and
    mdpocket also pass their own options (some with the same letters, e.g.
-   mdpocket -w) through get_fpocket_args, so they stay tolerant. */
+   mdpocket -w and -P) through get_fpocket_args, so they stay tolerant. */
 static int ST_strict_args = 0;
 
 void set_fpocket_args_strict(int strict)
 {
     ST_strict_args = strict;
+}
+
+/**
+   ## FUNCTION:
+        parse_custom_pocket
+
+   ## SPECIFICATION:
+        Parse an explicit pocket given as
+        residuenumber1:insertion_code1:chain_code1.residuenumber2:insertion_code2:chain_code2...
+        The insertion code may be empty or '-' when the residue has none
+        (127::A.128::A or 127:-:A.128:-:A). Residue numbers may be negative.
+
+   ## PARAMETRES:
+        @ const char *str : The string to parse
+        @ s_fparams *par  : The structure that will contain the pocket residues
+
+   ## RETURN:
+        int: the number of residues, or -1 (and no explicit pocket is set) if
+             the string is not a valid residue list
+
+ */
+static int parse_custom_pocket(const char *str, s_fparams *par)
+{
+    const char *cur, *end, *c1, *c2;
+    char *numend;
+    long resnumber;
+    int n = 0, pass, valid = 1;
+
+    if (par->xpocket_n > 0)
+    {
+        my_free(par->xpocket_chain_code);
+        my_free(par->xpocket_insertion_code);
+        my_free(par->xpocket_residue_number);
+    }
+    par->xpocket_n = 0;
+    par->xpocket_chain_code = NULL;
+    par->xpocket_insertion_code = NULL;
+    par->xpocket_residue_number = NULL;
+
+    /* first pass: check and count the residues, second pass: store them */
+    for (pass = 0; pass < 2 && valid; pass++)
+    {
+        if (pass == 1)
+        {
+            if (n == 0)
+                return -1;
+            par->xpocket_chain_code = (char *)my_malloc(n * sizeof(char));
+            par->xpocket_insertion_code = (char *)my_malloc(n * sizeof(char));
+            par->xpocket_residue_number = (int *)my_malloc(n * sizeof(int));
+            n = 0;
+        }
+        for (cur = str; *cur; cur = (*end) ? end + 1 : end)
+        {
+            end = strchr(cur, '.');
+            if (!end)
+                end = cur + strlen(cur);
+            if (end == cur)
+                continue; /* empty residue, as in "1::A..2::A" or a final '.' */
+
+            /* exactly three fields; only the insertion code may be empty */
+            c1 = memchr(cur, ':', end - cur);
+            c2 = (c1) ? memchr(c1 + 1, ':', end - (c1 + 1)) : NULL;
+            if (!c2 || memchr(c2 + 1, ':', end - (c2 + 1)) || c1 == cur ||
+                c2 - c1 > 2 || c2 + 1 == end)
+            {
+                valid = 0;
+                break;
+            }
+            errno = 0;
+            resnumber = strtol(cur, &numend, 10);
+            if (numend != c1 || errno || resnumber > INT_MAX || resnumber < INT_MIN)
+            {
+                valid = 0;
+                break;
+            }
+            if (pass == 1)
+            {
+                par->xpocket_residue_number[n] = (int)resnumber;
+                par->xpocket_insertion_code[n] = (c2 - c1 == 2) ? c1[1] : '-';
+                par->xpocket_chain_code[n] = c2[1];
+            }
+            n++;
+        }
+    }
+    if (!valid)
+        return -1;
+
+    par->xpocket_n = n;
+    return n;
 }
 
 /**
@@ -127,14 +217,10 @@ s_fparams *get_fpocket_args(int nargs, char **args)
     int status = 0;
     s_fparams *par = init_def_fparams(); /*default param initialy*/
     int c = 0;
-    int apti = 0;
-    int pti = 0;
     short j = 0;
     short xflag;
     opterr = 0;
     char *pt;
-    char *apt;
-    char residue_string[M_MAX_CUSTOM_POCKET_LEN];
     short custom_ligand_i = 0;
     const char *separators = ",:";
     static struct option fplong_options[] = {/*long options args located in fparams.h*/
@@ -297,38 +383,12 @@ s_fparams *get_fpocket_args(int nargs, char **args)
 
             status++;
 
-            strcpy(par->custom_pocket_arg, optarg);
-            char *rest = par->custom_pocket_arg;
-            char *rest2;
-            /*count residues first*/
-            while ((pt = strtok_r(rest, ".", &rest)))
-                par->xpocket_n++;
-
-            par->xpocket_chain_code = (char *)my_malloc(par->xpocket_n * sizeof(char));
-            par->xpocket_insertion_code = (char *)my_malloc(par->xpocket_n * sizeof(char));
-            par->xpocket_residue_number = (unsigned short *)my_malloc(par->xpocket_n * sizeof(unsigned short));
-            pti = 0;
-            strcpy(par->custom_pocket_arg, optarg);
-            rest = par->custom_pocket_arg;
-            while ((pt = strtok_r(rest, ".", &rest)))
+            if (parse_custom_pocket(optarg, par) <= 0 && ST_strict_args)
             {
-                strcpy(residue_string, pt);
-                rest2 = residue_string;
-                apti = 0;
-                while ((apt = strtok_r(rest2, ":", &rest2)))
-                {
-                    switch (apti)
-                    {
-                    case 0:
-                        par->xpocket_residue_number[pti] = (unsigned short)atoi(apt); // fprintf(stdout,"residuenumber: %d\n", atoi(apt));
-                    case 1:
-                        strncpy(&(par->xpocket_insertion_code[pti]), apt, 1);
-                    case 2:
-                        strncpy(&(par->xpocket_chain_code[pti]), apt, 1);
-                    }
-                    apti++;
-                }
-                pti++;
+                fprintf(stderr, "! Invalid pocket specification (%s): give residuenumber:insertion_code:chain_code for each residue, separated by '.', with an empty insertion code or '-' if there is none (ie. 138::A.139::A or 138:-:A.139:-:A).\n", optarg);
+                m_flag_error();
+                free_fparams(par);
+                return NULL;
             }
             break;
 

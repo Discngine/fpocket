@@ -193,7 +193,7 @@ typedef struct s_fparams
 	int xpocket_n; /**number of residues defining the pocket to consider*/
 	char *xpocket_chain_code;
 	char *xpocket_insertion_code;
-	unsigned short *xpocket_residue_number;
+	int *xpocket_residue_number;
 	char distance_measure;
 	char clustering_method;
 	int min_n_explicit_pocket_atoms; /**Minimum numer of atoms in contact with an alpha sphere part of the explicitly defined pocket in order to be considered as valid*/
