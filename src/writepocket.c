@@ -50,6 +50,7 @@ static const char atomSiteHeader[] =
     "_atom_site.Cartn_y\n"
     "_atom_site.Cartn_z\n"
     "_atom_site.occupancy\n"
+    "_atom_site.B_iso_or_equiv\n"
     "_atom_site.pdbx_formal_charge\n"
     "_atom_site.auth_seq_id\n"
     "_atom_site.auth_asym_id\n";
