@@ -210,14 +210,7 @@ void write_mmcif_atom_line(FILE *f, const char rec_name[], int id, const char at
 						   float bfactor, int abpa, const char *symbol, int charge, float abpa_prob)
 {
 	int status = 0;
-	char id_buf[6] = "*****",
-		 res_id_buf[5] = "****",
-		 charge_buf[3] = "  \0";
-
-	
-	sprintf(id_buf, "%d", id);
-	
-	sprintf(res_id_buf, "%d", res_id);
+	char charge_buf[3] = "  \0";
 
 	alt_loc = (alt_loc == '\0' || (alt_loc == ' '))  ? '?' : alt_loc;
 	insert = (insert == '\0' || insert==' ') ? '?' : insert;
@@ -231,8 +224,8 @@ void write_mmcif_atom_line(FILE *f, const char rec_name[], int id, const char at
 	if (abpa)
 		finalabpa = abpa_prob;
 
-	status = fprintf(f, "%-7s %-6s %3s %4s %c %4s %6s %d %c %8.3f %8.3f %8.3f %6.2f %2s %d %s\n",
-					 rec_name, id_buf, symbol, atom_name,alt_loc, res_name, label_asym_id, label_seq_id,insert, x, y, z, occ, charge_buf, res_id,chain);
+	status = fprintf(f, "%-7s %-6d %3s %4s %c %4s %6s %d %c %8.3f %8.3f %8.3f %6.2f %2s %d %s\n",
+					 rec_name, id, symbol, atom_name,alt_loc, res_name, label_asym_id, label_seq_id,insert, x, y, z, occ, charge_buf, res_id,chain);
 
 }
 
