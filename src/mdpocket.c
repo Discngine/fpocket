@@ -573,6 +573,7 @@ void mdpocket_characterize(s_mdparams *par) {
                 //                print_number_of_objects_in_memory();
                 k++;
                 fprintf(stdout, "<mdpocket> analysing snapshot %d", k);
+                fprintf(fout[0], "MODEL        %d\n", k - 1);
                 for (j = 0; j < inatoms; j++) {
                     cur_atom = topology_pdb->latoms_p[j];
                     cur_atom->x = ts_in.coords[3 * j];

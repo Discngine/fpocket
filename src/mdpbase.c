@@ -409,11 +409,11 @@ s_min_max_pockets *float_get_min_max_from_pockets(c_lst_pockets *pockets) {
         for (z = 0; z < n; z++) { /*loop over all vertices*/
             /*store the positions and radius of the vertices*/
             if (minx > pockets->vertices->vertices[z].x) minx = pockets->vertices->vertices[z].x;
-            else if (maxx < pockets->vertices->vertices[z].x)maxx = pockets->vertices->vertices[z].x;
+            if (maxx < pockets->vertices->vertices[z].x)maxx = pockets->vertices->vertices[z].x;
             if (miny > pockets->vertices->vertices[z].y) miny = pockets->vertices->vertices[z].y;
-            else if (maxy < pockets->vertices->vertices[z].y)maxy = pockets->vertices->vertices[z].y;
+            if (maxy < pockets->vertices->vertices[z].y)maxy = pockets->vertices->vertices[z].y;
             if (minz > pockets->vertices->vertices[z].z) minz = pockets->vertices->vertices[z].z;
-            else if (maxz < pockets->vertices->vertices[z].z)maxz = pockets->vertices->vertices[z].z;
+            if (maxz < pockets->vertices->vertices[z].z)maxz = pockets->vertices->vertices[z].z;
         }
         s_min_max_pockets *r = (s_min_max_pockets *) my_malloc(sizeof (s_min_max_pockets));
         r->maxx = maxx;
