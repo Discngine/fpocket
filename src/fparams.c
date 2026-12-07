@@ -62,7 +62,8 @@ char write_mode[10] = "d"; /*write mode : d -> default | b -> both pdb and mmcif
 
 s_fparams *init_def_fparams(void)
 {
-    s_fparams *par = (s_fparams *)my_malloc(sizeof(s_fparams));
+    /* zero-filled: the pointer members (xlig_*, xpocket_*, chain lists) must be NULL when unused */
+    s_fparams *par = (s_fparams *)my_calloc(1, sizeof(s_fparams));
 
     par->min_apol_neigh = M_MIN_APOL_NEIGH_DEFAULT;
     par->asph_min_size = M_MIN_ASHAPE_SIZE_DEFAULT;
