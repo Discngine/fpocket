@@ -258,6 +258,7 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
             int res = add_list_snapshots(str_list_file, par);
             if (res <= 0) {
                 fprintf(stdout, "! No data has been read.\n");
+                m_flag_error();
                 free_mdparams(par);
                 par = NULL;
                 print_mdpocket_usage(stdout);
@@ -344,11 +345,11 @@ int add_list_snapshots(char *str_list_file, s_mdparams *par)
                 }
             }
         }
+        fclose(f);
 	}
 	else {
 		fprintf(stderr, "! File %s doesn't exists\n", str_list_file) ;
 	}
-        fclose(f);
         return nread ;
 }
 
