@@ -26,6 +26,14 @@ static int register_cb(void *v, vmdplugin_t *p)
     return 0;
 }
 
+/* Alternate location filter of the mmCIF reader, see altloc_is_first() in
+   rpdb.c. Used by open_mmcif and read_mmcif, which must keep the same atoms. */
+static int mmcif_first_altloc(s_altloc_filter *f, molfile_atom_t *a)
+{
+    return altloc_is_first(f, a->modelnumber, a->chain_auth, a->resid_auth,
+                           a->insertion[0], a->resname, a->type, a->altloc[0]);
+}
+
 s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
     /*COPY FROM rpdb_open of rpdb.c*/
@@ -43,6 +51,8 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     int model_flag = 0;      /*by default we consider that no particular model is read*/
     int model_read = 0;      /*flag tracking the status if a current line is read or not*/
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     pdb = (s_pdb *)my_malloc(sizeof(s_pdb));
     ;
     pdb->n_xlig_atoms = 0;
@@ -84,9 +94,10 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     {
         if (at_in[i].altloc[0] == '.' || at_in[i].altloc[0] == '\0')
             at_in[i].altloc[0] = ' ';
+        first_loc = mmcif_first_altloc(&altloc_filter, &at_in[i]);
         if (at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "ATOM", 4) && !is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand))
         {
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '?')
+            if (first_loc)
             {
                 if (chains_to_delete(par->chain_delete, at_in[i].chain_auth, par->chain_is_kept,par->n_chains_to_delete))
                 {
@@ -137,7 +148,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
         else if ((at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "HETATM", 6)) || (!strncmp(at_in[i].atom_type, "ATOM", 4) && is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand)))
         {
 
-            if (at_in[i].altloc[0] == '?' || at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1')
+            if (first_loc)
             {
                 if (chains_to_delete(par->chain_delete, at_in[i].chain_auth, par->chain_is_kept,par->n_chains_to_delete))
                 {
@@ -190,6 +201,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
             }
         }
     }
+    altloc_filter_free(&altloc_filter);
 
     if (pdb->n_xlig_atoms)
     {
@@ -243,6 +255,8 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     int model_flag = 0;      /*by default we consider that no particular model is read*/
     int model_read = 0;      /*flag tracking the status if a current line is read or not*/
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     s_atm *atom = NULL;
     s_atm *atoms = pdb->latoms;
     s_atm **atoms_p = pdb->latoms_p;
@@ -287,11 +301,12 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
         if (at_in[i].altloc[0] == '.' || at_in[i].altloc[0] == '\0')
             at_in[i].altloc[0] = ' ';
+        first_loc = mmcif_first_altloc(&altloc_filter, &at_in[i]);
 
         if (at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "ATOM", 4) && !is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand))
         {
 
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1' || at_in[i].altloc[0] == '?')
+            if (first_loc)
             { /*if within first occurence*/
                 /* Enter this if when arg in command line is -r */
 
@@ -452,7 +467,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         else if ((at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "HETATM", 6)) || (!strncmp(at_in[i].atom_type, "ATOM", 4) && is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand)))
         {
 
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1' || at_in[i].altloc[0] =='?')
+            if (first_loc)
             { /*first occurence*/
 
                 if (is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand))
@@ -651,6 +666,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         else if (!strncmp(at_in[i].atom_type, "END ", 3))
             break;
     }
+    altloc_filter_free(&altloc_filter);
 
     pdb->avg_bfactor = 0.0;
     pdb->min_bfactor = 0.0;

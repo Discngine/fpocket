@@ -757,6 +757,104 @@ void rpdb_extract_cryst1(char *pdb_line, float *alpha, float *beta, float *gamma
 
 /**
    ## FUNCTION:
+        altloc_is_first
+
+   ## SPECIFICATION:
+        Alternate location filter shared by the PDB and the mmCIF readers: keep
+        the first alternate location seen for each atom of a residue, whatever
+        its identifier (A, B, 1...). An atom is skipped when an atom of the
+        same name has already been kept in the current residue, or when it
+        belongs to another residue type at the same position (two residue
+        types as alternates of each other). Atoms without alternate location
+        are always kept.
+
+        Must be called once for every atom record, in file order.
+
+   ## PARAMETRES:
+        @ s_altloc_filter *f : State, zeroed before the first call
+        @ int model          : Model the atom belongs to
+        @ const char *chain, int res_id, char insert, const char *res_name,
+          const char *name, char alt_loc : The atom
+
+   ## RETURN:
+        int: 1 if the atom is to be kept, 0 if not
+
+ */
+int altloc_is_first(s_altloc_filter *f, int model, const char *chain, int res_id,
+                    char insert, const char *res_name, const char *name, char alt_loc)
+{
+    int i;
+    int blank = (alt_loc == ' ' || alt_loc == '\0' || alt_loc == '.' || alt_loc == '?');
+    int same_pos = (f->started && model == f->model && res_id == f->res_id && insert == f->insert && !strncmp(chain, f->chain, 15));
+    int same_res = (same_pos && !strncmp(res_name, f->res_name, 7));
+
+    if (!same_pos || (blank && !same_res))
+    {
+        /* A new residue */
+        f->started = 1;
+        f->model = model;
+        f->res_id = res_id;
+        f->insert = insert;
+        strncpy(f->chain, chain, 15);
+        f->chain[15] = '\0';
+        strncpy(f->res_name, res_name, 7);
+        f->res_name[7] = '\0';
+        f->n_names = 0;
+    }
+    else if (!same_res)
+        return 0;
+
+    for (i = 0; i < f->n_names; i++)
+    {
+        if (!strncmp(f->names[i], name, 15))
+            return blank;
+    }
+
+    if (f->n_names == f->size_names)
+    {
+        f->size_names = f->size_names ? 2 * f->size_names : 64;
+        f->names = (char (*)[16])my_realloc(f->names, f->size_names * sizeof(*(f->names)));
+    }
+    strncpy(f->names[f->n_names], name, 15);
+    f->names[f->n_names][15] = '\0';
+    f->n_names++;
+
+    return 1;
+}
+
+void altloc_filter_free(s_altloc_filter *f)
+{
+    if (f->names)
+        my_free(f->names);
+    f->names = NULL;
+    f->n_names = f->size_names = 0;
+}
+
+/**
+   ## FUNCTION:
+        rpdb_first_altloc
+
+   ## SPECIFICATION:
+        altloc_is_first() for an ATOM or HETATM line of a PDB file. Used by
+        rpdb_open and rpdb_read, which must keep the same atoms.
+
+ */
+static int rpdb_first_altloc(s_altloc_filter *f, int model, char *pdb_line)
+{
+    char name[5], res_name[5], chain[2];
+
+    strncpy(name, pdb_line + 12, 4);
+    name[4] = '\0';
+    rpdb_extract_atm_resname(pdb_line, res_name);
+    chain[0] = pdb_line[21];
+    chain[1] = '\0';
+
+    return altloc_is_first(f, model, chain, rpdb_extract_atm_resumber(pdb_line),
+                           pdb_line[26], res_name, name, pdb_line[16]);
+}
+
+/**
+   ## FUNCTION:
         rpdb_open
 
    ## SPECIFICATION:
@@ -796,6 +894,8 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
     int model_flag = 0;      /*by default we consider that no particular model is read*/
     int model_read = 0;      /*flag tracking the status if a current line is read or not*/
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     pdb = (s_pdb *)my_malloc(sizeof(s_pdb));
     ;
     pdb->n_xlig_atoms = 0;
@@ -839,6 +939,8 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
         if (pdb->model_flag == 0 || model_read == 1)
         {
             chainbuf[0]=buf[21];
+            if (!strncmp(buf, "ATOM ", 5) || !strncmp(buf, "HETATM", 6))
+                first_loc = rpdb_first_altloc(&altloc_filter, cur_model_count, buf);
             if (!strncmp(buf, "ATOM ", 5) && !is_ligand(par->chain_as_ligand, chainbuf,par->n_chains_as_ligand))
             {
 
@@ -850,7 +952,7 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
                     rpdb_extract_atom_coordinates(buf, &x, &y, &z); /*extract and double check coordinates to avoid issues with wrong coordinates*/
                     resnbuf = rpdb_extract_atm_resumber(buf);
                 }
-                if ((buf[16] == ' ' || buf[16] == 'A') && x < 9990 && y < 9990 && z < 9990)
+                if (first_loc && x < 9990 && y < 9990 && z < 9990)
                 {
                     if (chains_to_delete(par->chain_delete, chainbuf, par->chain_is_kept,par->n_chains_to_delete))
                     {
@@ -912,7 +1014,7 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
                     rpdb_extract_atom_coordinates(buf, &x, &y, &z); /*extract and double check coordinates to avoid issues with wrong coordinates*/
                     resnbuf = rpdb_extract_atm_resumber(buf);
                 }
-                if ((buf[16] == ' ' || buf[16] == 'A') && x < 9990 && y < 9990 && z < 9990)
+                if (first_loc && x < 9990 && y < 9990 && z < 9990)
                 {
                     /* Hetatom entry: check if there is a ligand in there too... */
 
@@ -987,6 +1089,7 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
                 break;
         }
     }
+    altloc_filter_free(&altloc_filter);
     if (pdb->n_xlig_atoms)
     {
         pdb->xlig_x = (float *)my_malloc(sizeof(float) * pdb->n_xlig_atoms);
@@ -1074,6 +1177,8 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
     char *chainbuf=(char *)my_malloc(sizeof(char)*2);
     chainbuf[1]='\0';
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     s_atm *atom = NULL;
     s_atm *atoms = pdb->latoms;
     s_atm **atoms_p = pdb->latoms_p;
@@ -1099,6 +1204,8 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
         }
         if (pdb->model_flag == 0 || model_read == 1)
         {
+            if (!strncmp(pdb_line, "ATOM ", 5) || !strncmp(pdb_line, "HETATM", 6))
+                first_loc = rpdb_first_altloc(&altloc_filter, cur_model_count, pdb_line);
 
             if (strncmp(pdb_line, "ATOM ", 5) == 0 && !is_ligand(params->chain_as_ligand, chainbuf,params->n_chains_as_ligand))
             {
@@ -1111,7 +1218,7 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
                 }
 
                 // printf("%c ",pdb_line[16]); /* column 16 check for configuration of the residue e.g A,B */
-                if ((pdb_line[16] == ' ' || pdb_line[16] == 'A') && tmpx < 9990 && tmpy < 9990 && tmpz < 9990)
+                if (first_loc && tmpx < 9990 && tmpy < 9990 && tmpz < 9990)
                 { /*if within first occurence*/
                     /* Store ATOM entry */
                     if (chains_to_delete(params->chain_delete, chainbuf, params->chain_is_kept,params->n_chains_to_delete)) // deleting the chains we want to delete from pdb file
@@ -1246,7 +1353,7 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
                     rpdb_extract_atom_coordinates(pdb_line, &tmpx, &tmpy, &tmpz); /*extract and double check coordinates to avoid issues with wrong coordinates*/
                     resnbuf = rpdb_extract_atm_resumber(pdb_line);
                 }
-                if ((pdb_line[16] == ' ' || pdb_line[16] == 'A') && tmpx < 9990 && tmpy < 9990 && tmpz < 9990)
+                if (first_loc && tmpx < 9990 && tmpy < 9990 && tmpz < 9990)
                 { /*first occurence*/
                     /* Check HETATM entry */
 
@@ -1414,6 +1521,7 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
                 break;
         }
     }
+    altloc_filter_free(&altloc_filter);
     pdb->avg_bfactor = 0.0;
     pdb->min_bfactor = 0.0;
     pdb->max_bfactor = 0.0;
