@@ -41,7 +41,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #define M_MAX_FILE_NAME_LENGTH 300 /**< max filename length */
 /* #define M_PAR_P_STATS_OUT 'o' */
 /* in order to get the atom set of the pocket, detect around x A of the ligand*/
-#define M_LIG_NEIG_DIST 3.0 /**< ligand neighbour distance for explicit pocket definition*/
+#define M_TP_LIG_NEIG_DIST 3.0 /**< ligand neighbour distance for explicit pocket definition*/
 
 #define M_TP_USAGE "\
 \n***** USAGE (tpocket) *****\n\

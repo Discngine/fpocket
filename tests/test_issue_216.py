@@ -49,8 +49,9 @@ def test_json_keys(outputs):
     txt = info_txt(out / "1UYD_info.txt")
     assert len(pockets) == len(txt) > 1
     for pj, pt in zip(pockets, txt):
-        assert "flexibility" not in pj
-        assert "center_of_mass_alpha_sphere_max_dist" not in pj
+        # the names used up to 4.2.4 are kept next to the new ones
+        assert pj["flexibility"] == pj["normalized_flexibility"]
+        assert pj["center_of_mass_alpha_sphere_max_dist"] == pj["alpha_sphere_max_pair_dist"]
         # _info.txt keeps its labels
         assert pj["normalized_flexibility"] == pytest.approx(pt["Flexibility"], abs=1e-3)
         assert pj["alpha_sphere_max_pair_dist"] == pytest.approx(

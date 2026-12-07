@@ -637,7 +637,7 @@ s_fparams *get_fpocket_args(int nargs, char **args)
             break;
         case M_PAR_MIN_APOL_NEIGH:
             //                printf("option -A with value %s", optarg);
-            if (!get_int_arg(optarg, 0, INT_MAX, &(par->min_apol_neigh)))
+            if (!get_int_arg(optarg, 0, 4, &(par->min_apol_neigh)))
                 return invalid_fpocket_arg(par, "Invalid value (%s) given for the minimum number of apolar neighbours (-%c): an integer between 0 and 4 is expected.", optarg, c);
             if (par->min_apol_neigh > 4)
                 par->min_apol_neigh = 4;
@@ -676,7 +676,7 @@ s_fparams *get_fpocket_args(int nargs, char **args)
         strcpy(write_mode, par->write_par);
         // printf("%c", write_mode[0]);
     }
-    else if (has_file_ext(par->pdb_path, "pdb") && par->write_par[0] == 'd')
+    else if (par->pdb_path[0] && par->write_par[0] == 'd')
     {
         strcpy(par->write_par, "p");
         strcpy(write_mode, par->write_par);

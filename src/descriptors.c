@@ -488,7 +488,23 @@ void set_aa_desc(s_desc *desc, const char *aa_name)
 	/* Only the 20 standard amino acids are scored, on an exact match of the
 	 * three-letter name: cofactors, nucleotides and modified residues that
 	 * merely start with the same letters (HEM, SF4, A, C, G...) are not. */
-	if(strlen(aa_name) == 3) aa_idx = get_aa_index(aa_name) ;
+	if(strlen(aa_name) == 3) {
+		/* Protonation-state names of the force fields (Amber, CHARMM) are
+		 * scored as their parent amino acid. */
+		static const char *alias[][2] = {
+			{"HIE", "HIS"}, {"HID", "HIS"}, {"HIP", "HIS"}, {"HSD", "HIS"},
+			{"HSE", "HIS"}, {"HSP", "HIS"}, {"CYX", "CYS"}, {"CYM", "CYS"},
+			{"ASH", "ASP"}, {"GLH", "GLU"}, {"LYN", "LYS"}
+		} ;
+		size_t i ;
+		char up[4] ;
+		for(i = 0 ; i < 3 ; i++) up[i] = toupper((unsigned char) aa_name[i]) ;
+		up[3] = '\0' ;
+		aa_idx = get_aa_index(aa_name) ;
+		for(i = 0 ; aa_idx == -1 && i < sizeof(alias)/sizeof(alias[0]) ; i++) {
+			if(!strcmp(up, alias[i][0])) aa_idx = get_aa_index(alias[i][1]) ;
+		}
+	}
 
 	/* Ok now we have our amino acid, lets update statistics! */
 

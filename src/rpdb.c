@@ -53,6 +53,8 @@ static const char *ST_keep_hetatm[] = {
 
 static const int ST_nb_keep_hetatm = 1961; // 121
 
+static int pdb_metal_symbol(const char *raw, char *res_name, char *element);
+
 /**
    ## FUNCTION:
         rpdb_extract_pdb_atom
@@ -315,6 +317,8 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
     pdb_line[11] = ctmp;
 
     /* Atom name */
+    char raw_name[5] = "";
+    strncpy(raw_name, pdb_line + 12, 4);
     strncpy(name, pdb_line + 12, 4);
     name[4] = '\0';
     str_trim(name);
@@ -352,13 +356,15 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
         if (is_valid_element(symbol, 1) == -1)
         {
             /* empty, or not an element symbol */
-            guess_element(name, symbol, res_name);
+            if (!pdb_metal_symbol(raw_name, res_name, symbol))
+                guess_element(name, symbol, res_name);
             *guess_flag += 1;
         }
     }
     else
     {
-        guess_element(name, symbol, res_name);
+        if (!pdb_metal_symbol(raw_name, res_name, symbol))
+            guess_element(name, symbol, res_name);
         *guess_flag += 1;
     }
     str_trim(symbol); /* remove spaces */
@@ -383,6 +389,59 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
     }
     else
         *charge = 0;
+}
+
+/**
+   ## FUNCTION:
+        pdb_metal_symbol
+
+   ## SPECIFICATION:
+        Element of a metal atom in a hetero residue of a PDB file without
+        element column, from the position of the atom name: a two-letter
+        symbol starts in column 13, a one-letter symbol in column 14 ("CU1 "
+        is copper, " CU1" would be a carbon). Only symbols whose second
+        letter is not a remoteness indicator are taken (CO, CU, NI, PT...):
+        CA, CD, CE, NA, ND, HG... stay with guess_element, as left-aligned
+        carbon, nitrogen and hydrogen names are too common in such files.
+
+   ## PARAMETRES:
+        @ const char *raw  : The 4 columns of the atom name (13 to 16)
+        @ char *res_name   : The residue name
+        @ char *element    : OUTPUT the element, if any
+
+   ## RETURN:
+        int: 1 if the element has been set, 0 if not
+
+ */
+static int pdb_metal_symbol(const char *raw, char *res_name, char *element)
+{
+    static const char *metals[] = {"CO", "CR", "CS", "CU", "NI", "OS", "SC", "SM",
+                                   "SN", "SR", "PT", "PR", "PM", "PU", NULL};
+    char s[3];
+    int i;
+
+    if (strlen(raw) < 2 || !isalpha((unsigned char)raw[0]) || !isalpha((unsigned char)raw[1]))
+        return 0;
+    for (i = 2; i < 4 && raw[i] && raw[i] != ' '; i++)
+        if (!isdigit((unsigned char)raw[i]))
+            return 0;
+    if (i == 4) /* 4 characters: no room to tell the column */
+        return 0;
+    if (element_in_std_res(res_name) || element_in_nucl_acid(res_name))
+        return 0;
+
+    s[0] = toupper((unsigned char)raw[0]);
+    s[1] = toupper((unsigned char)raw[1]);
+    s[2] = '\0';
+    for (i = 0; metals[i]; i++)
+    {
+        if (!strcmp(s, metals[i]))
+        {
+            strcpy(element, s);
+            return 1;
+        }
+    }
+    return 0;
 }
 
 int element_in_kept_res(char *res_name)
@@ -846,9 +905,20 @@ int altloc_is_first(s_altloc_filter *f, int model, const char *chain, int res_id
         strncpy(f->res_name, res_name, 7);
         f->res_name[7] = '\0';
         f->n_names = 0;
+        f->alt_loc = 0;
     }
     else if (!same_res)
         return 0;
+
+    /* One conformer per residue: the first alternate location met. Atoms
+       that only exist in another one are not mixed in. */
+    if (!blank)
+    {
+        if (!f->alt_loc)
+            f->alt_loc = alt_loc;
+        else if (alt_loc != f->alt_loc)
+            return 0;
+    }
 
     for (i = 0; i < f->n_names; i++)
     {
@@ -1776,7 +1846,7 @@ s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int 
 #else
                 pdb = open_mmcif(fpath, ligan, keep_lig, par->model_number, par);
 #endif
-        else if (has_file_ext(fpath, "pdb"))
+        else /* anything else is read as PDB: .pdb, .ent, .pdb1, .pdbqt... */
                 pdb = rpdb_open(fpath, ligan, keep_lig, par->model_number, par);
 
         return pdb;
@@ -1791,6 +1861,6 @@ void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int mod
                 read_mmcif(pdb, ligan, keep_lig, par->model_number, par);
 #endif
         }
-        else if (has_file_ext(pdb->fname, "pdb"))
+        else
                 rpdb_read(pdb, ligan, keep_lig, par->model_number, par);
 }

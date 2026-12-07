@@ -177,7 +177,7 @@ void test_fpocket(s_tparams *par)
 		mean_pvol6 /= (float) n6 ;
 		mean_nbatm6 /= (float) n6 ;
 
-		mean_lvol /= (float) N ;
+		if(N > 0) mean_lvol /= (float) N ;
 
 		fclose(fp) ;
 	}

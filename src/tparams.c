@@ -62,7 +62,7 @@ s_tparams* init_def_tparams(void)
 	par->fligan = NULL ;
 	par->nfiles = 0 ;
 	par->keep_fpout = 0 ;
-	par->lig_neigh_dist = M_LIG_NEIG_DIST ;
+	par->lig_neigh_dist = M_TP_LIG_NEIG_DIST ;
 	
 	return par ;
 }

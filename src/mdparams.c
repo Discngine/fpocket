@@ -130,11 +130,35 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
     int traj_file_defined = 0, traj_format_defined = 0, traj_topology_defined = 0, traj_topology_format_defined = 0;
 
     char *str_list_file = NULL;
-    char **args_copy = my_malloc(sizeof (char**) *nargs);
+    /* fpocket's parser only gets what is not an option of mdpocket itself:
+       several letters have another meaning there (-a takes an argument and
+       defines a ligand chain, -P an explicit pocket, -w the write mode). */
+    static const char *own_with_arg[] = {"-t", "-O", "-P", "-T", "-L", "-w", "-o",
+        "--trajectory_file", "--trajectory_format", "--topology_file",
+        "--topology_format", "--pdb_list", "--selected_pocket", "--output_prefix", NULL};
+    static const char *own_no_arg[] = {"-S", "-a", "--druggability_score",
+        "--output_all_snapshots", NULL};
+    int nfargs = 0, k;
+    char **args_copy = my_malloc(sizeof (char*) * (nargs + 1));
     for (i = 0; i < nargs; i++) {
-        args_copy[i] = my_malloc(strlen(args[i]) + 1);
-        strcpy(args_copy[i], args[i]);
+        int own = 0;
+        if (i > 0) {
+            for (k = 0; own_no_arg[k] && !own; k++)
+                if (!strcmp(args[i], own_no_arg[k])) own = 1;
+            for (k = 0; own_with_arg[k] && !own; k++) {
+                size_t n = strlen(own_with_arg[k]);
+                if (!strcmp(args[i], own_with_arg[k])) {
+                    own = 1;
+                    i++; /* its value */
+                } else if (own_with_arg[k][1] == '-' && !strncmp(args[i], own_with_arg[k], n) && args[i][n] == '=')
+                    own = 1;
+            }
+        }
+        if (own) continue;
+        args_copy[nfargs] = my_malloc(strlen(args[i]) + 1);
+        strcpy(args_copy[nfargs++], args[i]);
     }
+    args_copy[nfargs] = NULL;
 
 
     s_mdparams *par = init_def_mdparams();
@@ -144,7 +168,7 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
     par->fpar = init_def_fparams();
 
     //    for (i = 0; i < nargs; i++) printf(" %s ", args_copy[i]);
-    par->fpar = get_fpocket_args(nargs, args_copy);
+    par->fpar = get_fpocket_args(nfargs, args_copy);
     if (!par->fpar) {
         /* invalid fpocket parameter, the error has been printed */
         free_mdparams(par);

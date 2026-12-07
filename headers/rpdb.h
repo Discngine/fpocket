@@ -124,6 +124,7 @@ typedef struct s_altloc_filter
     int res_id;             /**< number, */
     char insert;            /**< and insertion code */
     char res_name[8];       /**< name of the current residue */
+    char alt_loc;           /**< alternate location kept in this residue, 0 if none seen yet */
     int n_names;            /**< number of atom names kept in this residue */
     int size_names;         /**< allocated size of names */
     char (*names)[16];      /**< atom names kept in this residue */

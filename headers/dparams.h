@@ -37,12 +37,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 /* Two way of defining the interface: */
 /* 1 - Get atoms ocontacted by vertices within M_VERT_LIG_NEIG_DIST of the ligand. */
-/* 2 - Just get atoms within M_LIG_NEIG_DIST of the ligand, based on each ligand atom. */
+/* 2 - Just get atoms within M_DP_LIG_NEIG_DIST of the ligand, based on each ligand atom. */
 #define M_INTERFACE_METHOD1 1	
 #define M_VERT_LIG_NEIG_DIST 4.0
 
 #define M_INTERFACE_METHOD2 2
-#define M_LIG_NEIG_DIST 4.0
+#define M_DP_LIG_NEIG_DIST 4.0
 
 #define M_OUTPUT_FILE1_DEFAULT "dpout_explicitp.txt"
 #define M_OUTPUT_FILE2_DEFAULT "dpout_fpocketp.txt"

@@ -68,6 +68,11 @@ static int register_cb(void *v, vmdplugin_t *p) {
         void
 
  */
+/* Close the output files before leaving mdpocket_detect / mdpocket_characterize
+   on an error met after they have been opened */
+#define M_MDP_DETECT_CLOSE { fclose(fout1); fclose(fout2); fclose(fout3); fclose(fout4); fclose(fout5); fclose(timef); }
+#define M_MDP_CHARACT_CLOSE { fclose(descfile); fclose(fout[0]); fclose(fout[1]); fclose(wantedpocket->fpdb); fclose(null); }
+
 void mdpocket_detect(s_mdparams *par) {
     int i = 0, j, k;
 
@@ -200,12 +205,14 @@ void mdpocket_detect(s_mdparams *par) {
                 int rc;
                 if (!par->traj_format) {
                     fprintf(stderr, "Error : you did not specify the format of the MD trajectory with the Y option!\n");
+                    M_MDP_DETECT_CLOSE
                     return;
                 }
                 //                printf("Format of trajectory %s\n", par->traj_format);
                 if (!api) {
                     fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
                     m_flag_error();
+                    M_MDP_DETECT_CLOSE
                     return;
                 }
                 h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
@@ -213,6 +220,7 @@ void mdpocket_detect(s_mdparams *par) {
 
                 if (!h_in) {
                     fprintf(stderr, "Error: could not open file '%s' for reading.\n", par->f_traj);
+                    M_MDP_DETECT_CLOSE
                     return;
                 }
 
@@ -221,6 +229,7 @@ void mdpocket_detect(s_mdparams *par) {
                         fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
                         m_flag_error();
                         api->close_file_read(h_in);
+                        M_MDP_DETECT_CLOSE
                         return;
                     } else {
                         fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");
@@ -520,6 +529,7 @@ void mdpocket_characterize(s_mdparams *par) {
             int rc;
             if (!par->traj_format) {
                 fprintf(stderr, "Error : you did not specify the format of the MD trajectory with the Y option!\n");
+                M_MDP_CHARACT_CLOSE
                 return;
             }
             fprintf(stdout, "Format of trajectory %s %s %d\n", par->traj_format, par->f_traj, inatoms);
@@ -527,6 +537,7 @@ void mdpocket_characterize(s_mdparams *par) {
             if (!api) {
                 fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
                 m_flag_error();
+                M_MDP_CHARACT_CLOSE
                 return;
             }
             h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
@@ -536,6 +547,7 @@ void mdpocket_characterize(s_mdparams *par) {
 
             if (!h_in) {
                 fprintf(stderr, "Error: could not open file '%s' for reading.\n", par->f_traj);
+                M_MDP_CHARACT_CLOSE
                 return;
             }
 
@@ -544,6 +556,7 @@ void mdpocket_characterize(s_mdparams *par) {
                     fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
                     m_flag_error();
                     api->close_file_read(h_in);
+                    M_MDP_CHARACT_CLOSE
                     return;
                 } else {
                     fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");

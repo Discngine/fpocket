@@ -173,7 +173,7 @@ s_dparams* get_dpocket_args(int nargs, char **args) {
        was given (wherever it is on the command line). */
     if (!dist_given) {
         if (par->interface_method == M_INTERFACE_METHOD2)
-            par->interface_dist_crit = M_LIG_NEIG_DIST;
+            par->interface_dist_crit = M_DP_LIG_NEIG_DIST;
         else par->interface_dist_crit = M_VERT_LIG_NEIG_DIST;
     }
 

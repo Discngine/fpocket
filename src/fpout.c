@@ -310,6 +310,9 @@ void write_out_fpocket_info_json(c_lst_pockets *pockets, char *output_file_name,
          json_float(f, "alpha_sphere_density", pdesc->as_density);
          json_float(f, "alpha_sphere_max_pair_dist", pdesc->as_max_dst);
          json_float(f, "normalized_flexibility", pdesc->flex);
+         /* names of these two values up to 4.2.4, kept for existing parsers */
+         json_float(f, "center_of_mass_alpha_sphere_max_dist", pdesc->as_max_dst);
+         json_float(f, "flexibility", pdesc->flex);
          fprintf(f, "\n    }");
       }
    }
