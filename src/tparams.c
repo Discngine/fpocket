@@ -89,6 +89,7 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 		status = 0 ;
 
 	int nstats = 0;
+	int nfargs = 0 ;
 	
 	char *str_lig = NULL,
 		 *str_complex_file = NULL,
@@ -106,6 +107,13 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 		return NULL ;
 	}
 */	
+	/* tpocket's own options are read here and are not given to fpocket,
+	   for which -d and -k mean something else (fpocket's chain selection
+	   remains available as --keep_chains). Everything else is collected in
+	   fargs for get_fpocket_args. */
+	char **fargs = (char **) my_malloc((nargs + 1) * sizeof(char*)) ;
+	fargs[nfargs++] = args[0] ;
+
 	/* Read arguments by flags */
 	for (i = 1; i < nargs; i++) {
 		if (strlen(args[i]) == 2 && args[i][0] == '-' &&
@@ -145,6 +153,7 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 						}
 						break ;
 				case M_PAR_VALID_INPUT_FILE		: str_list_file = args[++i] ; break ;
+				default: fargs[nfargs++] = args[i] ; break ;
 				/*default:
 					//  Check fpocket parameters!!
 					if(!is_fpocket_opt(args[i][1])) {
@@ -154,8 +163,11 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 					break ;*/
 			}
 		}
+		else fargs[nfargs++] = args[i] ;
 	}
-        par->fpar = get_fpocket_args(nargs, args) ;
+	fargs[nfargs] = NULL ;
+        par->fpar = get_fpocket_args(nfargs, fargs) ;
+	my_free(fargs) ;
 	if(status > 0) {
             
 		free_tparams(par) ;
