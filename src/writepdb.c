@@ -95,17 +95,16 @@ void write_pdb_atom_line(FILE *f, const char rec_name[], int id, const char atom
 		insert_buf=insert;
 	}
 	
-	if (id < 100000)
-		sprintf(id_buf, "%5d", id);
-	else
-		sprintf(id_buf, "%05x", id);
+	/* Numbers that do not fit the columns are left as stars */
+	if (id > -10000 && id < 100000)
+		snprintf(id_buf, sizeof(id_buf), "%5d", id);
+	else if (id >= 100000 && id <= 0xfffff)
+		snprintf(id_buf, sizeof(id_buf), "%05x", id);
 
-	if (res_id < 10000)
-		sprintf(res_id_buf, "%4d", res_id);
-	else if (res_id < 65536)
-		sprintf(res_id_buf, "%04x", res_id);
-	else
-		sprintf(res_id_buf, "****");
+	if (res_id > -1000 && res_id < 10000)
+		snprintf(res_id_buf, sizeof(res_id_buf), "%4d", res_id);
+	else if (res_id >= 10000 && res_id < 65536)
+		snprintf(res_id_buf, sizeof(res_id_buf), "%04x", res_id);
 
 	alt_loc = (alt_loc == '\0') ? ' ' : alt_loc;
 
@@ -188,19 +187,20 @@ void write_pqr_atom_line(FILE *f, const char *rec_name, int id, const char *atom
 	/* Record:   0 11.92           N   */
 
 	int status;
-	char id_buf[7],
-		res_id_buf[6];
+	char id_buf[7] = "*****",
+		res_id_buf[6] = "****";
 	/* 		 charge_buf[3] ; */
 
-	if (id < 100000)
-		sprintf(id_buf, "%5d", id);
-	else
-		sprintf(id_buf, "%05x", id);
+	/* Numbers that do not fit the columns are left as stars */
+	if (id > -10000 && id < 100000)
+		snprintf(id_buf, sizeof(id_buf), "%5d", id);
+	else if (id >= 100000 && id <= 0xfffff)
+		snprintf(id_buf, sizeof(id_buf), "%05x", id);
 
-	if (res_id < 10000)
-		sprintf(res_id_buf, "%4d", res_id);
-	else if (res_id < 65536)
-		sprintf(res_id_buf, "%04x", res_id);
+	if (res_id > -1000 && res_id < 10000)
+		snprintf(res_id_buf, sizeof(res_id_buf), "%4d", res_id);
+	else if (res_id >= 10000 && res_id < 65536)
+		snprintf(res_id_buf, sizeof(res_id_buf), "%04x", res_id);
 
 	alt_loc = (alt_loc == '\0') ? ' ' : alt_loc;
 

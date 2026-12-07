@@ -232,6 +232,18 @@ void write_pocket_mmcif_DB(const char out[], s_pocket *pocket, s_pdb *pdb) {
 
 
 
+/* Largest atom id of the structure: the alpha spheres written after the atoms
+ * continue from it, so that no serial number is used twice. */
+static int last_atom_id(s_pdb *pdb) {
+    int i, last = 0;
+    if (pdb->latoms) {
+        for (i = 0; i < pdb->natoms; i++) {
+            if (pdb->latoms[i].id > last) last = pdb->latoms[i].id;
+        }
+    }
+    return last;
+}
+
 /**
    ## FUNCTION: 
         write_single_pdb
@@ -257,6 +269,7 @@ void write_pockets_single_pdb(const char out[], s_pdb *pdb, c_lst_pockets *pocke
     if (f) {
         if (pdb) {
             if (pdb->latoms) write_pdb_atoms(f, pdb->latoms, pdb->natoms);
+            i = last_atom_id(pdb); /* alpha spheres are numbered after the atoms */
         }
 
         if (pockets) {
@@ -264,7 +277,6 @@ void write_pockets_single_pdb(const char out[], s_pdb *pdb, c_lst_pockets *pocke
 
             while (pockets->current) {
                 pockets->current->pocket->v_lst->current = pockets->current->pocket->v_lst->first;
-                i=0;
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
                     
@@ -304,6 +316,7 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
     if (f) {
         if (pdb) {
             if (pdb->latoms) write_mmcif_atoms(f, pdb->latoms, pdb->natoms);
+            i = last_atom_id(pdb); /* _atom_site.id must be unique */
         }
     
     if (pockets) {
@@ -311,7 +324,6 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
 
             while (pockets->current) {
                 pockets->current->pocket->v_lst->current = pockets->current->pocket->v_lst->first;
-                i=0;
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
 
