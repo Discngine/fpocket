@@ -71,9 +71,10 @@ static const char *ST_standard_res_names [] = {
     "HIE", "HID", "HIP", "HSD", "HSE", "HSP"
 } ;
 
-static const int ST_n_standard_nucl_acid_names = 9;
+static const int ST_n_standard_nucl_acid_names = 14;
 static const char *ST_standard_nucl_acid_names [] = {
-    "dG","dC", "dT","dA","A","C","T","G","U"
+    "dG","dC", "dT","dA","A","C","T","G","U",
+    "DA","DC","DG","DT","DU"
 } ;
 
 

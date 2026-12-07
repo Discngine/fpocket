@@ -356,6 +356,8 @@ void rpdb_extract_pdb_atom(char *pdb_line, char *type, int *atm_id, char *name,
         *guess_flag += 1;
     }
     str_trim(symbol); /* remove spaces */
+    if (!strcmp(symbol, "D"))
+        strcpy(symbol, "H"); /* deuterium */
 
     /* Charge */
     if (rlen >= 79)
@@ -414,46 +416,84 @@ void guess_element(char *aname, char *element, char *res_name)
     str_trim(tmp);
     char *ptmp = tmp;
 
-    /* Move to the second caracter if we find a number */
-    if (isdigit(tmp[0]))
+    /* Move to the first caracter that is not a number */
+    while (isdigit((unsigned char)ptmp[0]))
         ptmp = ptmp + 1;
 
-    if (element_in_std_res(res_name))
+    /* The leading letters of the name: element and remoteness (CA, HG2,
+       OP1, CL1, FE...). Keep the first two, count them all. */
+    char alpha[3] = "";
+    int nalpha = 0;
+    while (isalpha((unsigned char)ptmp[nalpha]))
     {
-        /* Check if its a valid element for standard residues in proteins */
+        if (nalpha < 2)
+            alpha[nalpha] = toupper((unsigned char)ptmp[nalpha]);
+        nalpha++;
+    }
 
-        int index = is_valid_prot_element(ptmp, 1);
+    if (nalpha > 0)
+    {
+        int index = -1;
+        if (element_in_std_res(res_name))
+        {
+            /* Check if its a valid element for standard residues in proteins */
+            index = is_valid_prot_element(alpha, 1);
+        }
+        else if (element_in_nucl_acid(res_name))
+        {
+            index = is_valid_nucl_acid_element(alpha, 1);
+        }
+        else if (nalpha == 2 && is_valid_element(alpha, 1) != -1)
+        {
+            /* The whole name is a two-letter element symbol. It is taken as
+               such for a monoatomic residue of that name (CA in CA, FE in
+               FE2), when the first letter cannot be an organic element or
+               hydrogen (FE in HEM, BR1), and for CL and SE. Otherwise the
+               second letter is a remoteness indicator: CA, CE, SG, NA, HG. */
+            int n = strlen(res_name) >= 2 ? 2 : 0;
+            while (isdigit((unsigned char)res_name[n]) || res_name[n] == '+' || res_name[n] == '-')
+                n++;
+            if ((toupper((unsigned char)res_name[0]) == alpha[0] && toupper((unsigned char)res_name[1]) == alpha[1] && res_name[n] == '\0') ||
+                !strchr("CNOSPHD", alpha[0]) || !strcmp(alpha, "CL") || !strcmp(alpha, "SE"))
+            {
+                strcpy(element, alpha);
+                return;
+            }
+        }
+
         if (index != -1)
         {
-            element[0] = ptmp[0];
+            element[0] = alpha[0];
             element[1] = '\0';
-            // element[2] = '\0';
             return;
         }
-    }
-    else if (element_in_nucl_acid(res_name))
-    {
-        int index = is_valid_nucl_acid_element(ptmp, 1);
-        if (index != -1)
+
+        /* Hydrogen and deuterium, whatever follows (HB2, HG, D1) */
+        if (alpha[0] == 'H' || alpha[0] == 'D')
         {
-            element[0] = ptmp[0];
-            element[1] = '\0';
-            // element[2] = '\0';
+            strcpy(element, "H");
             return;
         }
-    }
-    else
-    {
-        int index = is_valid_element(ptmp, 1);
-        if (index != -1)
+
+        /* A one-letter element followed by a remoteness indicator or by
+           nothing (C12, CAA, OP1, SG, F1) */
+        char first[2] = {alpha[0], '\0'};
+        if (is_valid_element(first, 1) != -1)
         {
-            strcpy(element, ptmp);
+            strcpy(element, first);
+            return;
+        }
+
+        /* No one-letter element starts like this: ZN, MG, AL... */
+        if (nalpha >= 2 && is_valid_element(alpha, 1) != -1)
+        {
+            strcpy(element, alpha);
             return;
         }
     }
     /* Here we have a special case... So take the first and second */
     element[0] = ptmp[0];
-    element[1] = ptmp[1];
+    element[1] = ptmp[0] ? ptmp[1] : '\0';
     element[2] = '\0';
 }
 

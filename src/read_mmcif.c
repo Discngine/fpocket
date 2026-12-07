@@ -284,6 +284,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     ; /*here we indicate that a particular model should be read only*/
     for (i = 0; i < inatoms; i++)
     {
+        /* Deuterium: the plugin has no atomic number for the symbol D */
+        if (at_in[i].atomicnumber == 0 && at_in[i].type[0] == 'D')
+            at_in[i].atomicnumber = 1;
 
         if (at_in[i].altloc[0] == '.' || at_in[i].altloc[0] == '\0')
             at_in[i].altloc[0] = ' ';
