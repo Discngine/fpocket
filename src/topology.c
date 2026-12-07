@@ -94,12 +94,16 @@ void read_topology(char *topology_path, s_pdb *pdb){
             molfile_parm7plugin_init();
             molfile_parm7plugin_register(NULL, register_cb);
         }
-        int natoms,i;
+        int natoms=0,i;
         molfile_atom_t *atoms;
         printf("Reading topology\n");
         void *h_in;
         
         h_in=api->open_file_read(topology_path,"parm7",&natoms);          /*open the snapshot*/
+        if(!h_in || natoms<=0){
+            fprintf(stderr,"! Topology file %s could not be read.\n",topology_path);
+            exit(EXIT_FAILURE);
+        }
         
         atoms=(void *)my_calloc(natoms, sizeof(molfile_atom_t));
         fprintf(stdout,"Successfully read %d atoms from topology %s \n",natoms,topology_path);
