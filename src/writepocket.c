@@ -563,7 +563,7 @@ void write_pocket_pqr(const char out[], s_pocket *pocket) {
         fprintf(f, "HEADER 2  - Number of V. Vertices             : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "HEADER 3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "HEADER 4  - Mean alpha-sphere SA              : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "HEADER 5  - Mean B-factor                     : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "HEADER 5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "HEADER 6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "HEADER 7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "HEADER 8  - Volume Score                      : %.4f\n", pocket->pdesc->volume_score);
@@ -628,7 +628,7 @@ void write_pocket_pdb(const char out[], s_pocket *pocket) {
         fprintf(f, "HEADER 2  - Number of alpha spheres           : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "HEADER 3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "HEADER 4  - Mean alpha-sphere Solvent Acc.    : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "HEADER 5  - Mean B-factor of pocket residues  : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "HEADER 5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "HEADER 6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "HEADER 7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "HEADER 8  - Amino Acid based volume Score     : %.4f\n", pocket->pdesc->volume_score);
@@ -706,7 +706,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f, "2  - Number of alpha spheres           : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "4  - Mean alpha-sphere Solvent Acc.    : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "5  - Mean B-factor of pocket residues  : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "8  - Amino Acid based volume Score     : %.4f\n", pocket->pdesc->volume_score);
