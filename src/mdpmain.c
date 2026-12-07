@@ -69,6 +69,6 @@ int main(int argc, char *argv[])
     free_mdparams(par) ;
     //free_all() ;
 
-    return 0 ;
+    return m_error_flagged() ? EXIT_FAILURE : EXIT_SUCCESS ;
 }
 
