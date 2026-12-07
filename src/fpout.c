@@ -308,6 +308,9 @@ void write_out_fpocket_info_json(c_lst_pockets *pockets, char *output_file_name,
          fprintf(f, ",\n      \"charge_score\": %d", pdesc->charge_score);
          json_float(f, "proportion_of_polar_atoms", pdesc->prop_polar_atm);
          json_float(f, "alpha_sphere_density", pdesc->as_density);
+         json_float(f, "alpha_sphere_max_pair_dist", pdesc->as_max_dst);
+         json_float(f, "normalized_flexibility", pdesc->flex);
+         /* names of these two values up to 4.2.4, kept for existing parsers */
          json_float(f, "center_of_mass_alpha_sphere_max_dist", pdesc->as_max_dst);
          json_float(f, "flexibility", pdesc->flex);
          fprintf(f, "\n    }");
@@ -394,7 +397,11 @@ void write_descriptors_DB(c_lst_pockets *pockets, FILE *f)
               p->pdesc->surf_apol_vdw22, p->pdesc->surf_pol_vdw22, p->pdesc->n_abpa);
       for (i = 0; i < 20; i++)
          fprintf(f, " %d", p->pdesc->aa_compo[i]);
-      fprintf(f, " %d %d %d %d %s %s %s", p->pdesc->characterChain1, p->pdesc->characterChain2, p->pdesc->numResChain1, p->pdesc->numResChain2, p->pdesc->ligTag, p->pdesc->nameChain1, p->pdesc->nameChain2);
+      /* A blank chain name is written as "-", so that every row keeps the
+       * same number of space-separated columns. */
+      fprintf(f, " %d %d %d %d %s %s %s", p->pdesc->characterChain1, p->pdesc->characterChain2, p->pdesc->numResChain1, p->pdesc->numResChain2, p->pdesc->ligTag,
+              p->pdesc->nameChain1[strspn(p->pdesc->nameChain1, " ")] ? p->pdesc->nameChain1 : "-",
+              p->pdesc->nameChain2[strspn(p->pdesc->nameChain2, " ")] ? p->pdesc->nameChain2 : "-");
       //fprintf(f,"%s %s %s",p->pdesc->nameChain1,p->pdesc->nameChain2);
       fprintf(f, "\n");
       fflush(f);

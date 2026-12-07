@@ -4,20 +4,20 @@ HEADER It represent the voronoi vertices of a single pocket found by the
 HEADER algorithm.                                                                
 HEADER                                                                           
 HEADER Information about the pocket    10:
-HEADER 0  - Pocket Score                      : 0.0745
+HEADER 0  - Pocket Score                      : 0.0747
 HEADER 1  - Drug Score                        : 0.0008
-HEADER 2  - Number of V. Vertices             :    23
-HEADER 3  - Mean alpha-sphere radius          : 3.9275
-HEADER 4  - Mean alpha-sphere SA              : 0.6139
-HEADER 5  - Mean B-factor                     : 0.5172
+HEADER 2  - Number of V. Vertices             :    22
+HEADER 3  - Mean alpha-sphere radius          : 3.9272
+HEADER 4  - Mean alpha-sphere SA              : 0.6157
+HEADER 5  - Normalized mean B-factor          : 0.5172
 HEADER 6  - Hydrophobicity Score              : 11.0000
 HEADER 7  - Polarity Score                    :     3
 HEADER 8  - Volume Score                      : 4.0000
-HEADER 9  - Real volume (approximation)       : 220.4431
+HEADER 9  - Real volume (approximation)       : 221.2531
 HEADER 10 - Charge Score                      :     0
 HEADER 11 - Local hydrophobic density Score   : 5.0000
 HEADER 12 - Number of apolar alpha sphere     :     6
-HEADER 13 - Proportion of apolar alpha sphere : 0.2609
+HEADER 13 - Proportion of apolar alpha sphere : 0.2727
 ATOM      1    O STP    10      32.915  -8.364 -15.141    0.00     3.68
 ATOM      2    O STP    10      31.690  -9.288 -15.229    0.00     4.33
 ATOM      3    O STP    10      32.139  -8.039 -14.706    0.00     3.89
@@ -35,11 +35,10 @@ ATOM     14    O STP    10      30.878  -8.238 -14.150    0.00     4.42
 ATOM     15    C STP    10      31.668  -7.510 -13.680    0.00     3.58
 ATOM     16    O STP    10      31.550  -7.474 -13.556    0.00     3.60
 ATOM     17    C STP    10      31.898  -7.984 -14.461    0.00     3.91
-ATOM     18    O STP    10      31.962  -8.018 -14.594    0.00     3.94
-ATOM     19    O STP    10      31.419  -8.140 -14.365    0.00     4.15
-ATOM     20    C STP    10      29.136  -5.141 -12.555    0.00     3.75
-ATOM     21    O STP    10      29.159  -5.147 -12.525    0.00     3.77
-ATOM     22    C STP    10      29.161  -5.926 -12.835    0.00     4.08
-ATOM     23    C STP    10      28.929  -5.520 -11.613    0.00     3.63
+ATOM     18    O STP    10      31.419  -8.140 -14.365    0.00     4.15
+ATOM     19    C STP    10      29.136  -5.141 -12.555    0.00     3.75
+ATOM     20    O STP    10      29.159  -5.147 -12.525    0.00     3.77
+ATOM     21    C STP    10      29.161  -5.926 -12.835    0.00     4.08
+ATOM     22    C STP    10      28.929  -5.520 -11.613    0.00     3.63
 TER
 END

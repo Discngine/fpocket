@@ -519,6 +519,8 @@ As you can see, fpocket provides a lot of files and another subdirectory. Howeve
         HETATM    3 APOL STP C   1      28.611  33.141 119.797  0.00  0.00          Ve  
         HETATM    4 APOL STP C   1      26.830  32.143 118.779  0.00  0.00          Ve  
 
+    The occupancy and B-factor columns of the atoms in the files written by fpocket (`*_out.pdb`, `*_atm.pdb` and their mmCIF counterparts, where the B-factor is `_atom_site.B_iso_or_equiv`) do not hold the values of the input structure. For a polar atom of a pocket that fpocket flags as ABPA (a polar atom that the pocket buries), the occupancy column holds the proportion of apolar atoms in its surroundings and the B-factor column its solvent accessible surface area (in Å², with a 1.4 Å probe). Both are 0.00 for all other atoms and for alpha sphere centers.
+
 * `3LKF_pockets.pqr`: This file contains all alpha sphere centers, as the 3LKF_out.pdb file, but contains no information about the protein structure. Furthermore using the pqr format enables writing of the van der Waals radius of atoms explicitely in this file. Here this possibility was used to output the radii of alpha spheres of a pocket. Charging this pqr file, one can analyze more precisely the volume recognized by fpocket. Note that, currently only VMD supports reading this format correctly. PyMOL is able to read pqr file, but does not interpret van der Waals radii.    
 
 * `pockets/`: Well, again a subdirectory. But I promise, it's the last one. For development purposes or easy analysis, fpocket proposes this directory which contains according to the current example:
@@ -746,7 +748,7 @@ This descriptor is normalized with other pockets of the same protein.
 - mean_loc_hyd_dens : mean local hydrophobic density
 - mean_loc_hyd_dens_norm : normalized mean local hydrophobic density
 - polarity_score_norm : normalized polarity score
-- flex : measure of the flexibility of the pocket (B-factor based)
+- flex : measure of the flexibility of the pocket (mean B-factor of the pocket atoms, normalized between 0 and 1 over the pockets of the structure)
 - prop_polar_atm : proportion of polar atoms
 - as_density : alpha sphere density
 - as_density_norm : normalized alpha sphere density

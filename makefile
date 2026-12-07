@@ -25,7 +25,7 @@ FPOCKET     = fpocket
 TPOCKET	    = tpocket
 DPOCKET	    = dpocket
 MDPOCKET    = mdpocket
-CHECK	    = pcheck
+PYTHON	    = python3
 PROGFPOCKET	    = $(PATH_BIN)$(FPOCKET) $(PATH_BIN)$(TPOCKET) $(PATH_BIN)$(DPOCKET)
 PROGALL		= $(PATH_BIN)$(FPOCKET) $(PATH_BIN)$(TPOCKET) $(PATH_BIN)$(DPOCKET) $(PATH_BIN)$(MDPOCKET)
 PROGMDPOCKET    = $(PATH_BIN)$(MDPOCKET)
@@ -79,17 +79,6 @@ QOBJS = $(PATH_QHULL)/libqhull/geom2.o $(PATH_QHULL)/libqhull/geom.o $(PATH_QHUL
 #         $(PATH_QHULL)/libqhull/stat.o $(PATH_QHULL)/libqhull/user.o \
 #         $(PATH_QHULL)/libqhull/usermem.o \
 #         $(PATH_QHULL)/libqhull/userprintf.o $(PATH_QHULL)/libqhull/userprintf_rbox.o $(PATH_QHULL)/qvoronoi/qvoronoi.o $(PATH_QHULL)/qconvex/qconvex.o
-
-CHOBJ = $(PATH_OBJ)check.o $(PATH_OBJ)psorting.o $(PATH_OBJ)pscoring.o \
-		$(PATH_OBJ)utils.o $(PATH_OBJ)pertable.o $(PATH_OBJ)memhandler.o \
-		$(PATH_OBJ)voronoi.o $(PATH_OBJ)sort.o $(PATH_OBJ)calc.o \
-		$(PATH_OBJ)writepdb.o $(PATH_OBJ)rpdb.o $(PATH_OBJ)tparams.o \
-		$(PATH_OBJ)fparams.o $(PATH_OBJ)pocket.o $(PATH_OBJ)refine.o \
-		$(PATH_OBJ)descriptors.o $(PATH_OBJ)aa.o \
-		$(PATH_OBJ)fpocket.o $(PATH_OBJ)write_visu.o  $(PATH_OBJ)fpout.o \
-		$(PATH_OBJ)atom.o $(PATH_OBJ)writepocket.o $(PATH_OBJ)voronoi_lst.o \
-		$(PATH_OBJ)neighbor.o $(PATH_OBJ)asa.o $(PATH_OBJ)clusterlib.o $(PATH_OBJ)energy.o $(PATH_OBJ)read_mmcif.o \
-		
 
 FPOBJ = $(PATH_OBJ)fpmain.o $(PATH_OBJ)psorting.o $(PATH_OBJ)pscoring.o \
 		$(PATH_OBJ)utils.o $(PATH_OBJ)pertable.o $(PATH_OBJ)memhandler.o \
@@ -155,15 +144,12 @@ $(PATH_OBJ)%.o: $(PATH_SRC)%.cpp
 #-----------------------------------------------------------
 
 all: qhull $(PROGALL)
-fpocket: qhull 	$(PROGFPOCKET) # $(PATH_BIN)$(CHECK)
+fpocket: qhull 	$(PROGFPOCKET)
 mdpocket: qhull $(PROGMDPOCKET)
 
 
 qhull:
 	cd src/qhull/ && make
-
-$(PATH_BIN)$(CHECK): $(CHOBJ) $(QOBJS)
-	$(LINKER) $^ -o $@ $(LFLAGS)
 
 $(PATH_BIN)$(FPOCKET): $(FPOBJ) $(QOBJS)
 	$(LINKER) $^ -o $@ $(LFLAGS)
@@ -187,11 +173,10 @@ install:
 	cp $(PATH_MAN)* $(MANDIR)
 	cp $(PATH_LIB)* $(LIBDIR)
 
-check:
-	./$(PATH_BIN)$(CHECK)
-		
-test:
-	./$(PATH_BIN)$(CHECK)
+# Regression tests (need pytest, see tests/environment.yml)
+.PHONY: check test
+check test:
+	$(PYTHON) -m pytest
 
 clean:
 	rm -f $(PATH_QHULL)*.o

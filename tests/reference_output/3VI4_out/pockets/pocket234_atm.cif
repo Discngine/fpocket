@@ -1,26 +1,26 @@
 data_pocket234_atm
 # 
-loop_
 _struct.pdbx_descriptor
-This is a mmcif format file writen by the programm fpocket.                 
+;This is a mmcif format file writen by the programm fpocket.                 
 It represents the atoms contacted by the voronoi vertices of the pocket.  
                                                                            
 Information about the pocket   234:
-0  - Pocket Score                      : -0.2178
-1  - Drug Score                        : 0.0000
-2  - Number of alpha spheres           :    48
-3  - Mean alpha-sphere radius          : 4.1020
-4  - Mean alpha-sphere Solvent Acc.    : 0.4273
-5  - Mean B-factor of pocket residues  : 0.1791
-6  - Hydrophobicity Score              : -4.8462
-7  - Polarity Score                    :     9
-8  - Amino Acid based volume Score     : 3.3846
-9  - Pocket volume (Monte Carlo)       : 673.5042
-10  -Pocket volume (convex hull)       : 112.8188
-11 - Charge Score                      :    -4
-12 - Local hydrophobic density Score   : 1.0000
-13 - Number of apolar alpha sphere     :     2
-14 - Proportion of apolar alpha sphere : 0.0417
+0  - Pocket Score                      : -0.2165
+1  - Drug Score                        : 0.0015
+2  - Number of alpha spheres           :    34
+3  - Mean alpha-sphere radius          : 3.9687
+4  - Mean alpha-sphere Solvent Acc.    : 0.4319
+5  - Normalized mean B-factor          : 0.2267
+6  - Hydrophobicity Score              : 8.2500
+7  - Polarity Score                    :     5
+8  - Amino Acid based volume Score     : 3.5000
+9  - Pocket volume (Monte Carlo)       : 504.2038
+10  -Pocket volume (convex hull)       : 46.7909
+11 - Charge Score                      :     0
+12 - Local hydrophobic density Score   : 6.0000
+13 - Number of apolar alpha sphere     :     7
+14 - Proportion of apolar alpha sphere : 0.2059
+;
 # 
 loop_
 _atom_site.group_PDB
@@ -36,40 +36,33 @@ _atom_site.Cartn_x
 _atom_site.Cartn_y
 _atom_site.Cartn_z
 _atom_site.occupancy
+_atom_site.B_iso_or_equiv
 _atom_site.pdbx_formal_charge
 _atom_site.auth_seq_id
 _atom_site.auth_asym_id
-ATOM    9644     O    O ?  ASP      C 227 ?  -28.847  -58.043  -40.238  -2.28  0 227 C
-ATOM    9618     O    O ?  SER      C 224 ?  -26.919  -61.994  -37.272   0.00  0 224 C
-ATOM    9624     O    O ?  ILE      C 225 ?  -25.159  -58.165  -36.750   0.00  0 225 C
-ATOM    14807    C  CE1 ?  PHE      D 321 ?  -33.502  -57.353  -33.607   0.00  0 321 D
-ATOM    9647     O  OD1 ?  ASP      C 227 ?  -28.691  -63.769  -39.847  -3.21  0 227 C
-ATOM    14079    O   OG ?  SER      D 227 ?  -34.566  -61.377  -37.477  -2.14  0 227 D
-ATOM    14078    C   CB ?  SER      D 227 ?  -34.590  -61.807  -38.823   0.00  0 227 D
-ATOM    22474    N    N ?  GLY      I 2 ?  -32.863  -65.723  -39.102  -1.09  0 5002 G
-ATOM    9620     O   OG ?  SER      C 224 ?  -25.750  -65.320  -36.195  -0.14  0 224 C
-ATOM    14797    O  OE1 ?  GLU      D 320 ?  -32.398  -61.292  -31.154   0.00  0 320 D
-ATOM    22463    N    N ?  ARG      I 1 ?  -30.786  -67.319  -36.521  -0.84  0 5001 G
-ATOM    9645     C   CB ?  ASP      C 227 ?  -28.867  -61.405  -40.187   0.00  0 227 C
-ATOM    9656     O  OD2 ?  ASP      C 228 ?  -32.137  -59.546  -39.844  -0.54  0 228 C
-ATOM    14809    C   CZ ?  PHE      D 321 ?  -33.792  -58.703  -33.471   0.00  0 321 D
-ATOM    22464    C   CA ?  ARG      I 1 ?  -30.988  -66.617  -37.825   0.00  0 5001 G
-ATOM    22477    O    O ?  GLY      I 2 ?  -35.051  -64.742  -37.575  -2.95  0 5002 G
-ATOM    14320    O  OD2 ?  ASP      D 259 ?  -38.410  -63.578  -30.630  -6.83  0 259 D
-ATOM    13349    C   CB ?  SER      D 134 ?  -39.598  -65.491  -33.150   0.00  0 134 D
-ATOM    22489    O    O ?  ASN      I 4 ?  -35.737  -68.374  -33.760   0.00  0 5004 G
-ATOM    22486    N    N ?  ASN      I 4 ?  -36.931  -67.916  -36.268   0.00  0 5004 G
-ATOM    14798    O  OE2 ?  GLU      D 320 ?  -32.607  -63.000  -29.787   0.00  0 320 D
-ATOM    22466    O    O ?  ARG      I 1 ?  -33.208  -67.539  -37.821  -1.07  0 5001 G
-ATOM    9625     C   CB ?  ILE      C 225 ?  -24.101  -60.153  -34.780   0.00  0 225 C
-ATOM    9627     C  CG2 ?  ILE      C 225 ?  -23.940  -61.404  -33.917   0.00  0 225 C
-ATOM    14793    O    O ?  GLU      D 320 ?  -31.366  -56.780  -29.010   0.00  0 320 D
-ATOM    9619     C   CB ?  SER      C 224 ?  -26.170  -64.870  -37.464   0.00  0 224 C
-ATOM    14316    O    O ?  ASP      D 259 ?  -37.143  -60.624  -31.636   0.00  0 259 D
-ATOM    13350    O   OG ?  SER      D 134 ?  -40.132  -64.656  -34.189   0.00  0 134 D
-ATOM    14808    C  CE2 ?  PHE      D 321 ?  -34.473  -59.162  -32.353   0.00  0 321 D
-ATOM    9622     C   CA ?  ILE      C 225 ?  -25.048  -60.439  -35.974   0.00  0 225 C
-ATOM    14325    C   CB ?  ALA      D 260 ?  -37.932  -59.784  -34.778   0.00  0 260 D
-ATOM    22484    O  OD1 ?  ASP      I 3 ?  -40.040  -64.523  -36.614   0.00  0 5003 G
-ATOM    14077    O    O ?  SER      D 227 ?  -37.762  -60.998  -37.955  -2.14  0 227 D
+ATOM    22459    N   NE ?  ARG      H 218 ?   -8.092  -36.231 -107.239   0.81   6.56  0 218 F
+ATOM    22458    C   CD ?  ARG      H 218 ?   -6.791  -35.823 -106.722   0.00   0.00  0 218 F
+ATOM    20811    S   SG ?  CYS      G 219 ?   -3.836  -41.470 -110.855   0.00   0.00  0 219 E
+ATOM    22461    N  NH1 ?  ARG      H 218 ?   -7.714  -35.427 -109.367   0.00   0.00  0 218 F
+ATOM    22460    C   CZ ?  ARG      H 218 ?   -8.506  -36.031 -108.486   0.00   0.00  0 218 F
+ATOM    22462    N  NH2 ?  ARG      H 218 ?   -9.713  -36.443 -108.855   0.00   0.00  0 218 F
+ATOM    22457    C   CG ?  ARG      H 218 ?   -6.654  -36.214 -105.270   0.00   0.00  0 218 F
+ATOM    20800    O    O ?  GLU      G 218 ?   -0.736  -42.507 -107.934   0.56   4.29  0 218 E
+ATOM    20808    C    C ?  CYS      G 219 ?   -4.198  -44.189 -109.027   0.00   0.00  0 219 E
+ATOM    20807    C   CA ?  CYS      G 219 ?   -2.881  -43.473 -109.266   0.00   0.00  0 219 E
+ATOM    21828    O    O ?  GLY      H 132 ?   -3.465  -41.209 -101.776   0.29   9.64  0 132 F
+ATOM    20773    O    O ?  ASN      G 215 ?    2.627  -42.384 -105.436   0.51   1.07  0 215 E
+ATOM    20767    C  CE1 ?  PHE      G 214 ?    1.344  -39.634 -102.736   0.00   0.00  0 214 E
+ATOM    22455    O    O ?  ARG      H 218 ?   -3.228  -35.381 -102.518   0.76   9.64  0 218 F
+ATOM    21826    C   CA ?  GLY      H 132 ?   -2.066  -40.041 -100.211   0.00   0.00  0 132 F
+ATOM    22453    C   CA ?  ARG      H 218 ?   -5.561  -35.547 -103.073   0.00   0.00  0 218 F
+ATOM    20802    C   CG ?  GLU      G 218 ?   -0.745  -45.701 -106.161   0.00   0.00  0 218 E
+ATOM    20805    O  OE2 ?  GLU      G 218 ?   -1.674  -46.752 -104.257   0.38   8.57  0 218 E
+ATOM    20765    C  CD1 ?  PHE      G 214 ?    1.825  -40.412 -101.674   0.00   0.00  0 214 E
+ATOM    21834    O   OG ?  SER      H 133 ?   -2.921  -44.246 -100.436   0.46   5.36  0 133 F
+ATOM    20770    N    N ?  ASN      G 215 ?    3.683  -43.322 -102.878   0.00   0.00  0 215 E
+ATOM    20756    O    O ?  SER      G 213 ?    2.209  -44.453  -98.795   0.28   7.50  0 213 E
+ATOM    20804    O  OE1 ?  GLU      G 218 ?    0.483  -46.317 -104.234   0.48   7.50  0 218 E
+ATOM    20801    C   CB ?  GLU      G 218 ?    0.534  -45.007 -106.580   0.00   0.00  0 218 E
+ATOM    20803    C   CD ?  GLU      G 218 ?   -0.638  -46.301 -104.786   0.00   0.00  0 218 E
 # 

@@ -611,7 +611,7 @@ ATOM    610  CD2 LEU A 100      21.692 -15.132   9.225  0.00  0.00           C 0
 ATOM    611    N HIS A 101      21.448 -14.494   4.054  0.00  0.00           N 0
 ATOM    612   CA HIS A 101      22.447 -14.190   3.021  0.00  0.00           C 0
 ATOM    613    C HIS A 101      22.217 -14.927   1.685  0.00  0.00           C 0
-ATOM    614    O HIS A 101      23.133 -14.951   0.849  0.12  4.29           O 0
+ATOM    614    O HIS A 101      23.133 -14.951   0.849  0.00  0.00           O 0
 ATOM    615   CB HIS A 101      23.897 -14.389   3.518  0.00  0.00           C 0
 ATOM    616   CG HIS A 101      24.123 -13.983   4.940  0.00  0.00           C 0
 ATOM    617  ND1 HIS A 101      24.066 -12.653   5.329  0.66  2.19           N 0
@@ -640,7 +640,7 @@ ATOM    639  NE2 HIS A 118      30.417  -2.504   3.681  0.00  0.00           N 0
 ATOM    640    N GLY A 119      26.632  -6.828   0.720  0.00  0.00           N 0
 ATOM    641   CA GLY A 119      25.661  -7.793   0.211  0.00  0.00           C 0
 ATOM    642    C GLY A 119      25.133  -8.790   1.223  0.00  0.00           C 0
-ATOM    643    O GLY A 119      25.253  -9.999   1.013  0.00  2.14           O 0
+ATOM    643    O GLY A 119      25.253  -9.999   1.013  0.43  2.14           O 0
 ATOM    644    N VAL A 120      24.514  -8.292   2.316  0.00  0.00           N 0
 ATOM    645   CA VAL A 120      23.937  -9.121   3.388  0.00  0.00           C 0
 ATOM    646    C VAL A 120      22.619  -9.826   2.958  0.00  0.00           C 0
@@ -5479,7 +5479,7 @@ ATOM   5486    O GLU B 396      51.490  32.852  -6.969  0.40  7.50           O 0
 ATOM   5487   CB GLU B 396      51.072  32.133  -3.701  0.00  0.00           C 0
 ATOM   5488   CG GLU B 396      50.067  33.266  -3.879  0.00  0.00           C 0
 ATOM   5489   CD GLU B 396      48.626  32.926  -3.541  0.00  0.00           C 0
-ATOM   5490  OE1 GLU B 396      48.343  32.622  -2.358  0.00  0.00           O 0
+ATOM   5490  OE1 GLU B 396      48.343  32.622  -2.358  0.44  5.36           O 0
 ATOM   5491  OE2 GLU B 396      47.779  32.968  -4.463  0.00  0.00           O 0
 ATOM   5492    N ASP B 397      53.416  32.919  -5.797  0.00  0.00           N 0
 ATOM   5493   CA ASP B 397      54.097  33.862  -6.700  0.00  0.00           C 0
@@ -5505,1040 +5505,1036 @@ ATOM   5512   NE ARG B 399      49.684  26.601  -7.647  0.00  0.00           N 0
 ATOM   5513   CZ ARG B 399      49.232  25.856  -6.640  0.00  0.00           C 0
 ATOM   5514  NH1 ARG B 399      48.937  26.412  -5.469  0.72  8.75           N 0
 ATOM   5515  NH2 ARG B 399      49.086  24.552  -6.789  0.00  0.00           N 0
-HETATM    1 APOL STP C   1      38.718 -16.297  31.698  0.00  0.00          Ve  
-HETATM13121  POL STP C   1      38.553 -12.731  38.758  0.00  0.00          Ve  
-HETATM    3 APOL STP C   1      38.892 -16.075  31.758  0.00  0.00          Ve  
-HETATM    4 APOL STP C   1      35.735 -14.973  34.835  0.00  0.00          Ve  
-HETATM    5 APOL STP C   1      35.782 -14.953  34.792  0.00  0.00          Ve  
-HETATM    6 APOL STP C   1      32.787 -13.672  33.707  0.00  0.00          Ve  
-HETATM    7 APOL STP C   1      35.846 -11.622  42.083  0.00  0.00          Ve  
-HETATM    8 APOL STP C   1      38.662 -16.416  31.708  0.00  0.00          Ve  
-HETATM    9 APOL STP C   1      38.675 -16.486  31.613  0.00  0.00          Ve  
-HETATM21706  POL STP C   1      39.759 -13.011  38.653  0.00  0.00          Ve  
-HETATM21724  POL STP C   1      39.384 -12.991  38.409  0.00  0.00          Ve  
-HETATM21724  POL STP C   1      39.001 -12.921  37.943  0.00  0.00          Ve  
-HETATM21725  POL STP C   1      38.569 -12.755  38.675  0.00  0.00          Ve  
-HETATM21725  POL STP C   1      38.722 -12.837  38.082  0.00  0.00          Ve  
-HETATM21725  POL STP C   1      38.489 -12.743  38.709  0.00  0.00          Ve  
-HETATM21740  POL STP C   1      35.801 -11.684  42.592  0.00  0.00          Ve  
-HETATM21740  POL STP C   1      36.478 -11.445  40.993  0.00  0.00          Ve  
-HETATM21740  POL STP C   1      35.662 -11.678  43.085  0.00  0.00          Ve  
-HETATM22755  POL STP C   1      36.877 -12.283  39.210  0.00  0.00          Ve  
-HETATM   20 APOL STP C   1      36.670 -12.288  38.284  0.00  0.00          Ve  
-HETATM22755  POL STP C   1      38.220 -12.721  38.667  0.00  0.00          Ve  
-HETATM22755  POL STP C   1      38.296 -12.770  38.301  0.00  0.00          Ve  
-HETATM   23 APOL STP C   1      35.287 -11.064  41.139  0.00  0.00          Ve  
-HETATM22759  POL STP C   1      36.230 -11.454  40.888  0.00  0.00          Ve  
-HETATM22759  POL STP C   1      36.225 -11.454  40.889  0.00  0.00          Ve  
-HETATM22759  POL STP C   1      36.226 -11.454  40.886  0.00  0.00          Ve  
-HETATM22759  POL STP C   1      34.391 -10.502  41.453  0.00  0.00          Ve  
-HETATM22762  POL STP C   1      36.943 -10.900  41.037  0.00  0.00          Ve  
-HETATM23631  POL STP C   1      36.844 -11.821  42.933  0.00  0.00          Ve  
-HETATM23647  POL STP C   1      33.603 -13.285  33.377  0.00  0.00          Ve  
-HETATM23649  POL STP C   1      34.160 -14.021  31.531  0.00  0.00          Ve  
-HETATM23651  POL STP C   1      34.148 -14.060  31.648  0.00  0.00          Ve  
-HETATM   33 APOL STP C   1      36.613 -15.228  32.885  0.00  0.00          Ve  
-HETATM   34 APOL STP C   1      36.940 -15.263  32.720  0.00  0.00          Ve  
-HETATM   35 APOL STP C   1      33.846 -13.172  34.385  0.00  0.00          Ve  
-HETATM   36 APOL STP C   1      33.728 -12.992  34.487  0.00  0.00          Ve  
-HETATM   37 APOL STP C   1      33.698 -13.112  34.271  0.00  0.00          Ve  
-HETATM   38 APOL STP C   1      35.733 -14.219  34.737  0.00  0.00          Ve  
-HETATM   39 APOL STP C   1      35.951 -14.392  34.577  0.00  0.00          Ve  
-HETATM27700  POL STP C   1      42.535 -16.243  33.442  0.00  0.00          Ve  
-HETATM   41 APOL STP C   1      41.377 -15.654  33.269  0.00  0.00          Ve  
-HETATM27700  POL STP C   1      42.527 -16.212  33.190  0.00  0.00          Ve  
-HETATM28418  POL STP C   1      37.478 -11.540  41.118  0.00  0.00          Ve  
-HETATM   44 APOL STP C   1      37.837 -14.600  33.618  0.00  0.00          Ve  
-HETATM   45 APOL STP C   1      38.027 -13.833  34.921  0.00  0.00          Ve  
-HETATM28475  POL STP C   1      38.171 -13.043  35.581  0.00  0.00          Ve  
-HETATM   47 APOL STP C   1      40.858 -15.349  33.255  0.00  0.00          Ve  
-HETATM   48 APOL STP C   1      38.875 -16.005  31.762  0.00  0.00          Ve  
-HETATM   49 APOL STP C   1      39.077 -15.632  31.285  0.00  0.00          Ve  
-HETATM   50 APOL STP C   1      38.567 -15.887  31.832  0.00  0.00          Ve  
-HETATM   51 APOL STP C   1      38.574 -15.886  31.812  0.00  0.00          Ve  
-HETATM   52 APOL STP C   1      40.510 -15.473  33.243  0.00  0.00          Ve  
-HETATM   53 APOL STP C   1      39.407 -15.852  32.211  0.00  0.00          Ve  
-HETATM   54 APOL STP C   1      40.715 -15.429  33.215  0.00  0.00          Ve  
-HETATM   55 APOL STP C   1      38.737 -15.990  31.734  0.00  0.00          Ve  
-HETATM   56 APOL STP C   1      38.723 -15.969  31.706  0.00  0.00          Ve  
-HETATM32016  POL STP C   1      40.027 -12.981  38.634  0.00  0.00          Ve  
-HETATM   58 APOL STP C   1      39.075 -12.824  37.547  0.00  0.00          Ve  
-HETATM   59 APOL STP C   1      38.982 -12.741  37.432  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      39.537 -14.061  35.470  0.00  0.00          Ve  
-HETATM   61 APOL STP C   1      39.431 -13.895  35.361  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      39.775 -14.365  35.342  0.00  0.00          Ve  
-HETATM   63 APOL STP C   1      40.114 -14.659  34.398  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      39.338 -13.201  36.304  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      39.343 -13.610  35.551  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      40.148 -14.561  35.478  0.00  0.00          Ve  
-HETATM32550  POL STP C   1      40.809 -15.146  33.521  0.00  0.00          Ve  
-HETATM32552  POL STP C   1      42.878 -16.279  33.847  0.00  0.00          Ve  
-HETATM32552  POL STP C   1      42.727 -16.213  33.667  0.00  0.00          Ve  
-HETATM34598  POL STP C   1      35.764 -11.757  43.013  0.00  0.00          Ve  
-HETATM34598  POL STP C   1      36.017 -11.789  43.088  0.00  0.00          Ve  
-HETATM34598  POL STP C   1      36.787 -11.983  43.304  0.00  0.00          Ve  
-HETATM34600  POL STP C   1      35.669 -11.702  43.151  0.00  0.00          Ve  
-HETATM34600  POL STP C   1      35.686 -11.697  43.186  0.00  0.00          Ve  
-HETATM34656  POL STP C   1      40.954 -15.180  33.045  0.00  0.00          Ve  
-HETATM35088  POL STP C   1      39.411 -12.897  36.741  0.00  0.00          Ve  
-HETATM35088  POL STP C   1      39.851 -12.853  37.233  0.00  0.00          Ve  
-HETATM35092  POL STP C   1      39.228 -12.885  36.794  0.00  0.00          Ve  
-HETATM   79 APOL STP C   1      39.110 -12.812  37.372  0.00  0.00          Ve  
-HETATM35092  POL STP C   1      38.488 -12.463  36.932  0.00  0.00          Ve  
-HETATM   81 APOL STP C   1      38.979 -12.737  37.419  0.00  0.00          Ve  
-HETATM36620  POL STP C   1      40.013 -13.351  34.961  0.00  0.00          Ve  
-HETATM    1 APOL STP C   2      13.068  -5.048  -5.696  0.00  0.00          Ve  
-HETATM 6836  POL STP C   2      13.095  -5.039  -5.729  0.00  0.00          Ve  
-HETATM 7867  POL STP C   2      15.246 -10.076  -9.792  0.00  0.00          Ve  
-HETATM 8280  POL STP C   2      13.104  -5.024  -5.732  0.00  0.00          Ve  
-HETATM 8280  POL STP C   2      13.437  -5.359  -5.706  0.00  0.00          Ve  
-HETATM10028  POL STP C   2      15.144  -9.957 -10.033  0.00  0.00          Ve  
-HETATM10868  POL STP C   2      12.839  -4.980  -5.953  0.00  0.00          Ve  
-HETATM10900  POL STP C   2      14.664  -9.316 -10.475  0.00  0.00          Ve  
-HETATM10900  POL STP C   2      15.078  -8.452 -10.033  0.00  0.00          Ve  
-HETATM10900  POL STP C   2      14.468  -8.360 -10.824  0.00  0.00          Ve  
-HETATM10900  POL STP C   2      15.174  -9.780  -9.766  0.00  0.00          Ve  
-HETATM10900  POL STP C   2      15.162  -9.763  -9.791  0.00  0.00          Ve  
-HETATM   13 APOL STP C   2      15.552  -8.501  -9.623  0.00  0.00          Ve  
-HETATM13529  POL STP C   2      15.223  -9.800  -9.679  0.00  0.00          Ve  
-HETATM13529  POL STP C   2      15.330 -10.226  -9.710  0.00  0.00          Ve  
-HETATM13529  POL STP C   2      15.324 -10.243  -9.707  0.00  0.00          Ve  
-HETATM13529  POL STP C   2      15.342 -10.251  -9.707  0.00  0.00          Ve  
-HETATM   18 APOL STP C   2      14.353  -6.230  -5.627  0.00  0.00          Ve  
-HETATM14485  POL STP C   2      14.395  -6.192  -5.616  0.00  0.00          Ve  
-HETATM   20 APOL STP C   2      14.346  -6.658  -5.185  0.00  0.00          Ve  
-HETATM14485  POL STP C   2      14.363  -6.251  -5.675  0.00  0.00          Ve  
-HETATM   22 APOL STP C   2      14.831  -8.067  -7.116  0.00  0.00          Ve  
-HETATM   23 APOL STP C   2      14.821  -7.978  -7.131  0.00  0.00          Ve  
-HETATM   24 APOL STP C   2      14.823  -7.991  -7.136  0.00  0.00          Ve  
-HETATM14487  POL STP C   2      14.825  -7.987  -7.140  0.00  0.00          Ve  
-HETATM14511  POL STP C   2      15.145 -13.621 -13.144  0.00  0.00          Ve  
-HETATM   27 APOL STP C   2      14.619  -7.052  -4.434  0.00  0.00          Ve  
-HETATM   28 APOL STP C   2      14.632  -7.605  -2.965  0.00  0.00          Ve  
-HETATM   29 APOL STP C   2      14.369  -6.936  -5.083  0.00  0.00          Ve  
-HETATM   30 APOL STP C   2      14.817  -8.078  -7.012  0.00  0.00          Ve  
-HETATM19525  POL STP C   2      15.193 -10.444 -10.815  0.00  0.00          Ve  
-HETATM19525  POL STP C   2      15.798 -12.480 -12.208  0.00  0.00          Ve  
-HETATM19526  POL STP C   2      14.655  -9.701 -10.820  0.00  0.00          Ve  
-HETATM19526  POL STP C   2      14.753  -9.727 -10.692  0.00  0.00          Ve  
-HETATM19526  POL STP C   2      14.679  -9.570 -10.699  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      17.338 -14.599 -11.701  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      15.780 -14.395 -12.598  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      15.499 -14.192 -13.139  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      15.732 -14.115 -12.426  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      15.569 -13.946 -12.687  0.00  0.00          Ve  
-HETATM19533  POL STP C   2      16.057 -12.950 -11.968  0.00  0.00          Ve  
-HETATM   42 APOL STP C   2      14.788  -7.808  -2.733  0.00  0.00          Ve  
-HETATM   43 APOL STP C   2      14.661  -7.637  -2.941  0.00  0.00          Ve  
-HETATM   44 APOL STP C   2      14.807  -7.912  -2.784  0.00  0.00          Ve  
-HETATM   45 APOL STP C   2      14.625  -7.056  -4.422  0.00  0.00          Ve  
-HETATM   46 APOL STP C   2      14.685  -7.233  -3.157  0.00  0.00          Ve  
-HETATM   47 APOL STP C   2      14.624  -7.061  -4.404  0.00  0.00          Ve  
-HETATM   48 APOL STP C   2      14.641  -7.592  -2.984  0.00  0.00          Ve  
-HETATM24208  POL STP C   2      15.597  -8.585  -9.505  0.00  0.00          Ve  
-HETATM24208  POL STP C   2      15.865  -8.690  -9.559  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.548  -8.725  -9.403  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.591  -8.883  -9.331  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.467  -8.548  -8.191  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.712  -7.578  -7.960  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.673  -9.186  -9.104  0.00  0.00          Ve  
-HETATM24214  POL STP C   2      15.481  -8.596  -8.198  0.00  0.00          Ve  
-HETATM24323  POL STP C   2      15.423 -14.211 -13.319  0.00  0.00          Ve  
-HETATM24323  POL STP C   2      15.129 -13.656 -13.219  0.00  0.00          Ve  
-HETATM   59 APOL STP C   2      16.402 -11.660  -9.194  0.00  0.00          Ve  
-HETATM27929  POL STP C   2      15.192 -14.171 -12.100  0.00  0.00          Ve  
-HETATM27930  POL STP C   2      16.021 -11.909  -9.959  0.00  0.00          Ve  
-HETATM27931  POL STP C   2      16.270 -13.269 -11.624  0.00  0.00          Ve  
-HETATM   63 APOL STP C   2      15.896 -13.927 -12.180  0.00  0.00          Ve  
-HETATM27932  POL STP C   2      16.552 -13.388 -11.489  0.00  0.00          Ve  
-HETATM   65 APOL STP C   2      16.856 -13.918 -11.528  0.00  0.00          Ve  
-HETATM28977  POL STP C   2      14.456  -8.082 -10.769  0.00  0.00          Ve  
-HETATM28977  POL STP C   2      14.359  -8.136 -10.912  0.00  0.00          Ve  
-HETATM17109  POL STP C   3      27.491 -24.988  26.476  0.00  0.00          Ve  
-HETATM    2 APOL STP C   3      27.632 -28.199  24.512  0.00  0.00          Ve  
-HETATM22051  POL STP C   3      28.301 -23.821  26.005  0.00  0.00          Ve  
-HETATM22051  POL STP C   3      29.833 -22.441  25.405  0.00  0.00          Ve  
-HETATM    5 APOL STP C   3      25.322 -25.392  27.240  0.00  0.00          Ve  
-HETATM22183  POL STP C   3      29.276 -20.988  25.682  0.00  0.00          Ve  
-HETATM22258  POL STP C   3      27.607 -24.979  27.728  0.00  0.00          Ve  
-HETATM22484  POL STP C   3      27.713 -26.871  26.124  0.00  0.00          Ve  
-HETATM22484  POL STP C   3      27.654 -27.200  25.845  0.00  0.00          Ve  
-HETATM22484  POL STP C   3      28.292 -27.860  25.156  0.00  0.00          Ve  
-HETATM   11 APOL STP C   3      29.343 -19.438  24.484  0.00  0.00          Ve  
-HETATM   12 APOL STP C   3      29.265 -19.574  24.530  0.00  0.00          Ve  
-HETATM   13 APOL STP C   3      29.541 -19.601  23.814  0.00  0.00          Ve  
-HETATM   14 APOL STP C   3      26.847 -26.668  28.409  0.00  0.00          Ve  
-HETATM31584  POL STP C   3      27.009 -26.597  28.562  0.00  0.00          Ve  
-HETATM31757  POL STP C   3      27.951 -26.843  26.108  0.00  0.00          Ve  
-HETATM31786  POL STP C   3      29.719 -22.482  25.745  0.00  0.00          Ve  
-HETATM31786  POL STP C   3      29.630 -22.276  25.812  0.00  0.00          Ve  
-HETATM31786  POL STP C   3      29.597 -22.581  25.845  0.00  0.00          Ve  
-HETATM31786  POL STP C   3      29.439 -23.477  26.571  0.00  0.00          Ve  
-HETATM31786  POL STP C   3      29.414 -23.511  26.792  0.00  0.00          Ve  
-HETATM    1 APOL STP C   4      58.352  19.054  -2.805  0.00  0.00          Ve  
-HETATM    2 APOL STP C   4      59.219  19.027  -4.380  0.00  0.00          Ve  
-HETATM 6093  POL STP C   4      58.131  22.890   0.161  0.00  0.00          Ve  
-HETATM 6341  POL STP C   4      66.027  20.625  -9.153  0.00  0.00          Ve  
-HETATM    5 APOL STP C   4      59.704  19.909  -5.831  0.00  0.00          Ve  
-HETATM    6 APOL STP C   4      59.813  18.393  -6.228  0.00  0.00          Ve  
-HETATM 6917  POL STP C   4      64.933  20.330 -15.329  0.00  0.00          Ve  
-HETATM 7462  POL STP C   4      65.943  22.168 -10.772  0.00  0.00          Ve  
-HETATM 7462  POL STP C   4      63.948  20.863 -10.532  0.00  0.00          Ve  
-HETATM 7462  POL STP C   4      65.803  20.569  -9.163  0.00  0.00          Ve  
-HETATM 7462  POL STP C   4      65.688  20.504  -9.159  0.00  0.00          Ve  
-HETATM 7624  POL STP C   4      57.493  22.184  -0.427  0.00  0.00          Ve  
-HETATM 7624  POL STP C   4      57.477  22.211  -0.449  0.00  0.00          Ve  
-HETATM 7624  POL STP C   4      57.557  22.204  -0.433  0.00  0.00          Ve  
-HETATM 7626  POL STP C   4      56.994  21.693  -0.562  0.00  0.00          Ve  
-HETATM   16 APOL STP C   4      57.164  22.154  -0.637  0.00  0.00          Ve  
-HETATM 7628  POL STP C   4      57.143  21.499  -0.706  0.00  0.00          Ve  
-HETATM 8472  POL STP C   4      63.596  21.243 -14.598  0.00  0.00          Ve  
-HETATM 8472  POL STP C   4      64.516  20.273 -15.158  0.00  0.00          Ve  
-HETATM   20 APOL STP C   4      59.109  17.330  -8.913  0.00  0.00          Ve  
-HETATM 9075  POL STP C   4      59.159  17.112  -9.325  0.00  0.00          Ve  
-HETATM 9575  POL STP C   4      56.949  21.482  -1.801  0.00  0.00          Ve  
-HETATM 9580  POL STP C   4      57.602  21.163  -2.072  0.00  0.00          Ve  
-HETATM 9581  POL STP C   4      57.220  20.725  -1.688  0.00  0.00          Ve  
-HETATM 9581  POL STP C   4      57.228  20.635  -1.744  0.00  0.00          Ve  
-HETATM 9582  POL STP C   4      59.689  20.001  -5.861  0.00  0.00          Ve  
-HETATM 9583  POL STP C   4      59.563  20.286  -6.417  0.00  0.00          Ve  
-HETATM11120  POL STP C   4      59.800  15.972  -9.775  0.00  0.00          Ve  
-HETATM11129  POL STP C   4      62.489  20.330 -11.064  0.00  0.00          Ve  
-HETATM   30 APOL STP C   4      61.416  19.420 -11.327  0.00  0.00          Ve  
-HETATM14897  POL STP C   4      62.522  20.618 -12.608  0.00  0.00          Ve  
-HETATM   32 APOL STP C   4      62.479  20.551 -12.497  0.00  0.00          Ve  
-HETATM14902  POL STP C   4      62.525  21.089 -12.305  0.00  0.00          Ve  
-HETATM   34 APOL STP C   4      62.323  20.693 -11.837  0.00  0.00          Ve  
-HETATM   35 APOL STP C   4      62.082  20.485 -11.495  0.00  0.00          Ve  
-HETATM   36 APOL STP C   4      61.904  20.251 -11.083  0.00  0.00          Ve  
-HETATM   37 APOL STP C   4      61.904  20.252 -11.085  0.00  0.00          Ve  
-HETATM   38 APOL STP C   4      61.903  20.250 -11.083  0.00  0.00          Ve  
-HETATM   39 APOL STP C   4      61.950  22.619 -12.878  0.00  0.00          Ve  
-HETATM   40 APOL STP C   4      61.941  21.483 -12.218  0.00  0.00          Ve  
-HETATM   41 APOL STP C   4      61.932  21.149 -11.936  0.00  0.00          Ve  
-HETATM   42 APOL STP C   4      61.814  21.543 -12.216  0.00  0.00          Ve  
-HETATM20674  POL STP C   4      60.391  22.533 -12.847  0.00  0.00          Ve  
-HETATM   44 APOL STP C   4      61.137  22.559 -12.609  0.00  0.00          Ve  
-HETATM20681  POL STP C   4      59.559  20.291  -6.421  0.00  0.00          Ve  
-HETATM20687  POL STP C   4      59.561  20.283  -6.434  0.00  0.00          Ve  
-HETATM20703  POL STP C   4      60.431  19.941  -9.730  0.00  0.00          Ve  
-HETATM20703  POL STP C   4      59.662  20.231  -8.431  0.00  0.00          Ve  
-HETATM20706  POL STP C   4      61.096  22.443 -12.530  0.00  0.00          Ve  
-HETATM20706  POL STP C   4      60.845  22.513 -12.642  0.00  0.00          Ve  
-HETATM20706  POL STP C   4      61.094  22.533 -12.582  0.00  0.00          Ve  
-HETATM20706  POL STP C   4      59.482  18.856  -8.598  0.00  0.00          Ve  
-HETATM20710  POL STP C   4      59.364  19.347  -8.252  0.00  0.00          Ve  
-HETATM20710  POL STP C   4      59.350  19.640  -8.135  0.00  0.00          Ve  
-HETATM 7069  POL STP C   5       8.847   5.122   9.906  0.00  0.00          Ve  
-HETATM 7069  POL STP C   5       8.754   6.676   9.873  0.00  0.00          Ve  
-HETATM 7069  POL STP C   5       6.946   9.046   9.317  0.00  0.00          Ve  
-HETATM 7072  POL STP C   5       8.997   7.121   9.038  0.00  0.00          Ve  
-HETATM 7361  POL STP C   5       8.407   8.289   8.386  0.00  0.00          Ve  
-HETATM 7361  POL STP C   5       8.818   7.945   8.279  0.00  0.00          Ve  
-HETATM11527  POL STP C   5       6.688   8.364   7.429  0.00  0.00          Ve  
-HETATM11537  POL STP C   5       8.292   4.058  10.465  0.00  0.00          Ve  
-HETATM14346  POL STP C   5       9.494   7.079   7.524  0.00  0.00          Ve  
-HETATM14346  POL STP C   5       9.581   7.280   7.449  0.00  0.00          Ve  
-HETATM   11 APOL STP C   5       9.464   7.248   7.488  0.00  0.00          Ve  
-HETATM   12 APOL STP C   5       8.993   7.318   6.334  0.00  0.00          Ve  
-HETATM14346  POL STP C   5       9.752   7.152   7.503  0.00  0.00          Ve  
-HETATM   14 APOL STP C   5       9.486   7.180   7.528  0.00  0.00          Ve  
-HETATM15347  POL STP C   5       8.100   3.851  10.265  0.00  0.00          Ve  
-HETATM   16 APOL STP C   5       9.026   7.340   6.232  0.00  0.00          Ve  
-HETATM   17 APOL STP C   5       8.631   7.277   5.989  0.00  0.00          Ve  
-HETATM   18 APOL STP C   5       8.955   7.287   6.232  0.00  0.00          Ve  
-HETATM24090  POL STP C   5       8.585   3.665  10.450  0.00  0.00          Ve  
-HETATM28866  POL STP C   5       8.781   3.090  10.300  0.00  0.00          Ve  
-HETATM28866  POL STP C   5       8.807   3.198  10.363  0.00  0.00          Ve  
-HETATM28868  POL STP C   5       8.951   2.840  10.679  0.00  0.00          Ve  
-HETATM 5998  POL STP C   6       3.068   0.025  -1.716  0.00  0.00          Ve  
-HETATM 5998  POL STP C   6       2.080  -0.861  -1.368  0.00  0.00          Ve  
-HETATM 6825  POL STP C   6       1.789  -0.107   1.035  0.00  0.00          Ve  
-HETATM 6828  POL STP C   6       1.874  -0.266  -1.037  0.00  0.00          Ve  
-HETATM 6828  POL STP C   6       2.281   0.199  -1.147  0.00  0.00          Ve  
-HETATM    6 APOL STP C   6       4.975  -4.187  -3.066  0.00  0.00          Ve  
-HETATM 8257  POL STP C   6       2.828   0.407   1.709  0.00  0.00          Ve  
-HETATM 8345  POL STP C   6       2.476   2.081  -2.026  0.00  0.00          Ve  
-HETATM 8346  POL STP C   6       2.561   0.883   1.069  0.00  0.00          Ve  
-HETATM10566  POL STP C   6       4.569  -4.202  -2.883  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       1.570  -1.926  -2.183  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       3.205  -3.236  -2.152  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       4.306  -4.636  -2.543  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       4.476  -4.379  -2.650  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       3.655  -4.069  -2.124  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       3.712  -3.986  -2.128  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       4.269  -4.537  -2.470  0.00  0.00          Ve  
-HETATM10568  POL STP C   6       4.290  -4.386  -2.445  0.00  0.00          Ve  
-HETATM10595  POL STP C   6       5.053  -4.317  -2.954  0.00  0.00          Ve  
-HETATM10595  POL STP C   6       5.074  -4.248  -3.039  0.00  0.00          Ve  
-HETATM 9962  POL STP C   7      47.791 -18.414  49.610  0.00  0.00          Ve  
-HETATM 9962  POL STP C   7      47.644 -18.493  49.240  0.00  0.00          Ve  
-HETATM 9962  POL STP C   7      47.611 -18.211  49.362  0.00  0.00          Ve  
-HETATM 9991  POL STP C   7      50.178 -13.412  44.857  0.00  0.00          Ve  
-HETATM 9993  POL STP C   7      46.486 -16.780  49.474  0.00  0.00          Ve  
-HETATM12570  POL STP C   7      47.939 -15.190  49.029  0.00  0.00          Ve  
-HETATM12572  POL STP C   7      49.394 -14.166  47.608  0.00  0.00          Ve  
-HETATM12573  POL STP C   7      50.294 -13.295  45.127  0.00  0.00          Ve  
-HETATM    9 APOL STP C   7      50.473 -13.293  45.779  0.00  0.00          Ve  
-HETATM12573  POL STP C   7      49.416 -12.650  44.529  0.00  0.00          Ve  
-HETATM12573  POL STP C   7      50.114 -13.358  44.876  0.00  0.00          Ve  
-HETATM13063  POL STP C   7      47.168 -16.950  49.748  0.00  0.00          Ve  
-HETATM13064  POL STP C   7      46.709 -16.652  49.654  0.00  0.00          Ve  
-HETATM13064  POL STP C   7      47.736 -15.552  49.120  0.00  0.00          Ve  
-HETATM13065  POL STP C   7      48.332 -15.614  48.304  0.00  0.00          Ve  
-HETATM17408  POL STP C   7      49.677 -14.150  44.006  0.00  0.00          Ve  
-HETATM17410  POL STP C   7      49.377 -13.682  44.287  0.00  0.00          Ve  
-HETATM 7611  POL STP C   8      61.974  19.577   4.344  0.00  0.00          Ve  
-HETATM    2 APOL STP C   8      63.558  20.824   4.871  0.00  0.00          Ve  
-HETATM 7621  POL STP C   8      65.639  20.176   4.891  0.00  0.00          Ve  
-HETATM    4 APOL STP C   8      67.468  21.778   3.492  0.00  0.00          Ve  
-HETATM    5 APOL STP C   8      67.012  21.327   3.489  0.00  0.00          Ve  
-HETATM 9378  POL STP C   8      66.071  20.128   4.842  0.00  0.00          Ve  
-HETATM    7 APOL STP C   8      60.849  19.660   4.661  0.00  0.00          Ve  
-HETATM    8 APOL STP C   8      59.965  20.686   5.596  0.00  0.00          Ve  
-HETATM 9520  POL STP C   8      57.956  20.808   5.277  0.00  0.00          Ve  
-HETATM 9527  POL STP C   8      57.718  20.649   4.876  0.00  0.00          Ve  
-HETATM 9575  POL STP C   8      60.028  17.875   3.685  0.00  0.00          Ve  
-HETATM 9575  POL STP C   8      62.203  17.014   3.451  0.00  0.00          Ve  
-HETATM 9575  POL STP C   8      61.927  19.459   4.305  0.00  0.00          Ve  
-HETATM   14 APOL STP C   8      61.441  18.989   4.223  0.00  0.00          Ve  
-HETATM   15 APOL STP C   8      62.039  18.326   3.983  0.00  0.00          Ve  
-HETATM11251  POL STP C   8      57.364  22.799   6.664  0.00  0.00          Ve  
-HETATM11868  POL STP C   8      55.914  19.180   9.720  0.00  0.00          Ve  
-HETATM12430  POL STP C   8      68.553  22.871   4.460  0.00  0.00          Ve  
-HETATM12454  POL STP C   8      57.080  19.300   8.616  0.00  0.00          Ve  
-HETATM12454  POL STP C   8      57.717  19.790   7.639  0.00  0.00          Ve  
-HETATM12454  POL STP C   8      57.782  19.762   7.296  0.00  0.00          Ve  
-HETATM   22 APOL STP C   8      57.119  23.883   3.534  0.00  0.00          Ve  
-HETATM12473  POL STP C   8      55.979  22.952   5.280  0.00  0.00          Ve  
-HETATM15058  POL STP C   8      57.297  22.719   7.204  0.00  0.00          Ve  
-HETATM15060  POL STP C   8      57.291  22.641   7.239  0.00  0.00          Ve  
-HETATM16550  POL STP C   8      57.972  19.771   7.760  0.00  0.00          Ve  
-HETATM   27 APOL STP C   8      57.969  19.757   7.529  0.00  0.00          Ve  
-HETATM16553  POL STP C   8      56.586  19.479   9.401  0.00  0.00          Ve  
-HETATM16553  POL STP C   8      56.564  19.399   9.388  0.00  0.00          Ve  
-HETATM16553  POL STP C   8      56.638  19.406   9.316  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      58.238  23.122   5.827  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.408  22.850   6.365  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.145  23.089   6.434  0.00  0.00          Ve  
-HETATM   34 APOL STP C   8      57.137  23.069   6.380  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.583  22.537   5.685  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.576  22.539   5.676  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.370  22.875   6.372  0.00  0.00          Ve  
-HETATM21663  POL STP C   8      57.251  22.897   6.217  0.00  0.00          Ve  
-HETATM26592  POL STP C   8      69.307  22.366   6.448  0.00  0.00          Ve  
-HETATM 7562  POL STP C   9      33.854   8.469  14.520  0.00  0.00          Ve  
-HETATM 7562  POL STP C   9      33.633  10.341  14.121  0.00  0.00          Ve  
-HETATM 9339  POL STP C   9      35.557  10.476  14.658  0.00  0.00          Ve  
-HETATM13760  POL STP C   9      36.309  11.364  15.067  0.00  0.00          Ve  
-HETATM18580  POL STP C   9      41.725  12.150  13.169  0.00  0.00          Ve  
-HETATM18580  POL STP C   9      40.364  12.044  13.963  0.00  0.00          Ve  
-HETATM21429  POL STP C   9      42.704  13.481  15.355  0.00  0.00          Ve  
-HETATM21442  POL STP C   9      41.729  12.143  13.166  0.00  0.00          Ve  
-HETATM21488  POL STP C   9      36.219  11.753  15.136  0.00  0.00          Ve  
-HETATM   10 APOL STP C   9      35.324  15.424  16.444  0.00  0.00          Ve  
-HETATM26527  POL STP C   9      36.345  12.789  14.997  0.00  0.00          Ve  
-HETATM26527  POL STP C   9      36.338  11.869  15.113  0.00  0.00          Ve  
-HETATM   13 APOL STP C   9      38.347  12.253  14.540  0.00  0.00          Ve  
-HETATM28120  POL STP C   9      41.800  12.081  13.223  0.00  0.00          Ve  
-HETATM28124  POL STP C   9      42.395  12.844  14.800  0.00  0.00          Ve  
-HETATM28124  POL STP C   9      42.153  12.546  14.723  0.00  0.00          Ve  
-HETATM28124  POL STP C   9      41.791  12.166  13.364  0.00  0.00          Ve  
-HETATM28124  POL STP C   9      41.853  12.206  14.060  0.00  0.00          Ve  
-HETATM   19 APOL STP C   9      35.420  13.523  15.499  0.00  0.00          Ve  
-HETATM30850  POL STP C   9      35.301  15.406  16.437  0.00  0.00          Ve  
-HETATM   21 APOL STP C   9      35.476  14.191  16.098  0.00  0.00          Ve  
-HETATM   22 APOL STP C   9      35.385  15.393  16.515  0.00  0.00          Ve  
-HETATM   23 APOL STP C   9      36.133  15.286  17.331  0.00  0.00          Ve  
-HETATM   24 APOL STP C   9      35.972  15.209  17.022  0.00  0.00          Ve  
-HETATM   25 APOL STP C   9      36.301  14.841  17.194  0.00  0.00          Ve  
-HETATM18750  POL STP C  10      32.915  -8.364 -15.141  0.00  0.00          Ve  
-HETATM18772  POL STP C  10      31.690  -9.288 -15.229  0.00  0.00          Ve  
-HETATM18772  POL STP C  10      32.139  -8.039 -14.706  0.00  0.00          Ve  
-HETATM18773  POL STP C  10      32.696  -8.398 -15.241  0.00  0.00          Ve  
-HETATM18774  POL STP C  10      32.294  -9.308 -15.600  0.00  0.00          Ve  
-HETATM18774  POL STP C  10      32.257  -9.271 -15.537  0.00  0.00          Ve  
-HETATM18774  POL STP C  10      32.458  -8.927 -15.436  0.00  0.00          Ve  
-HETATM20355  POL STP C  10      29.103  -4.470 -12.009  0.00  0.00          Ve  
-HETATM    9 APOL STP C  10      29.097  -4.483 -11.988  0.00  0.00          Ve  
-HETATM20524  POL STP C  10      30.834  -8.368 -14.178  0.00  0.00          Ve  
-HETATM20524  POL STP C  10      30.794  -8.403 -14.177  0.00  0.00          Ve  
-HETATM23796  POL STP C  10      32.166  -7.830 -14.754  0.00  0.00          Ve  
-HETATM23803  POL STP C  10      31.279  -6.978 -12.978  0.00  0.00          Ve  
-HETATM23803  POL STP C  10      30.878  -8.238 -14.150  0.00  0.00          Ve  
-HETATM   15 APOL STP C  10      31.668  -7.510 -13.680  0.00  0.00          Ve  
-HETATM23804  POL STP C  10      31.550  -7.474 -13.556  0.00  0.00          Ve  
-HETATM   17 APOL STP C  10      31.898  -7.984 -14.461  0.00  0.00          Ve  
-HETATM23804  POL STP C  10      31.962  -8.018 -14.594  0.00  0.00          Ve  
-HETATM23804  POL STP C  10      31.419  -8.140 -14.365  0.00  0.00          Ve  
-HETATM   20 APOL STP C  10      29.136  -5.141 -12.555  0.00  0.00          Ve  
-HETATM24371  POL STP C  10      29.159  -5.147 -12.525  0.00  0.00          Ve  
-HETATM   22 APOL STP C  10      29.161  -5.926 -12.835  0.00  0.00          Ve  
-HETATM   23 APOL STP C  10      28.929  -5.520 -11.613  0.00  0.00          Ve  
-HETATM19848  POL STP C  11      50.782   5.406 -22.874  0.00  0.00          Ve  
-HETATM19848  POL STP C  11      51.469   5.693 -23.253  0.00  0.00          Ve  
-HETATM    3 APOL STP C  11      50.782  10.309 -26.524  0.00  0.00          Ve  
-HETATM24879  POL STP C  11      51.681   9.570 -26.062  0.00  0.00          Ve  
-HETATM24880  POL STP C  11      52.769   9.707 -27.174  0.00  0.00          Ve  
-HETATM24880  POL STP C  11      51.872   9.612 -26.505  0.00  0.00          Ve  
-HETATM24880  POL STP C  11      52.050   9.789 -26.692  0.00  0.00          Ve  
-HETATM29470  POL STP C  11      51.978   9.123 -25.973  0.00  0.00          Ve  
-HETATM    9 APOL STP C  11      53.869   9.281 -27.032  0.00  0.00          Ve  
-HETATM29473  POL STP C  11      52.343   9.103 -26.667  0.00  0.00          Ve  
-HETATM   11 APOL STP C  11      53.150   7.419 -27.609  0.00  0.00          Ve  
-HETATM29473  POL STP C  11      52.858   9.198 -27.065  0.00  0.00          Ve  
-HETATM   13 APOL STP C  11      53.220   9.335 -27.020  0.00  0.00          Ve  
-HETATM   14 APOL STP C  11      51.205   9.798 -25.863  0.00  0.00          Ve  
-HETATM29537  POL STP C  11      51.549   5.267 -23.874  0.00  0.00          Ve  
-HETATM29537  POL STP C  11      51.389   5.624 -23.464  0.00  0.00          Ve  
-HETATM29537  POL STP C  11      51.217   5.549 -23.388  0.00  0.00          Ve  
-HETATM   18 APOL STP C  11      52.905   6.838 -26.928  0.00  0.00          Ve  
-HETATM   19 APOL STP C  11      51.487   6.026 -23.656  0.00  0.00          Ve  
-HETATM   20 APOL STP C  11      51.921   7.435 -24.549  0.00  0.00          Ve  
-HETATM   21 APOL STP C  11      51.878   7.638 -24.617  0.00  0.00          Ve  
-HETATM   22 APOL STP C  11      51.859   8.709 -25.593  0.00  0.00          Ve  
-HETATM   23 APOL STP C  11      51.743   8.769 -25.548  0.00  0.00          Ve  
-HETATM   24 APOL STP C  11      51.839   8.560 -25.391  0.00  0.00          Ve  
-HETATM   25 APOL STP C  11      50.574   5.446 -22.815  0.00  0.00          Ve  
-HETATM22927  POL STP C  12      18.457 -11.135  -2.435  0.00  0.00          Ve  
-HETATM22927  POL STP C  12      18.463 -11.140  -2.437  0.00  0.00          Ve  
-HETATM    3 APOL STP C  12      18.470 -12.705  -4.282  0.00  0.00          Ve  
-HETATM24231  POL STP C  12      19.123 -11.995  -4.085  0.00  0.00          Ve  
-HETATM    5 APOL STP C  12      18.466 -12.325  -4.888  0.00  0.00          Ve  
-HETATM24232  POL STP C  12      20.221 -10.755  -2.125  0.00  0.00          Ve  
-HETATM24232  POL STP C  12      18.611 -12.183  -4.360  0.00  0.00          Ve  
-HETATM24232  POL STP C  12      18.522 -11.287  -2.892  0.00  0.00          Ve  
-HETATM24233  POL STP C  12      19.906 -10.735  -2.074  0.00  0.00          Ve  
-HETATM24234  POL STP C  12      19.039 -10.947  -2.368  0.00  0.00          Ve  
-HETATM   11 APOL STP C  12      17.605 -11.766  -5.463  0.00  0.00          Ve  
-HETATM   12 APOL STP C  12      17.969 -12.071  -5.346  0.00  0.00          Ve  
-HETATM   13 APOL STP C  12      17.349 -11.158  -6.727  0.00  0.00          Ve  
-HETATM   14 APOL STP C  12      17.215 -10.929  -4.463  0.00  0.00          Ve  
-HETATM   15 APOL STP C  12      17.433 -11.305  -4.942  0.00  0.00          Ve  
-HETATM29061  POL STP C  12      17.616 -11.101  -4.231  0.00  0.00          Ve  
-HETATM 6130  POL STP C  13      10.650  20.048   0.920  0.00  0.00          Ve  
-HETATM 6130  POL STP C  13       9.937  19.551   0.870  0.00  0.00          Ve  
-HETATM 6130  POL STP C  13      11.823  19.092   2.065  0.00  0.00          Ve  
-HETATM 8654  POL STP C  13      12.124  18.443   2.601  0.00  0.00          Ve  
-HETATM 8662  POL STP C  13      12.375  16.506   1.688  0.00  0.00          Ve  
-HETATM 8663  POL STP C  13      12.535  16.875   2.666  0.00  0.00          Ve  
-HETATM    7 APOL STP C  13      12.998  17.114   3.449  0.00  0.00          Ve  
-HETATM 8664  POL STP C  13      14.578  16.592   2.809  0.00  0.00          Ve  
-HETATM15271  POL STP C  13      15.245  15.547   4.378  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      13.902  14.537   6.159  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      13.862  15.255   5.660  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      13.887  15.519   5.348  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      14.055  14.384   5.796  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      14.078  14.437   5.674  0.00  0.00          Ve  
-HETATM20204  POL STP C  13      14.036  14.038   5.499  0.00  0.00          Ve  
-HETATM   16 APOL STP C  13      13.380  15.851   4.643  0.00  0.00          Ve  
-HETATM20206  POL STP C  13      13.703  15.787   4.908  0.00  0.00          Ve  
-HETATM28857  POL STP C  13      12.318  16.372   2.656  0.00  0.00          Ve  
-HETATM28862  POL STP C  13      12.723  15.723   3.979  0.00  0.00          Ve  
-HETATM   20 APOL STP C  13      12.657  15.905   3.815  0.00  0.00          Ve  
-HETATM   21 APOL STP C  13      12.507  15.766   3.876  0.00  0.00          Ve  
-HETATM   22 APOL STP C  13      12.688  15.838   3.903  0.00  0.00          Ve  
-HETATM 5536  POL STP C  14      52.387  39.108  21.905  0.00  0.00          Ve  
-HETATM 5621  POL STP C  14      52.289  39.093  22.165  0.00  0.00          Ve  
-HETATM 5621  POL STP C  14      52.301  39.040  22.087  0.00  0.00          Ve  
-HETATM 5629  POL STP C  14      47.995  38.494  21.116  0.00  0.00          Ve  
-HETATM 5723  POL STP C  14      46.162  38.035  19.957  0.00  0.00          Ve  
-HETATM 6192  POL STP C  14      47.552  38.462  19.783  0.00  0.00          Ve  
-HETATM 6192  POL STP C  14      48.001  38.496  21.109  0.00  0.00          Ve  
-HETATM 6193  POL STP C  14      45.951  38.011  19.941  0.00  0.00          Ve  
-HETATM 6193  POL STP C  14      46.131  37.996  19.914  0.00  0.00          Ve  
-HETATM 7537  POL STP C  14      51.265  38.303  21.868  0.00  0.00          Ve  
-HETATM 7537  POL STP C  14      49.911  38.166  21.731  0.00  0.00          Ve  
-HETATM 7538  POL STP C  14      51.201  38.262  21.756  0.00  0.00          Ve  
-HETATM 7538  POL STP C  14      50.830  38.169  21.552  0.00  0.00          Ve  
-HETATM 7538  POL STP C  14      51.092  38.049  21.454  0.00  0.00          Ve  
-HETATM 8947  POL STP C  14      46.170  37.902  19.741  0.00  0.00          Ve  
-HETATM 5820  POL STP C  15      27.318  15.191  -3.379  0.00  0.00          Ve  
-HETATM 6305  POL STP C  15      29.477  12.528  -4.468  0.00  0.00          Ve  
-HETATM    3 APOL STP C  15      29.099  12.460  -4.582  0.00  0.00          Ve  
-HETATM    4 APOL STP C  15      27.782  12.093  -5.392  0.00  0.00          Ve  
-HETATM    5 APOL STP C  15      26.716  11.955  -7.372  0.00  0.00          Ve  
-HETATM 7401  POL STP C  15      26.617  13.935  -4.832  0.00  0.00          Ve  
-HETATM    7 APOL STP C  15      27.517  12.491  -5.564  0.00  0.00          Ve  
-HETATM 7403  POL STP C  15      27.391  12.456  -5.733  0.00  0.00          Ve  
-HETATM 7403  POL STP C  15      27.350  12.577  -5.552  0.00  0.00          Ve  
-HETATM   10 APOL STP C  15      28.140  14.788  -3.824  0.00  0.00          Ve  
-HETATM   11 APOL STP C  15      29.782  12.491  -4.661  0.00  0.00          Ve  
-HETATM   12 APOL STP C  15      30.165  14.091  -5.064  0.00  0.00          Ve  
-HETATM12107  POL STP C  15      29.390  12.117  -4.440  0.00  0.00          Ve  
-HETATM12107  POL STP C  15      29.009  12.067  -4.558  0.00  0.00          Ve  
-HETATM12107  POL STP C  15      28.012  11.590  -5.129  0.00  0.00          Ve  
-HETATM12108  POL STP C  15      30.465  10.825  -5.199  0.00  0.00          Ve  
-HETATM12112  POL STP C  15      27.964  11.503  -5.206  0.00  0.00          Ve  
-HETATM   18 APOL STP C  15      27.144  11.745  -6.317  0.00  0.00          Ve  
-HETATM12114  POL STP C  15      26.885  11.778  -6.625  0.00  0.00          Ve  
-HETATM12114  POL STP C  15      26.601  11.637  -6.780  0.00  0.00          Ve  
-HETATM   21 APOL STP C  15      26.891  11.492  -7.043  0.00  0.00          Ve  
-HETATM   22 APOL STP C  15      26.673  11.693  -7.219  0.00  0.00          Ve  
-HETATM21083  POL STP C  15      26.630  11.681  -7.241  0.00  0.00          Ve  
-HETATM   24 APOL STP C  15      26.758  11.687  -6.935  0.00  0.00          Ve  
-HETATM21085  POL STP C  15      26.677  11.656  -6.899  0.00  0.00          Ve  
-HETATM16380  POL STP C  16      51.016  29.406  30.289  0.00  0.00          Ve  
-HETATM16381  POL STP C  16      51.793  28.690  30.251  0.00  0.00          Ve  
-HETATM    3 APOL STP C  16      51.115  29.270  29.734  0.00  0.00          Ve  
-HETATM    4 APOL STP C  16      50.842  29.308  29.341  0.00  0.00          Ve  
-HETATM20730  POL STP C  16      51.796  28.684  30.226  0.00  0.00          Ve  
-HETATM    6 APOL STP C  16      51.812  28.418  29.984  0.00  0.00          Ve  
-HETATM    7 APOL STP C  16      50.867  29.203  29.275  0.00  0.00          Ve  
-HETATM    8 APOL STP C  16      51.372  28.240  29.109  0.00  0.00          Ve  
-HETATM26170  POL STP C  16      52.022  28.659  30.415  0.00  0.00          Ve  
-HETATM   10 APOL STP C  16      50.249  27.212  28.119  0.00  0.00          Ve  
-HETATM   11 APOL STP C  16      50.325  27.197  28.123  0.00  0.00          Ve  
-HETATM   12 APOL STP C  16      50.600  27.560  28.224  0.00  0.00          Ve  
-HETATM   13 APOL STP C  16      49.316  27.750  28.012  0.00  0.00          Ve  
-HETATM   14 APOL STP C  16      49.749  28.013  28.230  0.00  0.00          Ve  
-HETATM   15 APOL STP C  16      50.563  29.012  28.967  0.00  0.00          Ve  
-HETATM30807  POL STP C  16      50.270  28.143  28.308  0.00  0.00          Ve  
-HETATM30807  POL STP C  16      50.050  28.220  28.302  0.00  0.00          Ve  
-HETATM   18 APOL STP C  16      50.423  29.453  29.225  0.00  0.00          Ve  
-HETATM   19 APOL STP C  16      50.164  29.554  29.225  0.00  0.00          Ve  
-HETATM   20 APOL STP C  16      49.826  30.996  28.586  0.00  0.00          Ve  
-HETATM   21 APOL STP C  16      50.118  30.416  28.696  0.00  0.00          Ve  
-HETATM    1 APOL STP C  17      56.915   6.721 -16.025  0.00  0.00          Ve  
-HETATM19761  POL STP C  17      57.148   7.610 -18.305  0.00  0.00          Ve  
-HETATM    3 APOL STP C  17      53.515   7.599 -10.812  0.00  0.00          Ve  
-HETATM19764  POL STP C  17      56.384   7.967 -15.845  0.00  0.00          Ve  
-HETATM19770  POL STP C  17      52.891   9.332 -10.399  0.00  0.00          Ve  
-HETATM24779  POL STP C  17      55.537   6.660 -14.840  0.00  0.00          Ve  
-HETATM    7 APOL STP C  17      55.840   6.859 -15.083  0.00  0.00          Ve  
-HETATM    8 APOL STP C  17      54.481   6.271 -12.756  0.00  0.00          Ve  
-HETATM    9 APOL STP C  17      53.917   7.031 -11.857  0.00  0.00          Ve  
-HETATM   10 APOL STP C  17      54.604   6.452 -12.647  0.00  0.00          Ve  
-HETATM   11 APOL STP C  17      54.195   6.712 -12.768  0.00  0.00          Ve  
-HETATM   12 APOL STP C  17      53.157   7.528 -11.110  0.00  0.00          Ve  
-HETATM26075  POL STP C  17      52.293   7.704 -10.604  0.00  0.00          Ve  
-HETATM26075  POL STP C  17      51.950   7.606 -10.550  0.00  0.00          Ve  
-HETATM26075  POL STP C  17      52.207   7.722 -10.640  0.00  0.00          Ve  
-HETATM30310  POL STP C  17      51.680   7.490 -10.542  0.00  0.00          Ve  
-HETATM30314  POL STP C  17      51.105   7.226 -10.021  0.00  0.00          Ve  
-HETATM32970  POL STP C  17      57.014   8.006 -18.387  0.00  0.00          Ve  
-HETATM32977  POL STP C  17      56.592   8.495 -17.477  0.00  0.00          Ve  
-HETATM33433  POL STP C  17      51.073   7.282 -10.089  0.00  0.00          Ve  
-HETATM33442  POL STP C  17      51.671   7.515 -10.471  0.00  0.00          Ve  
-HETATM33442  POL STP C  17      51.666   7.500 -10.502  0.00  0.00          Ve  
-HETATM33442  POL STP C  17      51.556   7.458 -10.386  0.00  0.00          Ve  
-HETATM 5509  POL STP C  18      25.499  10.715   3.609  0.00  0.00          Ve  
-HETATM 5510  POL STP C  18      25.694  10.623   3.833  0.00  0.00          Ve  
-HETATM 5514  POL STP C  18      24.687   9.488   5.864  0.00  0.00          Ve  
-HETATM    4 APOL STP C  18      22.859   8.703   7.027  0.00  0.00          Ve  
-HETATM    5 APOL STP C  18      24.248   9.211   6.318  0.00  0.00          Ve  
-HETATM 5657  POL STP C  18      25.806   8.175   2.347  0.00  0.00          Ve  
-HETATM 5822  POL STP C  18      24.851  10.480   2.502  0.00  0.00          Ve  
-HETATM    8 APOL STP C  18      22.845   8.669   7.021  0.00  0.00          Ve  
-HETATM    9 APOL STP C  18      22.970   8.179   6.723  0.00  0.00          Ve  
-HETATM   10 APOL STP C  18      24.307   7.159   5.380  0.00  0.00          Ve  
-HETATM 7348  POL STP C  18      25.920   8.450  -1.040  0.00  0.00          Ve  
-HETATM 8227  POL STP C  18      25.103   6.896   3.529  0.00  0.00          Ve  
-HETATM 8227  POL STP C  18      24.810   6.562   4.117  0.00  0.00          Ve  
-HETATM   14 APOL STP C  18      24.378   6.238   4.597  0.00  0.00          Ve  
-HETATM 8227  POL STP C  18      24.426   5.927   4.628  0.00  0.00          Ve  
-HETATM   16 APOL STP C  18      22.169   8.682   6.923  0.00  0.00          Ve  
-HETATM   17 APOL STP C  18      22.433   8.384   6.927  0.00  0.00          Ve  
-HETATM   18 APOL STP C  18      22.411   8.365   6.939  0.00  0.00          Ve  
-HETATM   19 APOL STP C  18      22.533   7.804   6.581  0.00  0.00          Ve  
-HETATM   20 APOL STP C  18      24.684  10.982   2.907  0.00  0.00          Ve  
-HETATM10799  POL STP C  18      24.800  10.348   2.339  0.00  0.00          Ve  
-HETATM10801  POL STP C  18      24.711  10.520   2.375  0.00  0.00          Ve  
-HETATM10801  POL STP C  18      24.626  10.623   2.394  0.00  0.00          Ve  
-HETATM10803  POL STP C  18      24.893   9.161  -0.034  0.00  0.00          Ve  
-HETATM10803  POL STP C  18      25.371   8.509   1.935  0.00  0.00          Ve  
-HETATM10805  POL STP C  18      25.047   8.767   0.122  0.00  0.00          Ve  
-HETATM10805  POL STP C  18      25.309   8.288   0.887  0.00  0.00          Ve  
-HETATM12101  POL STP C  18      26.861   8.179  -1.923  0.00  0.00          Ve  
-HETATM12105  POL STP C  18      26.724   8.695  -2.455  0.00  0.00          Ve  
-HETATM12105  POL STP C  18      26.723   8.695  -2.457  0.00  0.00          Ve  
-HETATM14209  POL STP C  18      26.012   7.631   1.120  0.00  0.00          Ve  
-HETATM   32 APOL STP C  18      26.476   8.066  -1.252  0.00  0.00          Ve  
-HETATM14214  POL STP C  18      26.865   7.983  -1.657  0.00  0.00          Ve  
-HETATM   34 APOL STP C  18      24.048   6.132   4.635  0.00  0.00          Ve  
-HETATM   35 APOL STP C  18      24.021   6.016   4.651  0.00  0.00          Ve  
-HETATM    1 APOL STP C  19      52.153  34.158   8.198  0.00  0.00          Ve  
-HETATM 9538  POL STP C  19      50.298  28.580   6.408  0.00  0.00          Ve  
-HETATM12266  POL STP C  19      56.844  34.895  12.125  0.00  0.00          Ve  
-HETATM12467  POL STP C  19      52.020  28.056   8.725  0.00  0.00          Ve  
-HETATM    5 APOL STP C  19      51.811  28.458   8.256  0.00  0.00          Ve  
-HETATM    6 APOL STP C  19      51.850  28.526   5.109  0.00  0.00          Ve  
-HETATM    7 APOL STP C  19      51.876  28.500   5.060  0.00  0.00          Ve  
-HETATM16045  POL STP C  19      50.592  28.905  10.088  0.00  0.00          Ve  
-HETATM16045  POL STP C  19      50.822  28.931   9.799  0.00  0.00          Ve  
-HETATM16048  POL STP C  19      50.450  29.900   8.291  0.00  0.00          Ve  
-HETATM16053  POL STP C  19      52.379  32.918   8.650  0.00  0.00          Ve  
-HETATM16056  POL STP C  19      52.520  32.467   8.587  0.00  0.00          Ve  
-HETATM16056  POL STP C  19      52.446  32.168   8.549  0.00  0.00          Ve  
-HETATM   14 APOL STP C  19      52.996  32.649   8.770  0.00  0.00          Ve  
-HETATM16058  POL STP C  19      52.080  30.019   7.882  0.00  0.00          Ve  
-HETATM16058  POL STP C  19      51.372  29.108   7.744  0.00  0.00          Ve  
-HETATM16058  POL STP C  19      51.369  29.120   7.758  0.00  0.00          Ve  
-HETATM16058  POL STP C  19      51.452  29.000   7.838  0.00  0.00          Ve  
-HETATM   19 APOL STP C  19      55.378  32.243   9.023  0.00  0.00          Ve  
-HETATM   20 APOL STP C  19      51.967  28.389   8.295  0.00  0.00          Ve  
-HETATM16579  POL STP C  19      51.986  28.715   5.763  0.00  0.00          Ve  
-HETATM16579  POL STP C  19      52.175  29.138   7.026  0.00  0.00          Ve  
-HETATM16579  POL STP C  19      52.087  29.055   7.035  0.00  0.00          Ve  
-HETATM   24 APOL STP C  19      53.198  32.810   8.868  0.00  0.00          Ve  
-HETATM   25 APOL STP C  19      53.728  32.893   8.953  0.00  0.00          Ve  
-HETATM   26 APOL STP C  19      55.432  33.107   9.277  0.00  0.00          Ve  
-HETATM   27 APOL STP C  19      53.581  34.353   9.340  0.00  0.00          Ve  
-HETATM21107  POL STP C  19      53.652  34.516   9.646  0.00  0.00          Ve  
-HETATM   29 APOL STP C  19      51.073  26.960   4.038  0.00  0.00          Ve  
-HETATM26087  POL STP C  19      53.731  34.411  10.467  0.00  0.00          Ve  
-HETATM26089  POL STP C  19      57.043  34.453  12.781  0.00  0.00          Ve  
-HETATM26089  POL STP C  19      54.251  34.875  11.289  0.00  0.00          Ve  
-HETATM26091  POL STP C  19      54.546  34.832  11.653  0.00  0.00          Ve  
-HETATM26091  POL STP C  19      56.771  34.773  12.159  0.00  0.00          Ve  
-HETATM26096  POL STP C  19      56.722  34.811  12.028  0.00  0.00          Ve  
-HETATM   36 APOL STP C  19      55.453  33.085   9.304  0.00  0.00          Ve  
-HETATM   37 APOL STP C  19      55.566  33.512   9.292  0.00  0.00          Ve  
-HETATM   38 APOL STP C  19      55.536  33.453   9.282  0.00  0.00          Ve  
-HETATM   39 APOL STP C  19      55.290  33.390   9.273  0.00  0.00          Ve  
-HETATM   40 APOL STP C  19      55.439  33.138   9.280  0.00  0.00          Ve  
-HETATM30327  POL STP C  19      56.507  33.809  14.292  0.00  0.00          Ve  
-HETATM 6605  POL STP C  20      38.590  12.288 -30.431  0.00  0.00          Ve  
-HETATM    2 APOL STP C  20      38.719  12.310 -30.372  0.00  0.00          Ve  
-HETATM    3 APOL STP C  20      38.704  12.415 -30.492  0.00  0.00          Ve  
-HETATM19670  POL STP C  20      39.297   7.857 -27.054  0.00  0.00          Ve  
-HETATM    5 APOL STP C  20      39.411   7.755 -26.924  0.00  0.00          Ve  
-HETATM    6 APOL STP C  20      39.553   7.800 -26.692  0.00  0.00          Ve  
-HETATM22866  POL STP C  20      39.371   7.954 -26.902  0.00  0.00          Ve  
-HETATM24588  POL STP C  20      40.722   9.877 -29.934  0.00  0.00          Ve  
-HETATM24641  POL STP C  20      40.615  10.052 -29.892  0.00  0.00          Ve  
-HETATM24641  POL STP C  20      40.596  11.689 -30.210  0.00  0.00          Ve  
-HETATM   11 APOL STP C  20      40.032  13.244 -29.677  0.00  0.00          Ve  
-HETATM   12 APOL STP C  20      38.798  12.222 -30.191  0.00  0.00          Ve  
-HETATM   13 APOL STP C  20      39.375  11.984 -30.008  0.00  0.00          Ve  
-HETATM27776  POL STP C  20      39.926   9.013 -28.229  0.00  0.00          Ve  
-HETATM27779  POL STP C  20      39.514   8.845 -26.970  0.00  0.00          Ve  
-HETATM   16 APOL STP C  20      39.390   9.751 -26.166  0.00  0.00          Ve  
-HETATM29310  POL STP C  20      40.631   9.259 -29.906  0.00  0.00          Ve  
-HETATM   18 APOL STP C  20      40.206  13.249 -29.615  0.00  0.00          Ve  
-HETATM   19 APOL STP C  20      40.254  13.085 -29.612  0.00  0.00          Ve  
-HETATM 5774  POL STP C  21      47.950  29.459  -3.929  0.00  0.00          Ve  
-HETATM 7162  POL STP C  21      47.171  29.588  -5.669  0.00  0.00          Ve  
-HETATM    3 APOL STP C  21      47.492  30.603  -7.046  0.00  0.00          Ve  
-HETATM 7263  POL STP C  21      47.182  31.152  -7.563  0.00  0.00          Ve  
-HETATM 7437  POL STP C  21      46.311  29.326  -4.949  0.00  0.00          Ve  
-HETATM 9240  POL STP C  21      48.024  32.772  -8.094  0.00  0.00          Ve  
-HETATM 9244  POL STP C  21      47.081  32.741  -8.609  0.00  0.00          Ve  
-HETATM 9244  POL STP C  21      47.379  32.477  -9.096  0.00  0.00          Ve  
-HETATM16210  POL STP C  21      48.841  29.440  -3.721  0.00  0.00          Ve  
-HETATM   10 APOL STP C  21      48.851  29.542  -4.066  0.00  0.00          Ve  
-HETATM21173  POL STP C  21      50.409  27.792  -2.576  0.00  0.00          Ve  
-HETATM21173  POL STP C  21      50.172  27.542  -2.089  0.00  0.00          Ve  
-HETATM21173  POL STP C  21      49.795  28.855  -2.980  0.00  0.00          Ve  
-HETATM   14 APOL STP C  21      50.995  27.215  -1.676  0.00  0.00          Ve  
-HETATM21174  POL STP C  21      49.210  28.754  -2.281  0.00  0.00          Ve  
-HETATM21174  POL STP C  21      49.326  28.892  -2.536  0.00  0.00          Ve  
-HETATM    1 APOL STP C  22      34.768  -3.399 -24.503  0.00  0.00          Ve  
-HETATM14680  POL STP C  22      33.795  -3.333 -22.775  0.00  0.00          Ve  
-HETATM14688  POL STP C  22      33.210  -2.244 -23.209  0.00  0.00          Ve  
-HETATM19553  POL STP C  22      30.565  -0.765 -19.669  0.00  0.00          Ve  
-HETATM19708  POL STP C  22      33.106  -1.976 -23.108  0.00  0.00          Ve  
-HETATM19708  POL STP C  22      33.042  -1.629 -22.606  0.00  0.00          Ve  
-HETATM19710  POL STP C  22      33.834  -0.838 -24.914  0.00  0.00          Ve  
-HETATM20406  POL STP C  22      33.095  -1.135 -21.143  0.00  0.00          Ve  
-HETATM20406  POL STP C  22      32.675  -0.819 -20.815  0.00  0.00          Ve  
-HETATM20406  POL STP C  22      32.689  -0.853 -20.420  0.00  0.00          Ve  
-HETATM29908  POL STP C  22      34.027  -0.438 -24.305  0.00  0.00          Ve  
-HETATM29908  POL STP C  22      33.867  -0.791 -24.875  0.00  0.00          Ve  
-HETATM   13 APOL STP C  22      33.070  -8.194 -21.274  0.00  0.00          Ve  
-HETATM32884  POL STP C  22      33.507  -8.856 -18.632  0.00  0.00          Ve  
-HETATM32884  POL STP C  22      32.997  -8.758 -20.068  0.00  0.00          Ve  
-HETATM   16 APOL STP C  22      33.083  -7.317 -21.800  0.00  0.00          Ve  
-HETATM   17 APOL STP C  22      33.760  -5.386 -21.981  0.00  0.00          Ve  
-HETATM32888  POL STP C  22      34.151  -3.662 -21.708  0.00  0.00          Ve  
-HETATM35321  POL STP C  22      32.859  -1.006 -20.112  0.00  0.00          Ve  
-HETATM35323  POL STP C  22      33.268  -1.301 -20.641  0.00  0.00          Ve  
-HETATM15461  POL STP C  23      23.003  -9.174  -1.401  0.00  0.00          Ve  
-HETATM15471  POL STP C  23      22.874  -9.297  -1.806  0.00  0.00          Ve  
-HETATM16011  POL STP C  23      25.806  -3.253  -6.262  0.00  0.00          Ve  
-HETATM17679  POL STP C  23      22.873  -9.301  -1.816  0.00  0.00          Ve  
-HETATM19217  POL STP C  23      28.630  -4.689  -3.318  0.00  0.00          Ve  
-HETATM19217  POL STP C  23      29.025  -5.128  -3.258  0.00  0.00          Ve  
-HETATM21146  POL STP C  23      24.421   0.503  -6.920  0.00  0.00          Ve  
-HETATM21146  POL STP C  23      24.015   0.448  -7.052  0.00  0.00          Ve  
-HETATM21146  POL STP C  23      25.738  -3.166  -6.342  0.00  0.00          Ve  
-HETATM21146  POL STP C  23      25.762  -3.152  -6.311  0.00  0.00          Ve  
-HETATM21146  POL STP C  23      24.318  -2.766  -7.142  0.00  0.00          Ve  
-HETATM   12 APOL STP C  23      31.412  -5.210  -1.368  0.00  0.00          Ve  
-HETATM   13 APOL STP C  23      29.350  -5.272  -3.115  0.00  0.00          Ve  
-HETATM   14 APOL STP C  23      31.264  -4.653  -1.662  0.00  0.00          Ve  
-HETATM   15 APOL STP C  23      31.243  -4.543  -1.603  0.00  0.00          Ve  
-HETATM   16 APOL STP C  23      31.692  -6.153  -0.368  0.00  0.00          Ve  
-HETATM   17 APOL STP C  23      31.224  -4.269  -0.883  0.00  0.00          Ve  
-HETATM   18 APOL STP C  23      30.607  -6.898  -2.605  0.00  0.00          Ve  
-HETATM24219  POL STP C  23      25.771  -6.017  -4.442  0.00  0.00          Ve  
-HETATM24219  POL STP C  23      24.262  -7.039  -3.529  0.00  0.00          Ve  
-HETATM24230  POL STP C  23      23.960  -8.747  -3.468  0.00  0.00          Ve  
-HETATM24233  POL STP C  23      23.789  -7.255  -3.380  0.00  0.00          Ve  
-HETATM26063  POL STP C  23      25.797  -5.981  -4.451  0.00  0.00          Ve  
-HETATM26063  POL STP C  23      25.876  -4.796  -5.106  0.00  0.00          Ve  
-HETATM26067  POL STP C  23      27.026  -5.250  -4.763  0.00  0.00          Ve  
-HETATM26067  POL STP C  23      26.384  -4.379  -5.298  0.00  0.00          Ve  
-HETATM26130  POL STP C  23      24.327  -2.689  -7.226  0.00  0.00          Ve  
-HETATM26130  POL STP C  23      25.219  -2.488  -7.228  0.00  0.00          Ve  
-HETATM26130  POL STP C  23      24.359   0.391  -7.127  0.00  0.00          Ve  
-HETATM26130  POL STP C  23      24.154   0.402  -7.124  0.00  0.00          Ve  
-HETATM26130  POL STP C  23      24.436   0.554  -7.407  0.00  0.00          Ve  
-HETATM29038  POL STP C  23      22.503  -6.630  -2.857  0.00  0.00          Ve  
-HETATM29038  POL STP C  23      23.612  -7.175  -3.175  0.00  0.00          Ve  
-HETATM29038  POL STP C  23      23.725  -6.935  -3.036  0.00  0.00          Ve  
-HETATM29046  POL STP C  23      22.864  -9.276  -1.806  0.00  0.00          Ve  
-HETATM29054  POL STP C  23      22.860  -9.280  -1.835  0.00  0.00          Ve  
-HETATM29054  POL STP C  23      22.918  -9.060  -2.196  0.00  0.00          Ve  
-HETATM29054  POL STP C  23      22.603  -9.206  -2.001  0.00  0.00          Ve  
-HETATM30392  POL STP C  23      24.270  -2.662  -7.221  0.00  0.00          Ve  
-HETATM30392  POL STP C  23      24.285  -2.667  -7.225  0.00  0.00          Ve  
-HETATM30412  POL STP C  23      25.294  -2.037  -7.214  0.00  0.00          Ve  
-HETATM30412  POL STP C  23      24.740  -0.210  -7.150  0.00  0.00          Ve  
-HETATM30414  POL STP C  23      25.535  -1.684  -6.942  0.00  0.00          Ve  
-HETATM30414  POL STP C  23      25.464  -0.967  -6.808  0.00  0.00          Ve  
-HETATM12909  POL STP C  24      38.052  -5.563  21.061  0.00  0.00          Ve  
-HETATM17311  POL STP C  24      39.295 -10.205  22.455  0.00  0.00          Ve  
-HETATM17311  POL STP C  24      39.846  -9.918  22.328  0.00  0.00          Ve  
-HETATM18609  POL STP C  24      39.459  -9.642  22.620  0.00  0.00          Ve  
-HETATM18610  POL STP C  24      39.760  -9.621  22.493  0.00  0.00          Ve  
-HETATM18610  POL STP C  24      38.456  -8.289  22.538  0.00  0.00          Ve  
-HETATM22343  POL STP C  24      39.978  -2.061  19.667  0.00  0.00          Ve  
-HETATM    8 APOL STP C  24      38.052  -2.090  20.456  0.00  0.00          Ve  
-HETATM    9 APOL STP C  24      38.994  -3.229  19.616  0.00  0.00          Ve  
-HETATM   10 APOL STP C  24      38.616  -3.905  19.883  0.00  0.00          Ve  
-HETATM   11 APOL STP C  24      41.710  -7.941  20.585  0.00  0.00          Ve  
-HETATM   12 APOL STP C  24      42.052  -6.909  19.605  0.00  0.00          Ve  
-HETATM23662  POL STP C  24      42.226  -6.863  19.613  0.00  0.00          Ve  
-HETATM23662  POL STP C  24      40.843  -8.178  21.336  0.00  0.00          Ve  
-HETATM23662  POL STP C  24      41.076  -6.837  20.203  0.00  0.00          Ve  
-HETATM23664  POL STP C  24      40.532  -8.301  21.720  0.00  0.00          Ve  
-HETATM23664  POL STP C  24      39.551  -6.545  21.486  0.00  0.00          Ve  
-HETATM   18 APOL STP C  24      37.644  -1.252  20.955  0.00  0.00          Ve  
-HETATM   19 APOL STP C  24      38.991   0.789  21.384  0.00  0.00          Ve  
-HETATM   20 APOL STP C  24      38.999   0.613  21.126  0.00  0.00          Ve  
-HETATM12460  POL STP C  25      53.852  17.737   9.396  0.00  0.00          Ve  
-HETATM12460  POL STP C  25      53.842  17.733   9.477  0.00  0.00          Ve  
-HETATM12460  POL STP C  25      53.884  17.779   9.436  0.00  0.00          Ve  
-HETATM16412  POL STP C  25      53.150  16.197  10.175  0.00  0.00          Ve  
-HETATM16412  POL STP C  25      53.177  16.203  10.244  0.00  0.00          Ve  
-HETATM16412  POL STP C  25      52.733  17.351  11.528  0.00  0.00          Ve  
-HETATM26663  POL STP C  25      53.344  16.669  10.815  0.00  0.00          Ve  
-HETATM26663  POL STP C  25      54.231  17.361  11.277  0.00  0.00          Ve  
-HETATM26665  POL STP C  25      52.866  17.299  11.689  0.00  0.00          Ve  
-HETATM26665  POL STP C  25      53.374  16.899  10.803  0.00  0.00          Ve  
-HETATM26665  POL STP C  25      53.320  16.764  10.787  0.00  0.00          Ve  
-HETATM26665  POL STP C  25      53.140  17.019  11.099  0.00  0.00          Ve  
-HETATM26686  POL STP C  25      53.277  15.996  10.226  0.00  0.00          Ve  
-HETATM30832  POL STP C  25      52.661  17.452  11.824  0.00  0.00          Ve  
-HETATM30832  POL STP C  25      52.761  17.389  11.820  0.00  0.00          Ve  
-HETATM15642  POL STP C  26      31.473   5.467 -21.501  0.00  0.00          Ve  
-HETATM20514  POL STP C  26      29.584   5.010 -17.426  0.00  0.00          Ve  
-HETATM24332  POL STP C  26      29.101   4.963 -17.893  0.00  0.00          Ve  
-HETATM25543  POL STP C  26      28.537   5.198 -17.632  0.00  0.00          Ve  
-HETATM25670  POL STP C  26      29.689   5.075 -17.461  0.00  0.00          Ve  
-HETATM    6 APOL STP C  26      28.925   5.677 -18.542  0.00  0.00          Ve  
-HETATM29823  POL STP C  26      28.200   5.209 -17.509  0.00  0.00          Ve  
-HETATM32833  POL STP C  26      31.198   5.681 -21.137  0.00  0.00          Ve  
-HETATM32833  POL STP C  26      29.320   5.308 -18.492  0.00  0.00          Ve  
-HETATM   10 APOL STP C  26      29.318   5.311 -18.494  0.00  0.00          Ve  
-HETATM32837  POL STP C  26      30.372   6.856 -21.024  0.00  0.00          Ve  
-HETATM   12 APOL STP C  26      30.700   6.225 -20.051  0.00  0.00          Ve  
-HETATM32838  POL STP C  26      29.866   5.791 -19.038  0.00  0.00          Ve  
-HETATM   14 APOL STP C  26      30.521   6.485 -20.060  0.00  0.00          Ve  
-HETATM32844  POL STP C  26      30.025   6.348 -19.535  0.00  0.00          Ve  
-HETATM32844  POL STP C  26      29.722   6.352 -19.453  0.00  0.00          Ve  
-HETATM 6797  POL STP C  27      27.546   3.202   9.584  0.00  0.00          Ve  
-HETATM 8227  POL STP C  27      25.759   3.130   4.071  0.00  0.00          Ve  
-HETATM 9960  POL STP C  27      25.433   3.013   4.053  0.00  0.00          Ve  
-HETATM 9960  POL STP C  27      25.954   2.724   4.526  0.00  0.00          Ve  
-HETATM 9960  POL STP C  27      26.883   1.469   5.642  0.00  0.00          Ve  
-HETATM    6 APOL STP C  27      25.405   2.999   4.039  0.00  0.00          Ve  
-HETATM10700  POL STP C  27      26.500   3.160   3.376  0.00  0.00          Ve  
-HETATM    8 APOL STP C  27      24.865   2.980   4.055  0.00  0.00          Ve  
-HETATM10709  POL STP C  27      26.911   1.396   5.769  0.00  0.00          Ve  
-HETATM10709  POL STP C  27      26.452   1.687   6.104  0.00  0.00          Ve  
-HETATM10709  POL STP C  27      26.267   2.081   7.242  0.00  0.00          Ve  
-HETATM10710  POL STP C  27      27.124   2.092   8.626  0.00  0.00          Ve  
-HETATM10710  POL STP C  27      27.626   1.929   8.824  0.00  0.00          Ve  
-HETATM15557  POL STP C  27      28.723   1.101   7.543  0.00  0.00          Ve  
-HETATM15557  POL STP C  27      27.012   1.369   5.683  0.00  0.00          Ve  
-HETATM15557  POL STP C  27      27.006   1.347   5.742  0.00  0.00          Ve  
-HETATM15557  POL STP C  27      26.832   0.380   5.345  0.00  0.00          Ve  
-HETATM15557  POL STP C  27      26.793   0.250   5.783  0.00  0.00          Ve  
-HETATM 9047  POL STP C  28      36.573  22.592 -25.732  0.00  0.00          Ve  
-HETATM 9047  POL STP C  28      37.790  20.788 -26.805  0.00  0.00          Ve  
-HETATM 9047  POL STP C  28      37.801  19.291 -26.293  0.00  0.00          Ve  
-HETATM 9047  POL STP C  28      37.920  20.008 -26.509  0.00  0.00          Ve  
-HETATM 9047  POL STP C  28      37.569  21.880 -26.596  0.00  0.00          Ve  
-HETATM 9048  POL STP C  28      36.613  22.660 -25.765  0.00  0.00          Ve  
-HETATM10088  POL STP C  28      35.212  15.722 -26.860  0.00  0.00          Ve  
-HETATM10088  POL STP C  28      37.277  19.233 -26.395  0.00  0.00          Ve  
-HETATM10088  POL STP C  28      37.405  18.866 -26.240  0.00  0.00          Ve  
-HETATM15809  POL STP C  28      37.935  18.999 -26.088  0.00  0.00          Ve  
-HETATM15809  POL STP C  28      38.062  19.117 -26.054  0.00  0.00          Ve  
-HETATM15809  POL STP C  28      37.487  18.510 -26.024  0.00  0.00          Ve  
-HETATM   13 APOL STP C  28      39.297  23.093 -26.478  0.00  0.00          Ve  
-HETATM25156  POL STP C  28      37.383  18.232 -25.589  0.00  0.00          Ve  
-HETATM25166  POL STP C  28      36.414  16.160 -25.996  0.00  0.00          Ve  
-HETATM25166  POL STP C  28      36.511  16.334 -25.983  0.00  0.00          Ve  
-HETATM   17 APOL STP C  28      39.745  21.820 -26.001  0.00  0.00          Ve  
-HETATM   18 APOL STP C  28      38.363  19.171 -26.031  0.00  0.00          Ve  
-HETATM29985  POL STP C  28      36.415  16.160 -25.995  0.00  0.00          Ve  
-HETATM29985  POL STP C  28      36.465  16.199 -25.983  0.00  0.00          Ve  
-HETATM29985  POL STP C  28      36.561  16.030 -25.725  0.00  0.00          Ve  
-HETATM19552  POL STP C  29      26.199  -1.572 -18.208  0.00  0.00          Ve  
-HETATM    2 APOL STP C  29      25.494  -1.874 -17.565  0.00  0.00          Ve  
-HETATM20339  POL STP C  29      24.300  -2.044 -17.790  0.00  0.00          Ve  
-HETATM24332  POL STP C  29      28.301   2.313 -18.288  0.00  0.00          Ve  
-HETATM24358  POL STP C  29      27.388  -2.416 -17.340  0.00  0.00          Ve  
-HETATM24365  POL STP C  29      27.210  -2.694 -18.062  0.00  0.00          Ve  
-HETATM24365  POL STP C  29      27.402  -2.509 -17.450  0.00  0.00          Ve  
-HETATM24365  POL STP C  29      27.849  -5.502 -16.527  0.00  0.00          Ve  
-HETATM24365  POL STP C  29      27.465  -2.794 -18.668  0.00  0.00          Ve  
-HETATM24366  POL STP C  29      27.837  -4.185 -18.066  0.00  0.00          Ve  
-HETATM25453  POL STP C  29      26.521  -7.204 -15.682  0.00  0.00          Ve  
-HETATM25455  POL STP C  29      27.840  -6.227 -16.023  0.00  0.00          Ve  
-HETATM25455  POL STP C  29      27.797  -7.446 -15.777  0.00  0.00          Ve  
-HETATM29810  POL STP C  29      26.050   0.699 -18.749  0.00  0.00          Ve  
-HETATM29810  POL STP C  29      26.441   0.542 -18.628  0.00  0.00          Ve  
-HETATM29812  POL STP C  29      27.474   1.779 -18.131  0.00  0.00          Ve  
-HETATM29812  POL STP C  29      26.946   1.319 -17.700  0.00  0.00          Ve  
-HETATM32833  POL STP C  29      28.212   1.672 -18.980  0.00  0.00          Ve  
-HETATM   19 APOL STP C  29      26.231  -1.341 -17.812  0.00  0.00          Ve  
-HETATM   20 APOL STP C  29      26.385  -1.124 -17.222  0.00  0.00          Ve  
-HETATM35297  POL STP C  29      26.458   0.650 -18.269  0.00  0.00          Ve  
-HETATM35297  POL STP C  29      26.541   0.810 -17.985  0.00  0.00          Ve  
-HETATM   23 APOL STP C  29      25.915   1.083 -17.775  0.00  0.00          Ve  
-HETATM 8547  POL STP C  30      66.058  23.763  10.983  0.00  0.00          Ve  
-HETATM    2 APOL STP C  30      65.458  20.232  15.267  0.00  0.00          Ve  
-HETATM12254  POL STP C  30      64.827  22.149  13.275  0.00  0.00          Ve  
-HETATM12254  POL STP C  30      65.247  22.568  12.877  0.00  0.00          Ve  
-HETATM16286  POL STP C  30      63.348  23.605  13.396  0.00  0.00          Ve  
-HETATM    6 APOL STP C  30      64.288  20.513  16.103  0.00  0.00          Ve  
-HETATM    7 APOL STP C  30      65.008  20.219  15.030  0.00  0.00          Ve  
-HETATM    8 APOL STP C  30      65.052  20.223  15.137  0.00  0.00          Ve  
-HETATM16872  POL STP C  30      64.377  20.276  14.345  0.00  0.00          Ve  
-HETATM16881  POL STP C  30      64.503  22.394  13.334  0.00  0.00          Ve  
-HETATM21295  POL STP C  30      62.916  23.326  13.373  0.00  0.00          Ve  
-HETATM21295  POL STP C  30      63.275  23.571  13.448  0.00  0.00          Ve  
-HETATM21295  POL STP C  30      63.275  23.570  13.449  0.00  0.00          Ve  
-HETATM21610  POL STP C  30      64.265  21.943  12.774  0.00  0.00          Ve  
-HETATM26577  POL STP C  30      66.079  23.765  10.978  0.00  0.00          Ve  
-HETATM26581  POL STP C  30      66.480  23.163   9.212  0.00  0.00          Ve  
-HETATM30973  POL STP C  30      62.634  18.669  14.206  0.00  0.00          Ve  
-HETATM    1 APOL STP C  31      50.317  -1.304 -13.872  0.00  0.00          Ve  
-HETATM    2 APOL STP C  31      50.130  -1.905 -13.902  0.00  0.00          Ve  
-HETATM    3 APOL STP C  31      50.258  -1.603 -13.957  0.00  0.00          Ve  
-HETATM13295  POL STP C  31      50.111  -3.733 -18.020  0.00  0.00          Ve  
-HETATM13296  POL STP C  31      51.051  -3.605 -16.717  0.00  0.00          Ve  
-HETATM    6 APOL STP C  31      50.388  -1.928 -14.097  0.00  0.00          Ve  
-HETATM13296  POL STP C  31      51.165  -2.398 -14.516  0.00  0.00          Ve  
-HETATM    8 APOL STP C  31      50.222  -2.158 -15.192  0.00  0.00          Ve  
-HETATM    9 APOL STP C  31      51.122  -2.307 -14.291  0.00  0.00          Ve  
-HETATM   10 APOL STP C  31      50.513  -1.968 -14.140  0.00  0.00          Ve  
-HETATM   11 APOL STP C  31      50.061  -0.532 -13.640  0.00  0.00          Ve  
-HETATM16630  POL STP C  31      49.890  -0.344 -13.579  0.00  0.00          Ve  
-HETATM   13 APOL STP C  31      50.408  -0.697 -13.634  0.00  0.00          Ve  
-HETATM16630  POL STP C  31      50.414  -0.573 -13.560  0.00  0.00          Ve  
-HETATM22970  POL STP C  31      50.226  -1.963 -13.981  0.00  0.00          Ve  
-HETATM22970  POL STP C  31      50.318  -1.963 -14.049  0.00  0.00          Ve  
-HETATM22973  POL STP C  31      50.415  -2.497 -13.877  0.00  0.00          Ve  
-HETATM   18 APOL STP C  31      49.997  -2.089 -13.753  0.00  0.00          Ve  
-HETATM    1 APOL STP C  32      48.691  -5.019  18.075  0.00  0.00          Ve  
-HETATM    2 APOL STP C  32      49.251  -5.958  18.214  0.00  0.00          Ve  
-HETATM32180  POL STP C  32      48.268  -8.435  16.441  0.00  0.00          Ve  
-HETATM32180  POL STP C  32      48.673  -5.017  18.048  0.00  0.00          Ve  
-HETATM32181  POL STP C  32      49.264  -6.088  18.153  0.00  0.00          Ve  
-HETATM32187  POL STP C  32      48.395  -7.872  17.248  0.00  0.00          Ve  
-HETATM32190  POL STP C  32      47.355  -7.370  16.771  0.00  0.00          Ve  
-HETATM    8 APOL STP C  32      48.697  -5.085  18.060  0.00  0.00          Ve  
-HETATM    9 APOL STP C  32      48.710  -5.105  18.062  0.00  0.00          Ve  
-HETATM   10 APOL STP C  32      48.696  -5.080  18.060  0.00  0.00          Ve  
-HETATM32606  POL STP C  32      49.001  -4.363  17.638  0.00  0.00          Ve  
-HETATM34785  POL STP C  32      49.095  -4.286  17.563  0.00  0.00          Ve  
-HETATM34785  POL STP C  32      49.163  -3.030  15.523  0.00  0.00          Ve  
-HETATM34785  POL STP C  32      49.479  -2.939  15.948  0.00  0.00          Ve  
-HETATM34785  POL STP C  32      49.007  -3.148  15.944  0.00  0.00          Ve  
-HETATM35093  POL STP C  32      49.541  -4.397  18.385  0.00  0.00          Ve  
-HETATM   17 APOL STP C  32      49.669  -4.688  18.924  0.00  0.00          Ve  
-HETATM    1 APOL STP C  33      54.518  -1.864  21.314  0.00  0.00          Ve  
-HETATM28457  POL STP C  33      54.785  -2.827  19.205  0.00  0.00          Ve  
-HETATM28457  POL STP C  33      54.787  -2.382  18.335  0.00  0.00          Ve  
-HETATM    4 APOL STP C  33      54.470  -1.637  21.298  0.00  0.00          Ve  
-HETATM    5 APOL STP C  33      54.678   0.617  17.737  0.00  0.00          Ve  
-HETATM    6 APOL STP C  33      54.295  -1.514  21.593  0.00  0.00          Ve  
-HETATM    7 APOL STP C  33      54.328  -2.284  21.920  0.00  0.00          Ve  
-HETATM32167  POL STP C  33      54.356  -2.464  19.828  0.00  0.00          Ve  
-HETATM32167  POL STP C  33      54.476  -2.651  19.454  0.00  0.00          Ve  
-HETATM32606  POL STP C  33      54.393  -2.030  18.405  0.00  0.00          Ve  
-HETATM32606  POL STP C  33      54.297  -2.438  19.549  0.00  0.00          Ve  
-HETATM32606  POL STP C  33      54.314  -2.475  19.419  0.00  0.00          Ve  
-HETATM   13 APOL STP C  33      54.175  -1.421  19.985  0.00  0.00          Ve  
-HETATM   14 APOL STP C  33      54.321   0.067  17.661  0.00  0.00          Ve  
-HETATM32708  POL STP C  33      54.272  -2.414  22.057  0.00  0.00          Ve  
-HETATM 6308  POL STP C  34      22.125  18.383 -11.193  0.00  0.00          Ve  
-HETATM 6308  POL STP C  34      22.349  17.905 -11.968  0.00  0.00          Ve  
-HETATM 6308  POL STP C  34      23.748  16.330 -12.130  0.00  0.00          Ve  
-HETATM 7431  POL STP C  34      25.922  17.859 -14.397  0.00  0.00          Ve  
-HETATM 8867  POL STP C  34      26.021  18.286 -15.209  0.00  0.00          Ve  
-HETATM 8867  POL STP C  34      26.870  19.156 -14.964  0.00  0.00          Ve  
-HETATM 8867  POL STP C  34      27.147  19.804 -15.108  0.00  0.00          Ve  
-HETATM 8868  POL STP C  34      25.526  17.727 -16.650  0.00  0.00          Ve  
-HETATM 9219  POL STP C  34      25.967  17.887 -14.340  0.00  0.00          Ve  
-HETATM11576  POL STP C  34      24.333  17.506 -15.076  0.00  0.00          Ve  
-HETATM11577  POL STP C  34      23.082  17.449 -12.832  0.00  0.00          Ve  
-HETATM   12 APOL STP C  34      23.761  16.524 -12.572  0.00  0.00          Ve  
-HETATM   13 APOL STP C  34      24.289  17.106 -13.641  0.00  0.00          Ve  
-HETATM   14 APOL STP C  34      24.333  16.814 -13.397  0.00  0.00          Ve  
-HETATM11577  POL STP C  34      24.510  17.160 -14.188  0.00  0.00          Ve  
-HETATM   16 APOL STP C  34      24.674  16.606 -13.905  0.00  0.00          Ve  
-HETATM   17 APOL STP C  34      24.750  16.243 -14.030  0.00  0.00          Ve  
-HETATM12162  POL STP C  34      27.242  21.371 -15.990  0.00  0.00          Ve  
-HETATM15520  POL STP C  34      25.263  16.400 -16.069  0.00  0.00          Ve  
-HETATM15525  POL STP C  34      24.715  15.859 -15.264  0.00  0.00          Ve  
-HETATM17368  POL STP C  35      24.144 -11.950  20.024  0.00  0.00          Ve  
-HETATM17368  POL STP C  35      25.144 -11.732  19.701  0.00  0.00          Ve  
-HETATM    3 APOL STP C  35      21.735 -15.405  19.066  0.00  0.00          Ve  
-HETATM    4 APOL STP C  35      22.278 -15.765  18.047  0.00  0.00          Ve  
-HETATM18836  POL STP C  35      22.754 -13.857  18.073  0.00  0.00          Ve  
-HETATM    6 APOL STP C  35      25.373 -11.822  19.192  0.00  0.00          Ve  
-HETATM    7 APOL STP C  35      23.761 -12.439  18.890  0.00  0.00          Ve  
-HETATM    8 APOL STP C  35      23.307 -12.406  18.066  0.00  0.00          Ve  
-HETATM20023  POL STP C  35      23.006 -13.492  18.112  0.00  0.00          Ve  
-HETATM   10 APOL STP C  35      23.090 -14.483  17.274  0.00  0.00          Ve  
-HETATM20024  POL STP C  35      22.932 -13.928  17.758  0.00  0.00          Ve  
-HETATM22361  POL STP C  35      23.693 -11.150  21.409  0.00  0.00          Ve  
-HETATM22363  POL STP C  35      24.114 -11.328  20.491  0.00  0.00          Ve  
-HETATM   14 APOL STP C  35      23.596 -11.058  19.745  0.00  0.00          Ve  
-HETATM   15 APOL STP C  35      21.810 -15.351  19.942  0.00  0.00          Ve  
-HETATM27982  POL STP C  35      23.328 -13.188  20.767  0.00  0.00          Ve  
-HETATM   17 APOL STP C  35      22.981 -12.650  21.781  0.00  0.00          Ve  
-HETATM37915  POL STP C  36      55.608   8.440  33.989  0.00  0.00          Ve  
-HETATM    2 APOL STP C  36      55.619   8.423  33.946  0.00  0.00          Ve  
-HETATM37917  POL STP C  36      52.760   9.290  35.428  0.00  0.00          Ve  
-HETATM37917  POL STP C  36      54.126   9.184  36.056  0.00  0.00          Ve  
-HETATM    5 APOL STP C  36      51.872   7.512  33.518  0.00  0.00          Ve  
-HETATM38625  POL STP C  36      48.622   7.062  36.211  0.00  0.00          Ve  
-HETATM38625  POL STP C  36      48.791   6.848  35.958  0.00  0.00          Ve  
-HETATM38625  POL STP C  36      50.647   7.696  35.102  0.00  0.00          Ve  
-HETATM38625  POL STP C  36      50.577   7.611  35.103  0.00  0.00          Ve  
-HETATM38802  POL STP C  36      52.224   8.112  33.678  0.00  0.00          Ve  
-HETATM38806  POL STP C  36      52.563   8.841  34.504  0.00  0.00          Ve  
-HETATM38806  POL STP C  36      52.189   8.408  33.997  0.00  0.00          Ve  
-HETATM38833  POL STP C  36      52.803   7.953  33.560  0.00  0.00          Ve  
-HETATM38837  POL STP C  36      54.460   8.236  34.556  0.00  0.00          Ve  
-HETATM38838  POL STP C  36      53.402   8.239  33.928  0.00  0.00          Ve  
-HETATM38838  POL STP C  36      55.523   8.323  33.896  0.00  0.00          Ve  
-HETATM   17 APOL STP C  36      55.535   8.325  33.883  0.00  0.00          Ve  
-HETATM12901  POL STP C  37      32.865 -10.530  29.322  0.00  0.00          Ve  
-HETATM    2 APOL STP C  37      33.044 -10.217  29.194  0.00  0.00          Ve  
-HETATM    3 APOL STP C  37      33.472 -10.003  29.313  0.00  0.00          Ve  
-HETATM17134  POL STP C  37      32.904 -10.261  29.087  0.00  0.00          Ve  
-HETATM17137  POL STP C  37      33.465 -10.000  29.293  0.00  0.00          Ve  
-HETATM17169  POL STP C  37      37.275  -8.568  26.908  0.00  0.00          Ve  
-HETATM17170  POL STP C  37      33.788  -9.453  29.230  0.00  0.00          Ve  
-HETATM18611  POL STP C  37      37.617  -8.010  25.788  0.00  0.00          Ve  
-HETATM18611  POL STP C  37      37.611  -8.065  26.035  0.00  0.00          Ve  
-HETATM18611  POL STP C  37      37.401  -6.374  26.370  0.00  0.00          Ve  
-HETATM23646  POL STP C  37      33.814  -9.637  29.559  0.00  0.00          Ve  
-HETATM23646  POL STP C  37      33.653 -10.200  29.591  0.00  0.00          Ve  
-HETATM23647  POL STP C  37      33.556 -10.534  29.791  0.00  0.00          Ve  
-HETATM23647  POL STP C  37      33.546 -10.566  29.886  0.00  0.00          Ve  
-HETATM27305  POL STP C  37      38.435  -4.756  26.892  0.00  0.00          Ve  
-HETATM27306  POL STP C  37      40.805  -4.467  25.953  0.00  0.00          Ve  
-HETATM28472  POL STP C  37      34.097  -9.154  29.501  0.00  0.00          Ve  
-HETATM28472  POL STP C  37      34.096  -9.163  29.510  0.00  0.00          Ve  
-HETATM28472  POL STP C  37      36.867  -8.349  27.880  0.00  0.00          Ve  
-HETATM28473  POL STP C  37      37.375  -9.291  28.664  0.00  0.00          Ve  
-HETATM28473  POL STP C  37      36.129  -9.472  29.213  0.00  0.00          Ve  
-HETATM28473  POL STP C  37      37.491  -9.317  28.774  0.00  0.00          Ve  
-HETATM28510  POL STP C  37      40.989  -4.408  25.727  0.00  0.00          Ve  
-HETATM28510  POL STP C  37      40.193  -4.373  25.494  0.00  0.00          Ve  
-HETATM   25 APOL STP C  37      40.032  -5.106  23.614  0.00  0.00          Ve  
-HETATM32518  POL STP C  37      33.932  -9.220  29.869  0.00  0.00          Ve  
-HETATM32518  POL STP C  37      33.982  -9.115  29.891  0.00  0.00          Ve  
-HETATM32518  POL STP C  37      33.729  -9.905  31.260  0.00  0.00          Ve  
-HETATM32564  POL STP C  37      42.040  -4.175  28.263  0.00  0.00          Ve  
-HETATM34345  POL STP C  37      41.157  -3.472  29.571  0.00  0.00          Ve  
-HETATM34346  POL STP C  37      41.133  -4.445  28.648  0.00  0.00          Ve  
-HETATM34347  POL STP C  37      40.442  -4.899  28.271  0.00  0.00          Ve  
-HETATM34347  POL STP C  37      39.376  -4.713  27.596  0.00  0.00          Ve  
-HETATM34347  POL STP C  37      40.362  -4.652  28.102  0.00  0.00          Ve  
-HETATM 7272  POL STP C  38      46.451  27.165 -14.575  0.00  0.00          Ve  
-HETATM    2 APOL STP C  38      46.236  26.430 -14.231  0.00  0.00          Ve  
-HETATM15824  POL STP C  38      48.808  25.682 -13.550  0.00  0.00          Ve  
-HETATM15829  POL STP C  38      48.250  25.347 -13.448  0.00  0.00          Ve  
-HETATM    5 APOL STP C  38      46.415  26.184 -14.086  0.00  0.00          Ve  
-HETATM15844  POL STP C  38      45.604  25.276 -12.984  0.00  0.00          Ve  
-HETATM15845  POL STP C  38      46.067  26.068 -13.910  0.00  0.00          Ve  
-HETATM    8 APOL STP C  38      45.396  27.261 -15.875  0.00  0.00          Ve  
-HETATM    9 APOL STP C  38      44.738  26.810 -15.756  0.00  0.00          Ve  
-HETATM   10 APOL STP C  38      45.324  26.910 -15.612  0.00  0.00          Ve  
-HETATM   11 APOL STP C  38      45.196  26.760 -15.527  0.00  0.00          Ve  
-HETATM   12 APOL STP C  38      45.363  27.132 -15.745  0.00  0.00          Ve  
-HETATM   13 APOL STP C  38      45.210  26.977 -15.658  0.00  0.00          Ve  
-HETATM20840  POL STP C  38      50.691  26.396 -11.956  0.00  0.00          Ve  
-HETATM20840  POL STP C  38      50.719  26.403 -11.947  0.00  0.00          Ve  
-HETATM20840  POL STP C  38      50.476  26.543 -12.250  0.00  0.00          Ve  
-HETATM25783  POL STP C  38      49.985  26.323 -13.006  0.00  0.00          Ve  
-HETATM25783  POL STP C  38      50.009  26.334 -12.978  0.00  0.00          Ve  
-HETATM25783  POL STP C  38      49.996  26.315 -13.002  0.00  0.00          Ve  
-HETATM   20 APOL STP C  38      50.088  27.623 -12.930  0.00  0.00          Ve  
-HETATM   21 APOL STP C  38      48.845  27.346 -14.382  0.00  0.00          Ve  
-HETATM   22 APOL STP C  38      48.977  27.049 -14.217  0.00  0.00          Ve  
-HETATM25788  POL STP C  38      52.172  28.394 -12.661  0.00  0.00          Ve  
-HETATM   24 APOL STP C  38      51.242  27.738 -12.476  0.00  0.00          Ve  
-HETATM   25 APOL STP C  38      50.139  27.869 -12.991  0.00  0.00          Ve  
-HETATM   26 APOL STP C  38      51.247  29.595 -13.976  0.00  0.00          Ve  
-HETATM   27 APOL STP C  38      49.795  28.944 -13.987  0.00  0.00          Ve  
-HETATM   28 APOL STP C  38      49.082  27.424 -15.672  0.00  0.00          Ve  
-HETATM   29 APOL STP C  38      49.316  26.885 -15.354  0.00  0.00          Ve  
-HETATM   30 APOL STP C  38      51.305  30.208 -14.726  0.00  0.00          Ve  
-HETATM   31 APOL STP C  38      51.234  30.208 -14.714  0.00  0.00          Ve  
-HETATM25807  POL STP C  38      50.659  26.502 -12.092  0.00  0.00          Ve  
-HETATM   33 APOL STP C  38      50.684  26.989 -12.462  0.00  0.00          Ve  
-HETATM   34 APOL STP C  38      50.468  26.591 -12.306  0.00  0.00          Ve  
-HETATM   35 APOL STP C  38      50.420  26.802 -12.512  0.00  0.00          Ve  
-HETATM   36 APOL STP C  38      50.332  26.630 -12.610  0.00  0.00          Ve  
-HETATM    1 APOL STP C  39      45.384   2.052  33.430  0.00  0.00          Ve  
-HETATM    2 APOL STP C  39      44.681   0.873  37.797  0.00  0.00          Ve  
-HETATM    3 APOL STP C  39      45.280   2.312  34.132  0.00  0.00          Ve  
-HETATM36717  POL STP C  39      44.958   2.616  36.243  0.00  0.00          Ve  
-HETATM36717  POL STP C  39      43.824   2.580  35.105  0.00  0.00          Ve  
-HETATM36717  POL STP C  39      44.742   2.352  34.037  0.00  0.00          Ve  
-HETATM36759  POL STP C  39      44.809   0.752  38.003  0.00  0.00          Ve  
-HETATM37375  POL STP C  39      45.272   1.552  32.484  0.00  0.00          Ve  
-HETATM37375  POL STP C  39      45.266   1.570  32.488  0.00  0.00          Ve  
-HETATM37378  POL STP C  39      45.457   1.795  32.925  0.00  0.00          Ve  
-HETATM37378  POL STP C  39      45.600   2.016  33.103  0.00  0.00          Ve  
-HETATM37378  POL STP C  39      46.906   3.244  33.954  0.00  0.00          Ve  
-HETATM37378  POL STP C  39      46.731   3.003  34.035  0.00  0.00          Ve  
-HETATM38062  POL STP C  39      47.147   3.415  34.091  0.00  0.00          Ve  
-HETATM38071  POL STP C  39      47.252   3.336  34.389  0.00  0.00          Ve  
-HETATM38585  POL STP C  39      47.315   3.530  35.132  0.00  0.00          Ve  
-HETATM38585  POL STP C  39      47.270   3.838  35.641  0.00  0.00          Ve  
-HETATM38586  POL STP C  39      47.571   3.371  34.501  0.00  0.00          Ve  
-HETATM38586  POL STP C  39      47.917   3.554  34.209  0.00  0.00          Ve  
-HETATM38586  POL STP C  39      47.799   3.113  34.403  0.00  0.00          Ve  
-HETATM38586  POL STP C  39      48.725   3.423  33.667  0.00  0.00          Ve  
-HETATM10118  POL STP C  40      25.665 -17.202   9.980  0.00  0.00          Ve  
-HETATM    2 APOL STP C  40      29.425 -10.731  12.298  0.00  0.00          Ve  
-HETATM22373  POL STP C  40      29.654 -10.572  12.019  0.00  0.00          Ve  
-HETATM22373  POL STP C  40      31.242 -10.240  11.048  0.00  0.00          Ve  
-HETATM    5 APOL STP C  40      29.253 -10.854  11.872  0.00  0.00          Ve  
-HETATM    6 APOL STP C  40      28.164 -10.631   7.249  0.00  0.00          Ve  
-HETATM    7 APOL STP C  40      28.398 -11.293   7.859  0.00  0.00          Ve  
-HETATM22830  POL STP C  40      25.418 -17.842   9.281  0.00  0.00          Ve  
-HETATM    9 APOL STP C  40      28.852 -11.485  11.040  0.00  0.00          Ve  
-HETATM   10 APOL STP C  40      28.292 -11.801  10.681  0.00  0.00          Ve  
-HETATM   11 APOL STP C  40      28.948 -12.161   9.609  0.00  0.00          Ve  
-HETATM   12 APOL STP C  40      27.572 -12.867  11.114  0.00  0.00          Ve  
-HETATM   13 APOL STP C  40      27.754 -12.504  10.878  0.00  0.00          Ve  
-HETATM23118  POL STP C  40      27.874 -13.962   9.730  0.00  0.00          Ve  
-HETATM   15 APOL STP C  40      27.102 -15.375  10.806  0.00  0.00          Ve  
-HETATM23121  POL STP C  40      27.374 -15.598  10.008  0.00  0.00          Ve  
-HETATM23123  POL STP C  40      25.652 -16.908  10.133  0.00  0.00          Ve  
-HETATM   18 APOL STP C  40      27.702 -11.338  11.439  0.00  0.00          Ve  
-HETATM   19 APOL STP C  40      27.849 -11.509  11.171  0.00  0.00          Ve  
-HETATM   20 APOL STP C  40      27.675 -12.325  11.013  0.00  0.00          Ve  
+HETATM 5516 APOL STP C   1      38.718 -16.297  31.698  0.00  0.00          Ve  
+HETATM 5517  POL STP C   1      38.553 -12.731  38.758  0.00  0.00          Ve  
+HETATM 5518 APOL STP C   1      38.892 -16.075  31.758  0.00  0.00          Ve  
+HETATM 5519 APOL STP C   1      35.735 -14.973  34.835  0.00  0.00          Ve  
+HETATM 5520 APOL STP C   1      35.782 -14.953  34.792  0.00  0.00          Ve  
+HETATM 5521 APOL STP C   1      32.787 -13.672  33.707  0.00  0.00          Ve  
+HETATM 5522 APOL STP C   1      35.846 -11.622  42.083  0.00  0.00          Ve  
+HETATM 5523 APOL STP C   1      38.662 -16.416  31.708  0.00  0.00          Ve  
+HETATM 5524 APOL STP C   1      38.675 -16.486  31.613  0.00  0.00          Ve  
+HETATM 5525  POL STP C   1      39.759 -13.011  38.653  0.00  0.00          Ve  
+HETATM 5526  POL STP C   1      39.384 -12.991  38.409  0.00  0.00          Ve  
+HETATM 5527  POL STP C   1      39.001 -12.921  37.943  0.00  0.00          Ve  
+HETATM 5528  POL STP C   1      38.569 -12.755  38.675  0.00  0.00          Ve  
+HETATM 5529  POL STP C   1      38.722 -12.837  38.082  0.00  0.00          Ve  
+HETATM 5530  POL STP C   1      38.489 -12.743  38.709  0.00  0.00          Ve  
+HETATM 5531  POL STP C   1      35.801 -11.684  42.592  0.00  0.00          Ve  
+HETATM 5532  POL STP C   1      36.478 -11.445  40.993  0.00  0.00          Ve  
+HETATM 5533  POL STP C   1      35.662 -11.678  43.085  0.00  0.00          Ve  
+HETATM 5534  POL STP C   1      36.877 -12.283  39.210  0.00  0.00          Ve  
+HETATM 5535 APOL STP C   1      36.670 -12.288  38.284  0.00  0.00          Ve  
+HETATM 5536  POL STP C   1      38.220 -12.721  38.667  0.00  0.00          Ve  
+HETATM 5537  POL STP C   1      38.296 -12.770  38.301  0.00  0.00          Ve  
+HETATM 5538 APOL STP C   1      35.287 -11.064  41.139  0.00  0.00          Ve  
+HETATM 5539  POL STP C   1      36.230 -11.454  40.888  0.00  0.00          Ve  
+HETATM 5540  POL STP C   1      36.225 -11.454  40.889  0.00  0.00          Ve  
+HETATM 5541  POL STP C   1      36.226 -11.454  40.886  0.00  0.00          Ve  
+HETATM 5542  POL STP C   1      34.391 -10.502  41.453  0.00  0.00          Ve  
+HETATM 5543  POL STP C   1      36.943 -10.900  41.037  0.00  0.00          Ve  
+HETATM 5544  POL STP C   1      36.844 -11.821  42.933  0.00  0.00          Ve  
+HETATM 5545  POL STP C   1      33.603 -13.285  33.377  0.00  0.00          Ve  
+HETATM 5546  POL STP C   1      34.160 -14.021  31.531  0.00  0.00          Ve  
+HETATM 5547  POL STP C   1      34.148 -14.060  31.648  0.00  0.00          Ve  
+HETATM 5548 APOL STP C   1      36.613 -15.228  32.885  0.00  0.00          Ve  
+HETATM 5549 APOL STP C   1      36.940 -15.263  32.720  0.00  0.00          Ve  
+HETATM 5550 APOL STP C   1      33.846 -13.172  34.385  0.00  0.00          Ve  
+HETATM 5551 APOL STP C   1      33.728 -12.992  34.487  0.00  0.00          Ve  
+HETATM 5552 APOL STP C   1      33.698 -13.112  34.271  0.00  0.00          Ve  
+HETATM 5553 APOL STP C   1      35.733 -14.219  34.737  0.00  0.00          Ve  
+HETATM 5554 APOL STP C   1      35.951 -14.392  34.577  0.00  0.00          Ve  
+HETATM 5555  POL STP C   1      42.535 -16.243  33.442  0.00  0.00          Ve  
+HETATM 5556 APOL STP C   1      41.377 -15.654  33.269  0.00  0.00          Ve  
+HETATM 5557  POL STP C   1      42.527 -16.212  33.190  0.00  0.00          Ve  
+HETATM 5558  POL STP C   1      37.478 -11.540  41.118  0.00  0.00          Ve  
+HETATM 5559 APOL STP C   1      37.837 -14.600  33.618  0.00  0.00          Ve  
+HETATM 5560 APOL STP C   1      38.027 -13.833  34.921  0.00  0.00          Ve  
+HETATM 5561  POL STP C   1      38.171 -13.043  35.581  0.00  0.00          Ve  
+HETATM 5562 APOL STP C   1      40.858 -15.349  33.255  0.00  0.00          Ve  
+HETATM 5563 APOL STP C   1      38.875 -16.005  31.762  0.00  0.00          Ve  
+HETATM 5564 APOL STP C   1      39.077 -15.632  31.285  0.00  0.00          Ve  
+HETATM 5565 APOL STP C   1      38.567 -15.887  31.832  0.00  0.00          Ve  
+HETATM 5566 APOL STP C   1      38.574 -15.886  31.812  0.00  0.00          Ve  
+HETATM 5567 APOL STP C   1      40.510 -15.473  33.243  0.00  0.00          Ve  
+HETATM 5568 APOL STP C   1      39.407 -15.852  32.211  0.00  0.00          Ve  
+HETATM 5569 APOL STP C   1      40.715 -15.429  33.215  0.00  0.00          Ve  
+HETATM 5570 APOL STP C   1      38.737 -15.990  31.734  0.00  0.00          Ve  
+HETATM 5571 APOL STP C   1      38.723 -15.969  31.706  0.00  0.00          Ve  
+HETATM 5572  POL STP C   1      40.027 -12.981  38.634  0.00  0.00          Ve  
+HETATM 5573 APOL STP C   1      39.075 -12.824  37.547  0.00  0.00          Ve  
+HETATM 5574 APOL STP C   1      38.982 -12.741  37.432  0.00  0.00          Ve  
+HETATM 5575  POL STP C   1      39.537 -14.061  35.470  0.00  0.00          Ve  
+HETATM 5576 APOL STP C   1      39.431 -13.895  35.361  0.00  0.00          Ve  
+HETATM 5577  POL STP C   1      39.775 -14.365  35.342  0.00  0.00          Ve  
+HETATM 5578 APOL STP C   1      40.114 -14.659  34.398  0.00  0.00          Ve  
+HETATM 5579  POL STP C   1      39.338 -13.201  36.304  0.00  0.00          Ve  
+HETATM 5580  POL STP C   1      39.343 -13.610  35.551  0.00  0.00          Ve  
+HETATM 5581  POL STP C   1      40.148 -14.561  35.478  0.00  0.00          Ve  
+HETATM 5582  POL STP C   1      40.809 -15.146  33.521  0.00  0.00          Ve  
+HETATM 5583  POL STP C   1      42.878 -16.279  33.847  0.00  0.00          Ve  
+HETATM 5584  POL STP C   1      42.727 -16.213  33.667  0.00  0.00          Ve  
+HETATM 5585  POL STP C   1      35.764 -11.757  43.013  0.00  0.00          Ve  
+HETATM 5586  POL STP C   1      36.017 -11.789  43.088  0.00  0.00          Ve  
+HETATM 5587  POL STP C   1      36.787 -11.983  43.304  0.00  0.00          Ve  
+HETATM 5588  POL STP C   1      35.669 -11.702  43.151  0.00  0.00          Ve  
+HETATM 5589  POL STP C   1      35.686 -11.697  43.186  0.00  0.00          Ve  
+HETATM 5590  POL STP C   1      40.954 -15.180  33.045  0.00  0.00          Ve  
+HETATM 5591  POL STP C   1      39.411 -12.897  36.741  0.00  0.00          Ve  
+HETATM 5592  POL STP C   1      39.851 -12.853  37.233  0.00  0.00          Ve  
+HETATM 5593  POL STP C   1      39.228 -12.885  36.794  0.00  0.00          Ve  
+HETATM 5594 APOL STP C   1      39.110 -12.812  37.372  0.00  0.00          Ve  
+HETATM 5595  POL STP C   1      38.488 -12.463  36.932  0.00  0.00          Ve  
+HETATM 5596 APOL STP C   1      38.979 -12.737  37.419  0.00  0.00          Ve  
+HETATM 5597  POL STP C   1      40.013 -13.351  34.961  0.00  0.00          Ve  
+HETATM 5598 APOL STP C   2      13.068  -5.048  -5.696  0.00  0.00          Ve  
+HETATM 5599  POL STP C   2      13.095  -5.039  -5.729  0.00  0.00          Ve  
+HETATM 5600  POL STP C   2      15.246 -10.076  -9.792  0.00  0.00          Ve  
+HETATM 5601  POL STP C   2      13.104  -5.024  -5.732  0.00  0.00          Ve  
+HETATM 5602  POL STP C   2      13.437  -5.359  -5.706  0.00  0.00          Ve  
+HETATM 5603  POL STP C   2      15.144  -9.957 -10.033  0.00  0.00          Ve  
+HETATM 5604  POL STP C   2      12.839  -4.980  -5.953  0.00  0.00          Ve  
+HETATM 5605  POL STP C   2      14.664  -9.316 -10.475  0.00  0.00          Ve  
+HETATM 5606  POL STP C   2      15.078  -8.452 -10.033  0.00  0.00          Ve  
+HETATM 5607  POL STP C   2      14.468  -8.360 -10.824  0.00  0.00          Ve  
+HETATM 5608  POL STP C   2      15.174  -9.780  -9.766  0.00  0.00          Ve  
+HETATM 5609  POL STP C   2      15.162  -9.763  -9.791  0.00  0.00          Ve  
+HETATM 5610 APOL STP C   2      15.552  -8.501  -9.623  0.00  0.00          Ve  
+HETATM 5611  POL STP C   2      15.223  -9.800  -9.679  0.00  0.00          Ve  
+HETATM 5612  POL STP C   2      15.330 -10.226  -9.710  0.00  0.00          Ve  
+HETATM 5613  POL STP C   2      15.324 -10.243  -9.707  0.00  0.00          Ve  
+HETATM 5614  POL STP C   2      15.342 -10.251  -9.707  0.00  0.00          Ve  
+HETATM 5615 APOL STP C   2      14.353  -6.230  -5.627  0.00  0.00          Ve  
+HETATM 5616  POL STP C   2      14.395  -6.192  -5.616  0.00  0.00          Ve  
+HETATM 5617 APOL STP C   2      14.346  -6.658  -5.185  0.00  0.00          Ve  
+HETATM 5618  POL STP C   2      14.363  -6.251  -5.675  0.00  0.00          Ve  
+HETATM 5619 APOL STP C   2      14.831  -8.067  -7.116  0.00  0.00          Ve  
+HETATM 5620 APOL STP C   2      14.821  -7.978  -7.131  0.00  0.00          Ve  
+HETATM 5621 APOL STP C   2      14.823  -7.991  -7.136  0.00  0.00          Ve  
+HETATM 5622  POL STP C   2      14.825  -7.987  -7.140  0.00  0.00          Ve  
+HETATM 5623  POL STP C   2      15.145 -13.621 -13.144  0.00  0.00          Ve  
+HETATM 5624 APOL STP C   2      14.619  -7.052  -4.434  0.00  0.00          Ve  
+HETATM 5625 APOL STP C   2      14.632  -7.605  -2.965  0.00  0.00          Ve  
+HETATM 5626 APOL STP C   2      14.369  -6.936  -5.083  0.00  0.00          Ve  
+HETATM 5627 APOL STP C   2      14.817  -8.078  -7.012  0.00  0.00          Ve  
+HETATM 5628  POL STP C   2      15.193 -10.444 -10.815  0.00  0.00          Ve  
+HETATM 5629  POL STP C   2      15.798 -12.480 -12.208  0.00  0.00          Ve  
+HETATM 5630  POL STP C   2      14.655  -9.701 -10.820  0.00  0.00          Ve  
+HETATM 5631  POL STP C   2      14.753  -9.727 -10.692  0.00  0.00          Ve  
+HETATM 5632  POL STP C   2      14.679  -9.570 -10.699  0.00  0.00          Ve  
+HETATM 5633  POL STP C   2      17.338 -14.599 -11.701  0.00  0.00          Ve  
+HETATM 5634  POL STP C   2      15.780 -14.395 -12.598  0.00  0.00          Ve  
+HETATM 5635  POL STP C   2      15.499 -14.192 -13.139  0.00  0.00          Ve  
+HETATM 5636  POL STP C   2      15.732 -14.115 -12.426  0.00  0.00          Ve  
+HETATM 5637  POL STP C   2      15.569 -13.946 -12.687  0.00  0.00          Ve  
+HETATM 5638  POL STP C   2      16.057 -12.950 -11.968  0.00  0.00          Ve  
+HETATM 5639 APOL STP C   2      14.788  -7.808  -2.733  0.00  0.00          Ve  
+HETATM 5640 APOL STP C   2      14.661  -7.637  -2.941  0.00  0.00          Ve  
+HETATM 5641 APOL STP C   2      14.807  -7.912  -2.784  0.00  0.00          Ve  
+HETATM 5642 APOL STP C   2      14.625  -7.056  -4.422  0.00  0.00          Ve  
+HETATM 5643 APOL STP C   2      14.685  -7.233  -3.157  0.00  0.00          Ve  
+HETATM 5644 APOL STP C   2      14.624  -7.061  -4.404  0.00  0.00          Ve  
+HETATM 5645 APOL STP C   2      14.641  -7.592  -2.984  0.00  0.00          Ve  
+HETATM 5646  POL STP C   2      15.597  -8.585  -9.505  0.00  0.00          Ve  
+HETATM 5647  POL STP C   2      15.865  -8.690  -9.559  0.00  0.00          Ve  
+HETATM 5648  POL STP C   2      15.548  -8.725  -9.403  0.00  0.00          Ve  
+HETATM 5649  POL STP C   2      15.591  -8.883  -9.331  0.00  0.00          Ve  
+HETATM 5650  POL STP C   2      15.467  -8.548  -8.191  0.00  0.00          Ve  
+HETATM 5651  POL STP C   2      15.712  -7.578  -7.960  0.00  0.00          Ve  
+HETATM 5652  POL STP C   2      15.673  -9.186  -9.104  0.00  0.00          Ve  
+HETATM 5653  POL STP C   2      15.481  -8.596  -8.198  0.00  0.00          Ve  
+HETATM 5654  POL STP C   2      15.423 -14.211 -13.319  0.00  0.00          Ve  
+HETATM 5655  POL STP C   2      15.129 -13.656 -13.219  0.00  0.00          Ve  
+HETATM 5656 APOL STP C   2      16.402 -11.660  -9.194  0.00  0.00          Ve  
+HETATM 5657  POL STP C   2      15.192 -14.171 -12.100  0.00  0.00          Ve  
+HETATM 5658  POL STP C   2      16.021 -11.909  -9.959  0.00  0.00          Ve  
+HETATM 5659  POL STP C   2      16.270 -13.269 -11.624  0.00  0.00          Ve  
+HETATM 5660 APOL STP C   2      15.896 -13.927 -12.180  0.00  0.00          Ve  
+HETATM 5661  POL STP C   2      16.552 -13.388 -11.489  0.00  0.00          Ve  
+HETATM 5662 APOL STP C   2      16.856 -13.918 -11.528  0.00  0.00          Ve  
+HETATM 5663  POL STP C   2      14.456  -8.082 -10.769  0.00  0.00          Ve  
+HETATM 5664  POL STP C   2      14.359  -8.136 -10.912  0.00  0.00          Ve  
+HETATM 5665  POL STP C   3      27.491 -24.988  26.476  0.00  0.00          Ve  
+HETATM 5666 APOL STP C   3      27.632 -28.199  24.512  0.00  0.00          Ve  
+HETATM 5667  POL STP C   3      28.301 -23.821  26.005  0.00  0.00          Ve  
+HETATM 5668  POL STP C   3      29.833 -22.441  25.405  0.00  0.00          Ve  
+HETATM 5669 APOL STP C   3      25.322 -25.392  27.240  0.00  0.00          Ve  
+HETATM 5670  POL STP C   3      29.276 -20.988  25.682  0.00  0.00          Ve  
+HETATM 5671  POL STP C   3      27.607 -24.979  27.728  0.00  0.00          Ve  
+HETATM 5672  POL STP C   3      27.713 -26.871  26.124  0.00  0.00          Ve  
+HETATM 5673  POL STP C   3      27.654 -27.200  25.845  0.00  0.00          Ve  
+HETATM 5674  POL STP C   3      28.292 -27.860  25.156  0.00  0.00          Ve  
+HETATM 5675 APOL STP C   3      29.343 -19.438  24.484  0.00  0.00          Ve  
+HETATM 5676 APOL STP C   3      29.265 -19.574  24.530  0.00  0.00          Ve  
+HETATM 5677 APOL STP C   3      29.541 -19.601  23.814  0.00  0.00          Ve  
+HETATM 5678 APOL STP C   3      26.847 -26.668  28.409  0.00  0.00          Ve  
+HETATM 5679  POL STP C   3      27.009 -26.597  28.562  0.00  0.00          Ve  
+HETATM 5680  POL STP C   3      27.951 -26.843  26.108  0.00  0.00          Ve  
+HETATM 5681  POL STP C   3      29.719 -22.482  25.745  0.00  0.00          Ve  
+HETATM 5682  POL STP C   3      29.630 -22.276  25.812  0.00  0.00          Ve  
+HETATM 5683  POL STP C   3      29.597 -22.581  25.845  0.00  0.00          Ve  
+HETATM 5684  POL STP C   3      29.439 -23.477  26.571  0.00  0.00          Ve  
+HETATM 5685  POL STP C   3      29.414 -23.511  26.792  0.00  0.00          Ve  
+HETATM 5686 APOL STP C   4      58.352  19.054  -2.805  0.00  0.00          Ve  
+HETATM 5687 APOL STP C   4      59.219  19.027  -4.380  0.00  0.00          Ve  
+HETATM 5688  POL STP C   4      58.131  22.890   0.161  0.00  0.00          Ve  
+HETATM 5689  POL STP C   4      66.027  20.625  -9.153  0.00  0.00          Ve  
+HETATM 5690 APOL STP C   4      59.704  19.909  -5.831  0.00  0.00          Ve  
+HETATM 5691 APOL STP C   4      59.813  18.393  -6.228  0.00  0.00          Ve  
+HETATM 5692  POL STP C   4      64.933  20.330 -15.329  0.00  0.00          Ve  
+HETATM 5693  POL STP C   4      65.943  22.168 -10.772  0.00  0.00          Ve  
+HETATM 5694  POL STP C   4      63.948  20.863 -10.532  0.00  0.00          Ve  
+HETATM 5695  POL STP C   4      65.803  20.569  -9.163  0.00  0.00          Ve  
+HETATM 5696  POL STP C   4      65.688  20.504  -9.159  0.00  0.00          Ve  
+HETATM 5697  POL STP C   4      57.493  22.184  -0.427  0.00  0.00          Ve  
+HETATM 5698  POL STP C   4      57.477  22.211  -0.449  0.00  0.00          Ve  
+HETATM 5699  POL STP C   4      57.557  22.204  -0.433  0.00  0.00          Ve  
+HETATM 5700  POL STP C   4      56.994  21.693  -0.562  0.00  0.00          Ve  
+HETATM 5701 APOL STP C   4      57.164  22.154  -0.637  0.00  0.00          Ve  
+HETATM 5702  POL STP C   4      57.143  21.499  -0.706  0.00  0.00          Ve  
+HETATM 5703  POL STP C   4      63.596  21.243 -14.598  0.00  0.00          Ve  
+HETATM 5704  POL STP C   4      64.516  20.273 -15.158  0.00  0.00          Ve  
+HETATM 5705 APOL STP C   4      59.109  17.330  -8.913  0.00  0.00          Ve  
+HETATM 5706  POL STP C   4      59.159  17.112  -9.325  0.00  0.00          Ve  
+HETATM 5707  POL STP C   4      56.949  21.482  -1.801  0.00  0.00          Ve  
+HETATM 5708  POL STP C   4      57.602  21.163  -2.072  0.00  0.00          Ve  
+HETATM 5709  POL STP C   4      57.220  20.725  -1.688  0.00  0.00          Ve  
+HETATM 5710  POL STP C   4      57.228  20.635  -1.744  0.00  0.00          Ve  
+HETATM 5711  POL STP C   4      59.689  20.001  -5.861  0.00  0.00          Ve  
+HETATM 5712  POL STP C   4      59.563  20.286  -6.417  0.00  0.00          Ve  
+HETATM 5713  POL STP C   4      59.800  15.972  -9.775  0.00  0.00          Ve  
+HETATM 5714  POL STP C   4      62.489  20.330 -11.064  0.00  0.00          Ve  
+HETATM 5715 APOL STP C   4      61.416  19.420 -11.327  0.00  0.00          Ve  
+HETATM 5716  POL STP C   4      62.522  20.618 -12.608  0.00  0.00          Ve  
+HETATM 5717 APOL STP C   4      62.479  20.551 -12.497  0.00  0.00          Ve  
+HETATM 5718  POL STP C   4      62.525  21.089 -12.305  0.00  0.00          Ve  
+HETATM 5719 APOL STP C   4      62.323  20.693 -11.837  0.00  0.00          Ve  
+HETATM 5720 APOL STP C   4      62.082  20.485 -11.495  0.00  0.00          Ve  
+HETATM 5721 APOL STP C   4      61.904  20.251 -11.083  0.00  0.00          Ve  
+HETATM 5722 APOL STP C   4      61.904  20.252 -11.085  0.00  0.00          Ve  
+HETATM 5723 APOL STP C   4      61.903  20.250 -11.083  0.00  0.00          Ve  
+HETATM 5724 APOL STP C   4      61.950  22.619 -12.878  0.00  0.00          Ve  
+HETATM 5725 APOL STP C   4      61.941  21.483 -12.218  0.00  0.00          Ve  
+HETATM 5726 APOL STP C   4      61.932  21.149 -11.936  0.00  0.00          Ve  
+HETATM 5727 APOL STP C   4      61.814  21.543 -12.216  0.00  0.00          Ve  
+HETATM 5728  POL STP C   4      60.391  22.533 -12.847  0.00  0.00          Ve  
+HETATM 5729 APOL STP C   4      61.137  22.559 -12.609  0.00  0.00          Ve  
+HETATM 5730  POL STP C   4      59.559  20.291  -6.421  0.00  0.00          Ve  
+HETATM 5731  POL STP C   4      59.561  20.283  -6.434  0.00  0.00          Ve  
+HETATM 5732  POL STP C   4      60.431  19.941  -9.730  0.00  0.00          Ve  
+HETATM 5733  POL STP C   4      59.662  20.231  -8.431  0.00  0.00          Ve  
+HETATM 5734  POL STP C   4      61.096  22.443 -12.530  0.00  0.00          Ve  
+HETATM 5735  POL STP C   4      60.845  22.513 -12.642  0.00  0.00          Ve  
+HETATM 5736  POL STP C   4      61.094  22.533 -12.582  0.00  0.00          Ve  
+HETATM 5737  POL STP C   4      59.482  18.856  -8.598  0.00  0.00          Ve  
+HETATM 5738  POL STP C   4      59.364  19.347  -8.252  0.00  0.00          Ve  
+HETATM 5739  POL STP C   4      59.350  19.640  -8.135  0.00  0.00          Ve  
+HETATM 5740  POL STP C   5       8.847   5.122   9.906  0.00  0.00          Ve  
+HETATM 5741  POL STP C   5       8.754   6.676   9.873  0.00  0.00          Ve  
+HETATM 5742  POL STP C   5       6.946   9.046   9.317  0.00  0.00          Ve  
+HETATM 5743  POL STP C   5       8.997   7.121   9.038  0.00  0.00          Ve  
+HETATM 5744  POL STP C   5       8.407   8.289   8.386  0.00  0.00          Ve  
+HETATM 5745  POL STP C   5       8.818   7.945   8.279  0.00  0.00          Ve  
+HETATM 5746  POL STP C   5       6.688   8.364   7.429  0.00  0.00          Ve  
+HETATM 5747  POL STP C   5       8.292   4.058  10.465  0.00  0.00          Ve  
+HETATM 5748  POL STP C   5       9.494   7.079   7.524  0.00  0.00          Ve  
+HETATM 5749  POL STP C   5       9.581   7.280   7.449  0.00  0.00          Ve  
+HETATM 5750 APOL STP C   5       9.464   7.248   7.488  0.00  0.00          Ve  
+HETATM 5751 APOL STP C   5       8.993   7.318   6.334  0.00  0.00          Ve  
+HETATM 5752  POL STP C   5       9.752   7.152   7.503  0.00  0.00          Ve  
+HETATM 5753 APOL STP C   5       9.486   7.180   7.528  0.00  0.00          Ve  
+HETATM 5754  POL STP C   5       8.100   3.851  10.265  0.00  0.00          Ve  
+HETATM 5755 APOL STP C   5       9.026   7.340   6.232  0.00  0.00          Ve  
+HETATM 5756 APOL STP C   5       8.631   7.277   5.989  0.00  0.00          Ve  
+HETATM 5757 APOL STP C   5       8.955   7.287   6.232  0.00  0.00          Ve  
+HETATM 5758  POL STP C   5       8.585   3.665  10.450  0.00  0.00          Ve  
+HETATM 5759  POL STP C   5       8.781   3.090  10.300  0.00  0.00          Ve  
+HETATM 5760  POL STP C   5       8.807   3.198  10.363  0.00  0.00          Ve  
+HETATM 5761  POL STP C   5       8.951   2.840  10.679  0.00  0.00          Ve  
+HETATM 5762  POL STP C   6       3.068   0.025  -1.716  0.00  0.00          Ve  
+HETATM 5763  POL STP C   6       2.080  -0.861  -1.368  0.00  0.00          Ve  
+HETATM 5764  POL STP C   6       1.789  -0.107   1.035  0.00  0.00          Ve  
+HETATM 5765  POL STP C   6       1.874  -0.266  -1.037  0.00  0.00          Ve  
+HETATM 5766  POL STP C   6       2.281   0.199  -1.147  0.00  0.00          Ve  
+HETATM 5767 APOL STP C   6       4.975  -4.187  -3.066  0.00  0.00          Ve  
+HETATM 5768  POL STP C   6       2.828   0.407   1.709  0.00  0.00          Ve  
+HETATM 5769  POL STP C   6       2.476   2.081  -2.026  0.00  0.00          Ve  
+HETATM 5770  POL STP C   6       2.561   0.883   1.069  0.00  0.00          Ve  
+HETATM 5771  POL STP C   6       4.569  -4.202  -2.883  0.00  0.00          Ve  
+HETATM 5772  POL STP C   6       1.570  -1.926  -2.183  0.00  0.00          Ve  
+HETATM 5773  POL STP C   6       3.205  -3.236  -2.152  0.00  0.00          Ve  
+HETATM 5774  POL STP C   6       4.306  -4.636  -2.543  0.00  0.00          Ve  
+HETATM 5775  POL STP C   6       4.476  -4.379  -2.650  0.00  0.00          Ve  
+HETATM 5776  POL STP C   6       3.655  -4.069  -2.124  0.00  0.00          Ve  
+HETATM 5777  POL STP C   6       3.712  -3.986  -2.128  0.00  0.00          Ve  
+HETATM 5778  POL STP C   6       4.269  -4.537  -2.470  0.00  0.00          Ve  
+HETATM 5779  POL STP C   6       4.290  -4.386  -2.445  0.00  0.00          Ve  
+HETATM 5780  POL STP C   6       5.053  -4.317  -2.954  0.00  0.00          Ve  
+HETATM 5781  POL STP C   6       5.074  -4.248  -3.039  0.00  0.00          Ve  
+HETATM 5782  POL STP C   7      47.791 -18.414  49.610  0.00  0.00          Ve  
+HETATM 5783  POL STP C   7      47.644 -18.493  49.240  0.00  0.00          Ve  
+HETATM 5784  POL STP C   7      47.611 -18.211  49.362  0.00  0.00          Ve  
+HETATM 5785  POL STP C   7      50.178 -13.412  44.857  0.00  0.00          Ve  
+HETATM 5786  POL STP C   7      46.486 -16.780  49.474  0.00  0.00          Ve  
+HETATM 5787  POL STP C   7      47.939 -15.190  49.029  0.00  0.00          Ve  
+HETATM 5788  POL STP C   7      49.394 -14.166  47.608  0.00  0.00          Ve  
+HETATM 5789  POL STP C   7      50.294 -13.295  45.127  0.00  0.00          Ve  
+HETATM 5790 APOL STP C   7      50.473 -13.293  45.779  0.00  0.00          Ve  
+HETATM 5791  POL STP C   7      49.416 -12.650  44.529  0.00  0.00          Ve  
+HETATM 5792  POL STP C   7      50.114 -13.358  44.876  0.00  0.00          Ve  
+HETATM 5793  POL STP C   7      47.168 -16.950  49.748  0.00  0.00          Ve  
+HETATM 5794  POL STP C   7      46.709 -16.652  49.654  0.00  0.00          Ve  
+HETATM 5795  POL STP C   7      47.736 -15.552  49.120  0.00  0.00          Ve  
+HETATM 5796  POL STP C   7      48.332 -15.614  48.304  0.00  0.00          Ve  
+HETATM 5797  POL STP C   7      49.677 -14.150  44.006  0.00  0.00          Ve  
+HETATM 5798  POL STP C   7      49.377 -13.682  44.287  0.00  0.00          Ve  
+HETATM 5799  POL STP C   8      61.974  19.577   4.344  0.00  0.00          Ve  
+HETATM 5800 APOL STP C   8      63.558  20.824   4.871  0.00  0.00          Ve  
+HETATM 5801  POL STP C   8      65.639  20.176   4.891  0.00  0.00          Ve  
+HETATM 5802 APOL STP C   8      67.468  21.778   3.492  0.00  0.00          Ve  
+HETATM 5803 APOL STP C   8      67.012  21.327   3.489  0.00  0.00          Ve  
+HETATM 5804  POL STP C   8      66.071  20.128   4.842  0.00  0.00          Ve  
+HETATM 5805 APOL STP C   8      60.849  19.660   4.661  0.00  0.00          Ve  
+HETATM 5806 APOL STP C   8      59.965  20.686   5.596  0.00  0.00          Ve  
+HETATM 5807  POL STP C   8      57.956  20.808   5.277  0.00  0.00          Ve  
+HETATM 5808  POL STP C   8      57.718  20.649   4.876  0.00  0.00          Ve  
+HETATM 5809  POL STP C   8      60.028  17.875   3.685  0.00  0.00          Ve  
+HETATM 5810  POL STP C   8      62.203  17.014   3.451  0.00  0.00          Ve  
+HETATM 5811  POL STP C   8      61.927  19.459   4.305  0.00  0.00          Ve  
+HETATM 5812 APOL STP C   8      61.441  18.989   4.223  0.00  0.00          Ve  
+HETATM 5813 APOL STP C   8      62.039  18.326   3.983  0.00  0.00          Ve  
+HETATM 5814  POL STP C   8      57.364  22.799   6.664  0.00  0.00          Ve  
+HETATM 5815  POL STP C   8      55.914  19.180   9.720  0.00  0.00          Ve  
+HETATM 5816  POL STP C   8      68.553  22.871   4.460  0.00  0.00          Ve  
+HETATM 5817  POL STP C   8      57.080  19.300   8.616  0.00  0.00          Ve  
+HETATM 5818  POL STP C   8      57.717  19.790   7.639  0.00  0.00          Ve  
+HETATM 5819  POL STP C   8      57.782  19.762   7.296  0.00  0.00          Ve  
+HETATM 5820 APOL STP C   8      57.119  23.883   3.534  0.00  0.00          Ve  
+HETATM 5821  POL STP C   8      55.979  22.952   5.280  0.00  0.00          Ve  
+HETATM 5822  POL STP C   8      57.297  22.719   7.204  0.00  0.00          Ve  
+HETATM 5823  POL STP C   8      57.291  22.641   7.239  0.00  0.00          Ve  
+HETATM 5824  POL STP C   8      57.972  19.771   7.760  0.00  0.00          Ve  
+HETATM 5825 APOL STP C   8      57.969  19.757   7.529  0.00  0.00          Ve  
+HETATM 5826  POL STP C   8      56.586  19.479   9.401  0.00  0.00          Ve  
+HETATM 5827  POL STP C   8      56.564  19.399   9.388  0.00  0.00          Ve  
+HETATM 5828  POL STP C   8      56.638  19.406   9.316  0.00  0.00          Ve  
+HETATM 5829  POL STP C   8      58.238  23.122   5.827  0.00  0.00          Ve  
+HETATM 5830  POL STP C   8      57.408  22.850   6.365  0.00  0.00          Ve  
+HETATM 5831  POL STP C   8      57.145  23.089   6.434  0.00  0.00          Ve  
+HETATM 5832 APOL STP C   8      57.137  23.069   6.380  0.00  0.00          Ve  
+HETATM 5833  POL STP C   8      57.583  22.537   5.685  0.00  0.00          Ve  
+HETATM 5834  POL STP C   8      57.576  22.539   5.676  0.00  0.00          Ve  
+HETATM 5835  POL STP C   8      57.370  22.875   6.372  0.00  0.00          Ve  
+HETATM 5836  POL STP C   8      57.251  22.897   6.217  0.00  0.00          Ve  
+HETATM 5837  POL STP C   8      69.307  22.366   6.448  0.00  0.00          Ve  
+HETATM 5838  POL STP C   9      33.854   8.469  14.520  0.00  0.00          Ve  
+HETATM 5839  POL STP C   9      33.633  10.341  14.121  0.00  0.00          Ve  
+HETATM 5840  POL STP C   9      35.557  10.476  14.658  0.00  0.00          Ve  
+HETATM 5841  POL STP C   9      36.309  11.364  15.067  0.00  0.00          Ve  
+HETATM 5842  POL STP C   9      41.725  12.150  13.169  0.00  0.00          Ve  
+HETATM 5843  POL STP C   9      40.364  12.044  13.963  0.00  0.00          Ve  
+HETATM 5844  POL STP C   9      42.704  13.481  15.355  0.00  0.00          Ve  
+HETATM 5845  POL STP C   9      41.729  12.143  13.166  0.00  0.00          Ve  
+HETATM 5846  POL STP C   9      36.219  11.753  15.136  0.00  0.00          Ve  
+HETATM 5847 APOL STP C   9      35.324  15.424  16.444  0.00  0.00          Ve  
+HETATM 5848  POL STP C   9      36.345  12.789  14.997  0.00  0.00          Ve  
+HETATM 5849  POL STP C   9      36.338  11.869  15.113  0.00  0.00          Ve  
+HETATM 5850 APOL STP C   9      38.347  12.253  14.540  0.00  0.00          Ve  
+HETATM 5851  POL STP C   9      41.800  12.081  13.223  0.00  0.00          Ve  
+HETATM 5852  POL STP C   9      42.395  12.844  14.800  0.00  0.00          Ve  
+HETATM 5853  POL STP C   9      42.153  12.546  14.723  0.00  0.00          Ve  
+HETATM 5854  POL STP C   9      41.791  12.166  13.364  0.00  0.00          Ve  
+HETATM 5855  POL STP C   9      41.853  12.206  14.060  0.00  0.00          Ve  
+HETATM 5856 APOL STP C   9      35.420  13.523  15.499  0.00  0.00          Ve  
+HETATM 5857  POL STP C   9      35.301  15.406  16.437  0.00  0.00          Ve  
+HETATM 5858 APOL STP C   9      35.476  14.191  16.098  0.00  0.00          Ve  
+HETATM 5859 APOL STP C   9      35.385  15.393  16.515  0.00  0.00          Ve  
+HETATM 5860 APOL STP C   9      36.133  15.286  17.331  0.00  0.00          Ve  
+HETATM 5861 APOL STP C   9      35.972  15.209  17.022  0.00  0.00          Ve  
+HETATM 5862 APOL STP C   9      36.301  14.841  17.194  0.00  0.00          Ve  
+HETATM 5863  POL STP C  10      32.915  -8.364 -15.141  0.00  0.00          Ve  
+HETATM 5864  POL STP C  10      31.690  -9.288 -15.229  0.00  0.00          Ve  
+HETATM 5865  POL STP C  10      32.139  -8.039 -14.706  0.00  0.00          Ve  
+HETATM 5866  POL STP C  10      32.696  -8.398 -15.241  0.00  0.00          Ve  
+HETATM 5867  POL STP C  10      32.294  -9.308 -15.600  0.00  0.00          Ve  
+HETATM 5868  POL STP C  10      32.257  -9.271 -15.537  0.00  0.00          Ve  
+HETATM 5869  POL STP C  10      32.458  -8.927 -15.436  0.00  0.00          Ve  
+HETATM 5870  POL STP C  10      29.103  -4.470 -12.009  0.00  0.00          Ve  
+HETATM 5871 APOL STP C  10      29.097  -4.483 -11.988  0.00  0.00          Ve  
+HETATM 5872  POL STP C  10      30.834  -8.368 -14.178  0.00  0.00          Ve  
+HETATM 5873  POL STP C  10      30.794  -8.403 -14.177  0.00  0.00          Ve  
+HETATM 5874  POL STP C  10      32.166  -7.830 -14.754  0.00  0.00          Ve  
+HETATM 5875  POL STP C  10      31.279  -6.978 -12.978  0.00  0.00          Ve  
+HETATM 5876  POL STP C  10      30.878  -8.238 -14.150  0.00  0.00          Ve  
+HETATM 5877 APOL STP C  10      31.668  -7.510 -13.680  0.00  0.00          Ve  
+HETATM 5878  POL STP C  10      31.550  -7.474 -13.556  0.00  0.00          Ve  
+HETATM 5879 APOL STP C  10      31.898  -7.984 -14.461  0.00  0.00          Ve  
+HETATM 5880  POL STP C  10      31.419  -8.140 -14.365  0.00  0.00          Ve  
+HETATM 5881 APOL STP C  10      29.136  -5.141 -12.555  0.00  0.00          Ve  
+HETATM 5882  POL STP C  10      29.159  -5.147 -12.525  0.00  0.00          Ve  
+HETATM 5883 APOL STP C  10      29.161  -5.926 -12.835  0.00  0.00          Ve  
+HETATM 5884 APOL STP C  10      28.929  -5.520 -11.613  0.00  0.00          Ve  
+HETATM 5885  POL STP C  11      50.782   5.406 -22.874  0.00  0.00          Ve  
+HETATM 5886  POL STP C  11      51.469   5.693 -23.253  0.00  0.00          Ve  
+HETATM 5887 APOL STP C  11      50.782  10.309 -26.524  0.00  0.00          Ve  
+HETATM 5888  POL STP C  11      51.681   9.570 -26.062  0.00  0.00          Ve  
+HETATM 5889  POL STP C  11      52.769   9.707 -27.174  0.00  0.00          Ve  
+HETATM 5890  POL STP C  11      51.872   9.612 -26.505  0.00  0.00          Ve  
+HETATM 5891  POL STP C  11      52.050   9.789 -26.692  0.00  0.00          Ve  
+HETATM 5892  POL STP C  11      51.978   9.123 -25.973  0.00  0.00          Ve  
+HETATM 5893 APOL STP C  11      53.869   9.281 -27.032  0.00  0.00          Ve  
+HETATM 5894  POL STP C  11      52.343   9.103 -26.667  0.00  0.00          Ve  
+HETATM 5895 APOL STP C  11      53.150   7.419 -27.609  0.00  0.00          Ve  
+HETATM 5896  POL STP C  11      52.858   9.198 -27.065  0.00  0.00          Ve  
+HETATM 5897 APOL STP C  11      53.220   9.335 -27.020  0.00  0.00          Ve  
+HETATM 5898 APOL STP C  11      51.205   9.798 -25.863  0.00  0.00          Ve  
+HETATM 5899  POL STP C  11      51.549   5.267 -23.874  0.00  0.00          Ve  
+HETATM 5900  POL STP C  11      51.389   5.624 -23.464  0.00  0.00          Ve  
+HETATM 5901  POL STP C  11      51.217   5.549 -23.388  0.00  0.00          Ve  
+HETATM 5902 APOL STP C  11      52.905   6.838 -26.928  0.00  0.00          Ve  
+HETATM 5903 APOL STP C  11      51.487   6.026 -23.656  0.00  0.00          Ve  
+HETATM 5904 APOL STP C  11      51.921   7.435 -24.549  0.00  0.00          Ve  
+HETATM 5905 APOL STP C  11      51.878   7.638 -24.617  0.00  0.00          Ve  
+HETATM 5906 APOL STP C  11      51.859   8.709 -25.593  0.00  0.00          Ve  
+HETATM 5907 APOL STP C  11      51.743   8.769 -25.548  0.00  0.00          Ve  
+HETATM 5908 APOL STP C  11      51.839   8.560 -25.391  0.00  0.00          Ve  
+HETATM 5909 APOL STP C  11      50.574   5.446 -22.815  0.00  0.00          Ve  
+HETATM 5910  POL STP C  12      18.457 -11.135  -2.435  0.00  0.00          Ve  
+HETATM 5911  POL STP C  12      18.463 -11.140  -2.437  0.00  0.00          Ve  
+HETATM 5912 APOL STP C  12      18.470 -12.705  -4.282  0.00  0.00          Ve  
+HETATM 5913  POL STP C  12      19.123 -11.995  -4.085  0.00  0.00          Ve  
+HETATM 5914 APOL STP C  12      18.466 -12.325  -4.888  0.00  0.00          Ve  
+HETATM 5915  POL STP C  12      20.221 -10.755  -2.125  0.00  0.00          Ve  
+HETATM 5916  POL STP C  12      18.611 -12.183  -4.360  0.00  0.00          Ve  
+HETATM 5917  POL STP C  12      18.522 -11.287  -2.892  0.00  0.00          Ve  
+HETATM 5918  POL STP C  12      19.906 -10.735  -2.074  0.00  0.00          Ve  
+HETATM 5919  POL STP C  12      19.039 -10.947  -2.368  0.00  0.00          Ve  
+HETATM 5920 APOL STP C  12      17.605 -11.766  -5.463  0.00  0.00          Ve  
+HETATM 5921 APOL STP C  12      17.969 -12.071  -5.346  0.00  0.00          Ve  
+HETATM 5922 APOL STP C  12      17.349 -11.158  -6.727  0.00  0.00          Ve  
+HETATM 5923 APOL STP C  12      17.215 -10.929  -4.463  0.00  0.00          Ve  
+HETATM 5924 APOL STP C  12      17.433 -11.305  -4.942  0.00  0.00          Ve  
+HETATM 5925  POL STP C  12      17.616 -11.101  -4.231  0.00  0.00          Ve  
+HETATM 5926  POL STP C  13      10.650  20.048   0.920  0.00  0.00          Ve  
+HETATM 5927  POL STP C  13       9.937  19.551   0.870  0.00  0.00          Ve  
+HETATM 5928  POL STP C  13      11.823  19.092   2.065  0.00  0.00          Ve  
+HETATM 5929  POL STP C  13      12.124  18.443   2.601  0.00  0.00          Ve  
+HETATM 5930  POL STP C  13      12.375  16.506   1.688  0.00  0.00          Ve  
+HETATM 5931  POL STP C  13      12.535  16.875   2.666  0.00  0.00          Ve  
+HETATM 5932 APOL STP C  13      12.998  17.114   3.449  0.00  0.00          Ve  
+HETATM 5933  POL STP C  13      14.578  16.592   2.809  0.00  0.00          Ve  
+HETATM 5934  POL STP C  13      15.245  15.547   4.378  0.00  0.00          Ve  
+HETATM 5935  POL STP C  13      13.902  14.537   6.159  0.00  0.00          Ve  
+HETATM 5936  POL STP C  13      13.862  15.255   5.660  0.00  0.00          Ve  
+HETATM 5937  POL STP C  13      13.887  15.519   5.348  0.00  0.00          Ve  
+HETATM 5938  POL STP C  13      14.055  14.384   5.796  0.00  0.00          Ve  
+HETATM 5939  POL STP C  13      14.078  14.437   5.674  0.00  0.00          Ve  
+HETATM 5940  POL STP C  13      14.036  14.038   5.499  0.00  0.00          Ve  
+HETATM 5941 APOL STP C  13      13.380  15.851   4.643  0.00  0.00          Ve  
+HETATM 5942  POL STP C  13      13.703  15.787   4.908  0.00  0.00          Ve  
+HETATM 5943  POL STP C  13      12.318  16.372   2.656  0.00  0.00          Ve  
+HETATM 5944  POL STP C  13      12.723  15.723   3.979  0.00  0.00          Ve  
+HETATM 5945 APOL STP C  13      12.657  15.905   3.815  0.00  0.00          Ve  
+HETATM 5946 APOL STP C  13      12.507  15.766   3.876  0.00  0.00          Ve  
+HETATM 5947 APOL STP C  13      12.688  15.838   3.903  0.00  0.00          Ve  
+HETATM 5948  POL STP C  14      52.387  39.108  21.905  0.00  0.00          Ve  
+HETATM 5949  POL STP C  14      52.289  39.093  22.165  0.00  0.00          Ve  
+HETATM 5950  POL STP C  14      52.301  39.040  22.087  0.00  0.00          Ve  
+HETATM 5951  POL STP C  14      47.995  38.494  21.116  0.00  0.00          Ve  
+HETATM 5952  POL STP C  14      46.162  38.035  19.957  0.00  0.00          Ve  
+HETATM 5953  POL STP C  14      47.552  38.462  19.783  0.00  0.00          Ve  
+HETATM 5954  POL STP C  14      48.001  38.496  21.109  0.00  0.00          Ve  
+HETATM 5955  POL STP C  14      45.951  38.011  19.941  0.00  0.00          Ve  
+HETATM 5956  POL STP C  14      46.131  37.996  19.914  0.00  0.00          Ve  
+HETATM 5957  POL STP C  14      51.265  38.303  21.868  0.00  0.00          Ve  
+HETATM 5958  POL STP C  14      49.911  38.166  21.731  0.00  0.00          Ve  
+HETATM 5959  POL STP C  14      51.201  38.262  21.756  0.00  0.00          Ve  
+HETATM 5960  POL STP C  14      50.830  38.169  21.552  0.00  0.00          Ve  
+HETATM 5961  POL STP C  14      51.092  38.049  21.454  0.00  0.00          Ve  
+HETATM 5962  POL STP C  14      46.170  37.902  19.741  0.00  0.00          Ve  
+HETATM 5963  POL STP C  15      27.318  15.191  -3.379  0.00  0.00          Ve  
+HETATM 5964  POL STP C  15      29.477  12.528  -4.468  0.00  0.00          Ve  
+HETATM 5965 APOL STP C  15      29.099  12.460  -4.582  0.00  0.00          Ve  
+HETATM 5966 APOL STP C  15      27.782  12.093  -5.392  0.00  0.00          Ve  
+HETATM 5967 APOL STP C  15      26.716  11.955  -7.372  0.00  0.00          Ve  
+HETATM 5968  POL STP C  15      26.617  13.935  -4.832  0.00  0.00          Ve  
+HETATM 5969 APOL STP C  15      27.517  12.491  -5.564  0.00  0.00          Ve  
+HETATM 5970  POL STP C  15      27.391  12.456  -5.733  0.00  0.00          Ve  
+HETATM 5971  POL STP C  15      27.350  12.577  -5.552  0.00  0.00          Ve  
+HETATM 5972 APOL STP C  15      28.140  14.788  -3.824  0.00  0.00          Ve  
+HETATM 5973 APOL STP C  15      29.782  12.491  -4.661  0.00  0.00          Ve  
+HETATM 5974 APOL STP C  15      30.165  14.091  -5.064  0.00  0.00          Ve  
+HETATM 5975  POL STP C  15      29.390  12.117  -4.440  0.00  0.00          Ve  
+HETATM 5976  POL STP C  15      29.009  12.067  -4.558  0.00  0.00          Ve  
+HETATM 5977  POL STP C  15      28.012  11.590  -5.129  0.00  0.00          Ve  
+HETATM 5978  POL STP C  15      30.465  10.825  -5.199  0.00  0.00          Ve  
+HETATM 5979  POL STP C  15      27.964  11.503  -5.206  0.00  0.00          Ve  
+HETATM 5980 APOL STP C  15      27.144  11.745  -6.317  0.00  0.00          Ve  
+HETATM 5981  POL STP C  15      26.885  11.778  -6.625  0.00  0.00          Ve  
+HETATM 5982  POL STP C  15      26.601  11.637  -6.780  0.00  0.00          Ve  
+HETATM 5983 APOL STP C  15      26.891  11.492  -7.043  0.00  0.00          Ve  
+HETATM 5984 APOL STP C  15      26.673  11.693  -7.219  0.00  0.00          Ve  
+HETATM 5985  POL STP C  15      26.630  11.681  -7.241  0.00  0.00          Ve  
+HETATM 5986 APOL STP C  15      26.758  11.687  -6.935  0.00  0.00          Ve  
+HETATM 5987  POL STP C  15      26.677  11.656  -6.899  0.00  0.00          Ve  
+HETATM 5988  POL STP C  16      51.016  29.406  30.289  0.00  0.00          Ve  
+HETATM 5989  POL STP C  16      51.793  28.690  30.251  0.00  0.00          Ve  
+HETATM 5990 APOL STP C  16      51.115  29.270  29.734  0.00  0.00          Ve  
+HETATM 5991 APOL STP C  16      50.842  29.308  29.341  0.00  0.00          Ve  
+HETATM 5992  POL STP C  16      51.796  28.684  30.226  0.00  0.00          Ve  
+HETATM 5993 APOL STP C  16      51.812  28.418  29.984  0.00  0.00          Ve  
+HETATM 5994 APOL STP C  16      50.867  29.203  29.275  0.00  0.00          Ve  
+HETATM 5995 APOL STP C  16      51.372  28.240  29.109  0.00  0.00          Ve  
+HETATM 5996  POL STP C  16      52.022  28.659  30.415  0.00  0.00          Ve  
+HETATM 5997 APOL STP C  16      50.249  27.212  28.119  0.00  0.00          Ve  
+HETATM 5998 APOL STP C  16      50.325  27.197  28.123  0.00  0.00          Ve  
+HETATM 5999 APOL STP C  16      50.600  27.560  28.224  0.00  0.00          Ve  
+HETATM 6000 APOL STP C  16      49.316  27.750  28.012  0.00  0.00          Ve  
+HETATM 6001 APOL STP C  16      49.749  28.013  28.230  0.00  0.00          Ve  
+HETATM 6002 APOL STP C  16      50.563  29.012  28.967  0.00  0.00          Ve  
+HETATM 6003  POL STP C  16      50.270  28.143  28.308  0.00  0.00          Ve  
+HETATM 6004  POL STP C  16      50.050  28.220  28.302  0.00  0.00          Ve  
+HETATM 6005 APOL STP C  16      50.423  29.453  29.225  0.00  0.00          Ve  
+HETATM 6006 APOL STP C  16      50.164  29.554  29.225  0.00  0.00          Ve  
+HETATM 6007 APOL STP C  16      49.826  30.996  28.586  0.00  0.00          Ve  
+HETATM 6008 APOL STP C  16      50.118  30.416  28.696  0.00  0.00          Ve  
+HETATM 6009 APOL STP C  17      56.915   6.721 -16.025  0.00  0.00          Ve  
+HETATM 6010  POL STP C  17      57.148   7.610 -18.305  0.00  0.00          Ve  
+HETATM 6011 APOL STP C  17      53.515   7.599 -10.812  0.00  0.00          Ve  
+HETATM 6012  POL STP C  17      56.384   7.967 -15.845  0.00  0.00          Ve  
+HETATM 6013  POL STP C  17      52.891   9.332 -10.399  0.00  0.00          Ve  
+HETATM 6014  POL STP C  17      55.537   6.660 -14.840  0.00  0.00          Ve  
+HETATM 6015 APOL STP C  17      55.840   6.859 -15.083  0.00  0.00          Ve  
+HETATM 6016 APOL STP C  17      54.481   6.271 -12.756  0.00  0.00          Ve  
+HETATM 6017 APOL STP C  17      53.917   7.031 -11.857  0.00  0.00          Ve  
+HETATM 6018 APOL STP C  17      54.604   6.452 -12.647  0.00  0.00          Ve  
+HETATM 6019 APOL STP C  17      54.195   6.712 -12.768  0.00  0.00          Ve  
+HETATM 6020 APOL STP C  17      53.157   7.528 -11.110  0.00  0.00          Ve  
+HETATM 6021  POL STP C  17      52.293   7.704 -10.604  0.00  0.00          Ve  
+HETATM 6022  POL STP C  17      51.950   7.606 -10.550  0.00  0.00          Ve  
+HETATM 6023  POL STP C  17      52.207   7.722 -10.640  0.00  0.00          Ve  
+HETATM 6024  POL STP C  17      51.680   7.490 -10.542  0.00  0.00          Ve  
+HETATM 6025  POL STP C  17      51.105   7.226 -10.021  0.00  0.00          Ve  
+HETATM 6026  POL STP C  17      57.014   8.006 -18.387  0.00  0.00          Ve  
+HETATM 6027  POL STP C  17      56.592   8.495 -17.477  0.00  0.00          Ve  
+HETATM 6028  POL STP C  17      51.073   7.282 -10.089  0.00  0.00          Ve  
+HETATM 6029  POL STP C  17      51.671   7.515 -10.471  0.00  0.00          Ve  
+HETATM 6030  POL STP C  17      51.666   7.500 -10.502  0.00  0.00          Ve  
+HETATM 6031  POL STP C  17      51.556   7.458 -10.386  0.00  0.00          Ve  
+HETATM 6032  POL STP C  18      25.499  10.715   3.609  0.00  0.00          Ve  
+HETATM 6033  POL STP C  18      25.694  10.623   3.833  0.00  0.00          Ve  
+HETATM 6034  POL STP C  18      24.687   9.488   5.864  0.00  0.00          Ve  
+HETATM 6035 APOL STP C  18      22.859   8.703   7.027  0.00  0.00          Ve  
+HETATM 6036 APOL STP C  18      24.248   9.211   6.318  0.00  0.00          Ve  
+HETATM 6037  POL STP C  18      25.806   8.175   2.347  0.00  0.00          Ve  
+HETATM 6038  POL STP C  18      24.851  10.480   2.502  0.00  0.00          Ve  
+HETATM 6039 APOL STP C  18      22.845   8.669   7.021  0.00  0.00          Ve  
+HETATM 6040 APOL STP C  18      22.970   8.179   6.723  0.00  0.00          Ve  
+HETATM 6041 APOL STP C  18      24.307   7.159   5.380  0.00  0.00          Ve  
+HETATM 6042  POL STP C  18      25.920   8.450  -1.040  0.00  0.00          Ve  
+HETATM 6043  POL STP C  18      25.103   6.896   3.529  0.00  0.00          Ve  
+HETATM 6044  POL STP C  18      24.810   6.562   4.117  0.00  0.00          Ve  
+HETATM 6045 APOL STP C  18      24.378   6.238   4.597  0.00  0.00          Ve  
+HETATM 6046  POL STP C  18      24.426   5.927   4.628  0.00  0.00          Ve  
+HETATM 6047 APOL STP C  18      22.169   8.682   6.923  0.00  0.00          Ve  
+HETATM 6048 APOL STP C  18      22.433   8.384   6.927  0.00  0.00          Ve  
+HETATM 6049 APOL STP C  18      22.411   8.365   6.939  0.00  0.00          Ve  
+HETATM 6050 APOL STP C  18      22.533   7.804   6.581  0.00  0.00          Ve  
+HETATM 6051 APOL STP C  18      24.684  10.982   2.907  0.00  0.00          Ve  
+HETATM 6052  POL STP C  18      24.800  10.348   2.339  0.00  0.00          Ve  
+HETATM 6053  POL STP C  18      24.711  10.520   2.375  0.00  0.00          Ve  
+HETATM 6054  POL STP C  18      24.626  10.623   2.394  0.00  0.00          Ve  
+HETATM 6055  POL STP C  18      24.893   9.161  -0.034  0.00  0.00          Ve  
+HETATM 6056  POL STP C  18      25.371   8.509   1.935  0.00  0.00          Ve  
+HETATM 6057  POL STP C  18      25.047   8.767   0.122  0.00  0.00          Ve  
+HETATM 6058  POL STP C  18      25.309   8.288   0.887  0.00  0.00          Ve  
+HETATM 6059  POL STP C  18      26.861   8.179  -1.923  0.00  0.00          Ve  
+HETATM 6060  POL STP C  18      26.724   8.695  -2.455  0.00  0.00          Ve  
+HETATM 6061  POL STP C  18      26.723   8.695  -2.457  0.00  0.00          Ve  
+HETATM 6062  POL STP C  18      26.012   7.631   1.120  0.00  0.00          Ve  
+HETATM 6063 APOL STP C  18      26.476   8.066  -1.252  0.00  0.00          Ve  
+HETATM 6064  POL STP C  18      26.865   7.983  -1.657  0.00  0.00          Ve  
+HETATM 6065 APOL STP C  18      24.048   6.132   4.635  0.00  0.00          Ve  
+HETATM 6066 APOL STP C  18      24.021   6.016   4.651  0.00  0.00          Ve  
+HETATM 6067 APOL STP C  19      52.153  34.158   8.198  0.00  0.00          Ve  
+HETATM 6068  POL STP C  19      50.298  28.580   6.408  0.00  0.00          Ve  
+HETATM 6069  POL STP C  19      56.844  34.895  12.125  0.00  0.00          Ve  
+HETATM 6070  POL STP C  19      52.020  28.056   8.725  0.00  0.00          Ve  
+HETATM 6071 APOL STP C  19      51.811  28.458   8.256  0.00  0.00          Ve  
+HETATM 6072 APOL STP C  19      51.850  28.526   5.109  0.00  0.00          Ve  
+HETATM 6073 APOL STP C  19      51.876  28.500   5.060  0.00  0.00          Ve  
+HETATM 6074  POL STP C  19      50.592  28.905  10.088  0.00  0.00          Ve  
+HETATM 6075  POL STP C  19      50.822  28.931   9.799  0.00  0.00          Ve  
+HETATM 6076  POL STP C  19      50.450  29.900   8.291  0.00  0.00          Ve  
+HETATM 6077  POL STP C  19      52.379  32.918   8.650  0.00  0.00          Ve  
+HETATM 6078  POL STP C  19      52.520  32.467   8.587  0.00  0.00          Ve  
+HETATM 6079  POL STP C  19      52.446  32.168   8.549  0.00  0.00          Ve  
+HETATM 6080 APOL STP C  19      52.996  32.649   8.770  0.00  0.00          Ve  
+HETATM 6081  POL STP C  19      52.080  30.019   7.882  0.00  0.00          Ve  
+HETATM 6082  POL STP C  19      51.372  29.108   7.744  0.00  0.00          Ve  
+HETATM 6083  POL STP C  19      51.369  29.120   7.758  0.00  0.00          Ve  
+HETATM 6084  POL STP C  19      51.452  29.000   7.838  0.00  0.00          Ve  
+HETATM 6085 APOL STP C  19      55.378  32.243   9.023  0.00  0.00          Ve  
+HETATM 6086 APOL STP C  19      51.967  28.389   8.295  0.00  0.00          Ve  
+HETATM 6087  POL STP C  19      51.986  28.715   5.763  0.00  0.00          Ve  
+HETATM 6088  POL STP C  19      52.175  29.138   7.026  0.00  0.00          Ve  
+HETATM 6089  POL STP C  19      52.087  29.055   7.035  0.00  0.00          Ve  
+HETATM 6090 APOL STP C  19      53.198  32.810   8.868  0.00  0.00          Ve  
+HETATM 6091 APOL STP C  19      53.728  32.893   8.953  0.00  0.00          Ve  
+HETATM 6092 APOL STP C  19      55.432  33.107   9.277  0.00  0.00          Ve  
+HETATM 6093 APOL STP C  19      53.581  34.353   9.340  0.00  0.00          Ve  
+HETATM 6094  POL STP C  19      53.652  34.516   9.646  0.00  0.00          Ve  
+HETATM 6095 APOL STP C  19      51.073  26.960   4.038  0.00  0.00          Ve  
+HETATM 6096  POL STP C  19      53.731  34.411  10.467  0.00  0.00          Ve  
+HETATM 6097  POL STP C  19      57.043  34.453  12.781  0.00  0.00          Ve  
+HETATM 6098  POL STP C  19      54.251  34.875  11.289  0.00  0.00          Ve  
+HETATM 6099  POL STP C  19      54.546  34.832  11.653  0.00  0.00          Ve  
+HETATM 6100  POL STP C  19      56.771  34.773  12.159  0.00  0.00          Ve  
+HETATM 6101  POL STP C  19      56.722  34.811  12.028  0.00  0.00          Ve  
+HETATM 6102 APOL STP C  19      55.453  33.085   9.304  0.00  0.00          Ve  
+HETATM 6103 APOL STP C  19      55.566  33.512   9.292  0.00  0.00          Ve  
+HETATM 6104 APOL STP C  19      55.536  33.453   9.282  0.00  0.00          Ve  
+HETATM 6105 APOL STP C  19      55.290  33.390   9.273  0.00  0.00          Ve  
+HETATM 6106 APOL STP C  19      55.439  33.138   9.280  0.00  0.00          Ve  
+HETATM 6107  POL STP C  19      56.507  33.809  14.292  0.00  0.00          Ve  
+HETATM 6108  POL STP C  20      47.171  29.588  -5.669  0.00  0.00          Ve  
+HETATM 6109 APOL STP C  20      47.492  30.603  -7.046  0.00  0.00          Ve  
+HETATM 6110  POL STP C  20      47.182  31.152  -7.563  0.00  0.00          Ve  
+HETATM 6111  POL STP C  20      46.311  29.326  -4.949  0.00  0.00          Ve  
+HETATM 6112  POL STP C  20      48.024  32.772  -8.094  0.00  0.00          Ve  
+HETATM 6113  POL STP C  20      47.081  32.741  -8.609  0.00  0.00          Ve  
+HETATM 6114  POL STP C  20      47.379  32.477  -9.096  0.00  0.00          Ve  
+HETATM 6115  POL STP C  20      48.841  29.440  -3.721  0.00  0.00          Ve  
+HETATM 6116 APOL STP C  20      48.851  29.542  -4.066  0.00  0.00          Ve  
+HETATM 6117  POL STP C  20      50.409  27.792  -2.576  0.00  0.00          Ve  
+HETATM 6118  POL STP C  20      50.172  27.542  -2.089  0.00  0.00          Ve  
+HETATM 6119  POL STP C  20      49.795  28.855  -2.980  0.00  0.00          Ve  
+HETATM 6120 APOL STP C  20      50.995  27.215  -1.676  0.00  0.00          Ve  
+HETATM 6121  POL STP C  20      49.210  28.754  -2.281  0.00  0.00          Ve  
+HETATM 6122  POL STP C  20      49.326  28.892  -2.536  0.00  0.00          Ve  
+HETATM 6123 APOL STP C  21      34.768  -3.399 -24.503  0.00  0.00          Ve  
+HETATM 6124  POL STP C  21      33.795  -3.333 -22.775  0.00  0.00          Ve  
+HETATM 6125  POL STP C  21      33.210  -2.244 -23.209  0.00  0.00          Ve  
+HETATM 6126  POL STP C  21      30.565  -0.765 -19.669  0.00  0.00          Ve  
+HETATM 6127  POL STP C  21      33.106  -1.976 -23.108  0.00  0.00          Ve  
+HETATM 6128  POL STP C  21      33.042  -1.629 -22.606  0.00  0.00          Ve  
+HETATM 6129  POL STP C  21      33.834  -0.838 -24.914  0.00  0.00          Ve  
+HETATM 6130  POL STP C  21      33.095  -1.135 -21.143  0.00  0.00          Ve  
+HETATM 6131  POL STP C  21      32.675  -0.819 -20.815  0.00  0.00          Ve  
+HETATM 6132  POL STP C  21      32.689  -0.853 -20.420  0.00  0.00          Ve  
+HETATM 6133  POL STP C  21      34.027  -0.438 -24.305  0.00  0.00          Ve  
+HETATM 6134  POL STP C  21      33.867  -0.791 -24.875  0.00  0.00          Ve  
+HETATM 6135 APOL STP C  21      33.070  -8.194 -21.274  0.00  0.00          Ve  
+HETATM 6136  POL STP C  21      33.507  -8.856 -18.632  0.00  0.00          Ve  
+HETATM 6137  POL STP C  21      32.997  -8.758 -20.068  0.00  0.00          Ve  
+HETATM 6138 APOL STP C  21      33.083  -7.317 -21.800  0.00  0.00          Ve  
+HETATM 6139 APOL STP C  21      33.760  -5.386 -21.981  0.00  0.00          Ve  
+HETATM 6140  POL STP C  21      34.151  -3.662 -21.708  0.00  0.00          Ve  
+HETATM 6141  POL STP C  21      32.859  -1.006 -20.112  0.00  0.00          Ve  
+HETATM 6142  POL STP C  21      33.268  -1.301 -20.641  0.00  0.00          Ve  
+HETATM 6143  POL STP C  22      38.590  12.288 -30.431  0.00  0.00          Ve  
+HETATM 6144 APOL STP C  22      38.704  12.415 -30.492  0.00  0.00          Ve  
+HETATM 6145  POL STP C  22      39.297   7.857 -27.054  0.00  0.00          Ve  
+HETATM 6146 APOL STP C  22      39.411   7.755 -26.924  0.00  0.00          Ve  
+HETATM 6147 APOL STP C  22      39.553   7.800 -26.692  0.00  0.00          Ve  
+HETATM 6148  POL STP C  22      39.371   7.954 -26.902  0.00  0.00          Ve  
+HETATM 6149  POL STP C  22      40.722   9.877 -29.934  0.00  0.00          Ve  
+HETATM 6150  POL STP C  22      40.615  10.052 -29.892  0.00  0.00          Ve  
+HETATM 6151  POL STP C  22      40.596  11.689 -30.210  0.00  0.00          Ve  
+HETATM 6152 APOL STP C  22      40.032  13.244 -29.677  0.00  0.00          Ve  
+HETATM 6153 APOL STP C  22      39.375  11.984 -30.008  0.00  0.00          Ve  
+HETATM 6154  POL STP C  22      39.926   9.013 -28.229  0.00  0.00          Ve  
+HETATM 6155  POL STP C  22      39.514   8.845 -26.970  0.00  0.00          Ve  
+HETATM 6156 APOL STP C  22      39.390   9.751 -26.166  0.00  0.00          Ve  
+HETATM 6157  POL STP C  22      40.631   9.259 -29.906  0.00  0.00          Ve  
+HETATM 6158 APOL STP C  22      40.206  13.249 -29.615  0.00  0.00          Ve  
+HETATM 6159 APOL STP C  22      40.254  13.085 -29.612  0.00  0.00          Ve  
+HETATM 6160  POL STP C  23      23.003  -9.174  -1.401  0.00  0.00          Ve  
+HETATM 6161  POL STP C  23      22.874  -9.297  -1.806  0.00  0.00          Ve  
+HETATM 6162  POL STP C  23      25.806  -3.253  -6.262  0.00  0.00          Ve  
+HETATM 6163  POL STP C  23      22.873  -9.301  -1.816  0.00  0.00          Ve  
+HETATM 6164  POL STP C  23      28.630  -4.689  -3.318  0.00  0.00          Ve  
+HETATM 6165  POL STP C  23      29.025  -5.128  -3.258  0.00  0.00          Ve  
+HETATM 6166  POL STP C  23      24.421   0.503  -6.920  0.00  0.00          Ve  
+HETATM 6167  POL STP C  23      24.015   0.448  -7.052  0.00  0.00          Ve  
+HETATM 6168  POL STP C  23      25.738  -3.166  -6.342  0.00  0.00          Ve  
+HETATM 6169  POL STP C  23      25.762  -3.152  -6.311  0.00  0.00          Ve  
+HETATM 6170  POL STP C  23      24.318  -2.766  -7.142  0.00  0.00          Ve  
+HETATM 6171 APOL STP C  23      31.412  -5.210  -1.368  0.00  0.00          Ve  
+HETATM 6172 APOL STP C  23      29.350  -5.272  -3.115  0.00  0.00          Ve  
+HETATM 6173 APOL STP C  23      31.264  -4.653  -1.662  0.00  0.00          Ve  
+HETATM 6174 APOL STP C  23      31.243  -4.543  -1.603  0.00  0.00          Ve  
+HETATM 6175 APOL STP C  23      31.692  -6.153  -0.368  0.00  0.00          Ve  
+HETATM 6176 APOL STP C  23      31.224  -4.269  -0.883  0.00  0.00          Ve  
+HETATM 6177 APOL STP C  23      30.607  -6.898  -2.605  0.00  0.00          Ve  
+HETATM 6178  POL STP C  23      25.771  -6.017  -4.442  0.00  0.00          Ve  
+HETATM 6179  POL STP C  23      24.262  -7.039  -3.529  0.00  0.00          Ve  
+HETATM 6180  POL STP C  23      23.960  -8.747  -3.468  0.00  0.00          Ve  
+HETATM 6181  POL STP C  23      23.789  -7.255  -3.380  0.00  0.00          Ve  
+HETATM 6182  POL STP C  23      25.797  -5.981  -4.451  0.00  0.00          Ve  
+HETATM 6183  POL STP C  23      25.876  -4.796  -5.106  0.00  0.00          Ve  
+HETATM 6184  POL STP C  23      27.026  -5.250  -4.763  0.00  0.00          Ve  
+HETATM 6185  POL STP C  23      26.384  -4.379  -5.298  0.00  0.00          Ve  
+HETATM 6186  POL STP C  23      24.327  -2.689  -7.226  0.00  0.00          Ve  
+HETATM 6187  POL STP C  23      25.219  -2.488  -7.228  0.00  0.00          Ve  
+HETATM 6188  POL STP C  23      24.359   0.391  -7.127  0.00  0.00          Ve  
+HETATM 6189  POL STP C  23      24.154   0.402  -7.124  0.00  0.00          Ve  
+HETATM 6190  POL STP C  23      24.436   0.554  -7.407  0.00  0.00          Ve  
+HETATM 6191  POL STP C  23      22.503  -6.630  -2.857  0.00  0.00          Ve  
+HETATM 6192  POL STP C  23      23.612  -7.175  -3.175  0.00  0.00          Ve  
+HETATM 6193  POL STP C  23      23.725  -6.935  -3.036  0.00  0.00          Ve  
+HETATM 6194  POL STP C  23      22.864  -9.276  -1.806  0.00  0.00          Ve  
+HETATM 6195  POL STP C  23      22.860  -9.280  -1.835  0.00  0.00          Ve  
+HETATM 6196  POL STP C  23      22.918  -9.060  -2.196  0.00  0.00          Ve  
+HETATM 6197  POL STP C  23      22.603  -9.206  -2.001  0.00  0.00          Ve  
+HETATM 6198  POL STP C  23      24.270  -2.662  -7.221  0.00  0.00          Ve  
+HETATM 6199  POL STP C  23      24.285  -2.667  -7.225  0.00  0.00          Ve  
+HETATM 6200  POL STP C  23      25.294  -2.037  -7.214  0.00  0.00          Ve  
+HETATM 6201  POL STP C  23      24.740  -0.210  -7.150  0.00  0.00          Ve  
+HETATM 6202  POL STP C  23      25.535  -1.684  -6.942  0.00  0.00          Ve  
+HETATM 6203  POL STP C  23      25.464  -0.967  -6.808  0.00  0.00          Ve  
+HETATM 6204  POL STP C  24      38.052  -5.563  21.061  0.00  0.00          Ve  
+HETATM 6205  POL STP C  24      39.295 -10.205  22.455  0.00  0.00          Ve  
+HETATM 6206  POL STP C  24      39.846  -9.918  22.328  0.00  0.00          Ve  
+HETATM 6207  POL STP C  24      39.459  -9.642  22.620  0.00  0.00          Ve  
+HETATM 6208  POL STP C  24      39.760  -9.621  22.493  0.00  0.00          Ve  
+HETATM 6209  POL STP C  24      38.456  -8.289  22.538  0.00  0.00          Ve  
+HETATM 6210  POL STP C  24      39.978  -2.061  19.667  0.00  0.00          Ve  
+HETATM 6211 APOL STP C  24      38.052  -2.090  20.456  0.00  0.00          Ve  
+HETATM 6212 APOL STP C  24      38.994  -3.229  19.616  0.00  0.00          Ve  
+HETATM 6213 APOL STP C  24      38.616  -3.905  19.883  0.00  0.00          Ve  
+HETATM 6214 APOL STP C  24      41.710  -7.941  20.585  0.00  0.00          Ve  
+HETATM 6215 APOL STP C  24      42.052  -6.909  19.605  0.00  0.00          Ve  
+HETATM 6216  POL STP C  24      42.226  -6.863  19.613  0.00  0.00          Ve  
+HETATM 6217  POL STP C  24      40.843  -8.178  21.336  0.00  0.00          Ve  
+HETATM 6218  POL STP C  24      41.076  -6.837  20.203  0.00  0.00          Ve  
+HETATM 6219  POL STP C  24      40.532  -8.301  21.720  0.00  0.00          Ve  
+HETATM 6220  POL STP C  24      39.551  -6.545  21.486  0.00  0.00          Ve  
+HETATM 6221 APOL STP C  24      37.644  -1.252  20.955  0.00  0.00          Ve  
+HETATM 6222 APOL STP C  24      38.991   0.789  21.384  0.00  0.00          Ve  
+HETATM 6223 APOL STP C  24      38.999   0.613  21.126  0.00  0.00          Ve  
+HETATM 6224  POL STP C  25      53.852  17.737   9.396  0.00  0.00          Ve  
+HETATM 6225  POL STP C  25      53.842  17.733   9.477  0.00  0.00          Ve  
+HETATM 6226  POL STP C  25      53.884  17.779   9.436  0.00  0.00          Ve  
+HETATM 6227  POL STP C  25      53.150  16.197  10.175  0.00  0.00          Ve  
+HETATM 6228  POL STP C  25      53.177  16.203  10.244  0.00  0.00          Ve  
+HETATM 6229  POL STP C  25      52.733  17.351  11.528  0.00  0.00          Ve  
+HETATM 6230  POL STP C  25      53.344  16.669  10.815  0.00  0.00          Ve  
+HETATM 6231  POL STP C  25      54.231  17.361  11.277  0.00  0.00          Ve  
+HETATM 6232  POL STP C  25      52.866  17.299  11.689  0.00  0.00          Ve  
+HETATM 6233  POL STP C  25      53.374  16.899  10.803  0.00  0.00          Ve  
+HETATM 6234  POL STP C  25      53.320  16.764  10.787  0.00  0.00          Ve  
+HETATM 6235  POL STP C  25      53.140  17.019  11.099  0.00  0.00          Ve  
+HETATM 6236  POL STP C  25      53.277  15.996  10.226  0.00  0.00          Ve  
+HETATM 6237  POL STP C  25      52.661  17.452  11.824  0.00  0.00          Ve  
+HETATM 6238  POL STP C  25      52.761  17.389  11.820  0.00  0.00          Ve  
+HETATM 6239  POL STP C  26      31.473   5.467 -21.501  0.00  0.00          Ve  
+HETATM 6240  POL STP C  26      29.584   5.010 -17.426  0.00  0.00          Ve  
+HETATM 6241  POL STP C  26      29.101   4.963 -17.893  0.00  0.00          Ve  
+HETATM 6242  POL STP C  26      28.537   5.198 -17.632  0.00  0.00          Ve  
+HETATM 6243  POL STP C  26      29.689   5.075 -17.461  0.00  0.00          Ve  
+HETATM 6244 APOL STP C  26      28.925   5.677 -18.542  0.00  0.00          Ve  
+HETATM 6245  POL STP C  26      28.200   5.209 -17.509  0.00  0.00          Ve  
+HETATM 6246  POL STP C  26      31.198   5.681 -21.137  0.00  0.00          Ve  
+HETATM 6247  POL STP C  26      29.320   5.308 -18.492  0.00  0.00          Ve  
+HETATM 6248 APOL STP C  26      29.318   5.311 -18.494  0.00  0.00          Ve  
+HETATM 6249  POL STP C  26      30.372   6.856 -21.024  0.00  0.00          Ve  
+HETATM 6250 APOL STP C  26      30.700   6.225 -20.051  0.00  0.00          Ve  
+HETATM 6251  POL STP C  26      29.866   5.791 -19.038  0.00  0.00          Ve  
+HETATM 6252 APOL STP C  26      30.521   6.485 -20.060  0.00  0.00          Ve  
+HETATM 6253  POL STP C  26      30.025   6.348 -19.535  0.00  0.00          Ve  
+HETATM 6254  POL STP C  26      29.722   6.352 -19.453  0.00  0.00          Ve  
+HETATM 6255  POL STP C  27      27.546   3.202   9.584  0.00  0.00          Ve  
+HETATM 6256  POL STP C  27      25.759   3.130   4.071  0.00  0.00          Ve  
+HETATM 6257  POL STP C  27      25.433   3.013   4.053  0.00  0.00          Ve  
+HETATM 6258  POL STP C  27      25.954   2.724   4.526  0.00  0.00          Ve  
+HETATM 6259  POL STP C  27      26.883   1.469   5.642  0.00  0.00          Ve  
+HETATM 6260 APOL STP C  27      25.405   2.999   4.039  0.00  0.00          Ve  
+HETATM 6261  POL STP C  27      26.500   3.160   3.376  0.00  0.00          Ve  
+HETATM 6262 APOL STP C  27      24.865   2.980   4.055  0.00  0.00          Ve  
+HETATM 6263  POL STP C  27      26.911   1.396   5.769  0.00  0.00          Ve  
+HETATM 6264  POL STP C  27      26.452   1.687   6.104  0.00  0.00          Ve  
+HETATM 6265  POL STP C  27      26.267   2.081   7.242  0.00  0.00          Ve  
+HETATM 6266  POL STP C  27      27.124   2.092   8.626  0.00  0.00          Ve  
+HETATM 6267  POL STP C  27      27.626   1.929   8.824  0.00  0.00          Ve  
+HETATM 6268  POL STP C  27      28.723   1.101   7.543  0.00  0.00          Ve  
+HETATM 6269  POL STP C  27      27.012   1.369   5.683  0.00  0.00          Ve  
+HETATM 6270  POL STP C  27      27.006   1.347   5.742  0.00  0.00          Ve  
+HETATM 6271  POL STP C  27      26.832   0.380   5.345  0.00  0.00          Ve  
+HETATM 6272  POL STP C  27      26.793   0.250   5.783  0.00  0.00          Ve  
+HETATM 6273  POL STP C  28      36.573  22.592 -25.732  0.00  0.00          Ve  
+HETATM 6274  POL STP C  28      37.790  20.788 -26.805  0.00  0.00          Ve  
+HETATM 6275  POL STP C  28      37.801  19.291 -26.293  0.00  0.00          Ve  
+HETATM 6276  POL STP C  28      37.920  20.008 -26.509  0.00  0.00          Ve  
+HETATM 6277  POL STP C  28      37.569  21.880 -26.596  0.00  0.00          Ve  
+HETATM 6278  POL STP C  28      36.613  22.660 -25.765  0.00  0.00          Ve  
+HETATM 6279  POL STP C  28      35.212  15.722 -26.860  0.00  0.00          Ve  
+HETATM 6280  POL STP C  28      37.277  19.233 -26.395  0.00  0.00          Ve  
+HETATM 6281  POL STP C  28      37.405  18.866 -26.240  0.00  0.00          Ve  
+HETATM 6282  POL STP C  28      37.935  18.999 -26.088  0.00  0.00          Ve  
+HETATM 6283  POL STP C  28      38.062  19.117 -26.054  0.00  0.00          Ve  
+HETATM 6284  POL STP C  28      37.487  18.510 -26.024  0.00  0.00          Ve  
+HETATM 6285 APOL STP C  28      39.297  23.093 -26.478  0.00  0.00          Ve  
+HETATM 6286  POL STP C  28      37.383  18.232 -25.589  0.00  0.00          Ve  
+HETATM 6287  POL STP C  28      36.414  16.160 -25.996  0.00  0.00          Ve  
+HETATM 6288  POL STP C  28      36.511  16.334 -25.983  0.00  0.00          Ve  
+HETATM 6289 APOL STP C  28      39.745  21.820 -26.001  0.00  0.00          Ve  
+HETATM 6290 APOL STP C  28      38.363  19.171 -26.031  0.00  0.00          Ve  
+HETATM 6291  POL STP C  28      36.415  16.160 -25.995  0.00  0.00          Ve  
+HETATM 6292  POL STP C  28      36.465  16.199 -25.983  0.00  0.00          Ve  
+HETATM 6293  POL STP C  28      36.561  16.030 -25.725  0.00  0.00          Ve  
+HETATM 6294  POL STP C  29      26.199  -1.572 -18.208  0.00  0.00          Ve  
+HETATM 6295 APOL STP C  29      25.494  -1.874 -17.565  0.00  0.00          Ve  
+HETATM 6296  POL STP C  29      24.300  -2.044 -17.790  0.00  0.00          Ve  
+HETATM 6297  POL STP C  29      28.301   2.313 -18.288  0.00  0.00          Ve  
+HETATM 6298  POL STP C  29      27.388  -2.416 -17.340  0.00  0.00          Ve  
+HETATM 6299  POL STP C  29      27.210  -2.694 -18.062  0.00  0.00          Ve  
+HETATM 6300  POL STP C  29      27.402  -2.509 -17.450  0.00  0.00          Ve  
+HETATM 6301  POL STP C  29      27.849  -5.502 -16.527  0.00  0.00          Ve  
+HETATM 6302  POL STP C  29      27.465  -2.794 -18.668  0.00  0.00          Ve  
+HETATM 6303  POL STP C  29      27.837  -4.185 -18.066  0.00  0.00          Ve  
+HETATM 6304  POL STP C  29      26.521  -7.204 -15.682  0.00  0.00          Ve  
+HETATM 6305  POL STP C  29      27.840  -6.227 -16.023  0.00  0.00          Ve  
+HETATM 6306  POL STP C  29      27.797  -7.446 -15.777  0.00  0.00          Ve  
+HETATM 6307  POL STP C  29      26.050   0.699 -18.749  0.00  0.00          Ve  
+HETATM 6308  POL STP C  29      26.441   0.542 -18.628  0.00  0.00          Ve  
+HETATM 6309  POL STP C  29      27.474   1.779 -18.131  0.00  0.00          Ve  
+HETATM 6310  POL STP C  29      26.946   1.319 -17.700  0.00  0.00          Ve  
+HETATM 6311  POL STP C  29      28.212   1.672 -18.980  0.00  0.00          Ve  
+HETATM 6312 APOL STP C  29      26.231  -1.341 -17.812  0.00  0.00          Ve  
+HETATM 6313 APOL STP C  29      26.385  -1.124 -17.222  0.00  0.00          Ve  
+HETATM 6314  POL STP C  29      26.458   0.650 -18.269  0.00  0.00          Ve  
+HETATM 6315  POL STP C  29      26.541   0.810 -17.985  0.00  0.00          Ve  
+HETATM 6316 APOL STP C  29      25.915   1.083 -17.775  0.00  0.00          Ve  
+HETATM 6317  POL STP C  30      66.058  23.763  10.983  0.00  0.00          Ve  
+HETATM 6318 APOL STP C  30      65.458  20.232  15.267  0.00  0.00          Ve  
+HETATM 6319  POL STP C  30      64.827  22.149  13.275  0.00  0.00          Ve  
+HETATM 6320  POL STP C  30      65.247  22.568  12.877  0.00  0.00          Ve  
+HETATM 6321  POL STP C  30      63.348  23.605  13.396  0.00  0.00          Ve  
+HETATM 6322 APOL STP C  30      64.288  20.513  16.103  0.00  0.00          Ve  
+HETATM 6323 APOL STP C  30      65.008  20.219  15.030  0.00  0.00          Ve  
+HETATM 6324 APOL STP C  30      65.052  20.223  15.137  0.00  0.00          Ve  
+HETATM 6325  POL STP C  30      64.377  20.276  14.345  0.00  0.00          Ve  
+HETATM 6326  POL STP C  30      64.503  22.394  13.334  0.00  0.00          Ve  
+HETATM 6327  POL STP C  30      62.916  23.326  13.373  0.00  0.00          Ve  
+HETATM 6328  POL STP C  30      63.275  23.571  13.448  0.00  0.00          Ve  
+HETATM 6329  POL STP C  30      63.275  23.570  13.449  0.00  0.00          Ve  
+HETATM 6330  POL STP C  30      64.265  21.943  12.774  0.00  0.00          Ve  
+HETATM 6331  POL STP C  30      66.079  23.765  10.978  0.00  0.00          Ve  
+HETATM 6332  POL STP C  30      66.480  23.163   9.212  0.00  0.00          Ve  
+HETATM 6333  POL STP C  30      62.634  18.669  14.206  0.00  0.00          Ve  
+HETATM 6334 APOL STP C  31      50.317  -1.304 -13.872  0.00  0.00          Ve  
+HETATM 6335 APOL STP C  31      50.130  -1.905 -13.902  0.00  0.00          Ve  
+HETATM 6336 APOL STP C  31      50.258  -1.603 -13.957  0.00  0.00          Ve  
+HETATM 6337  POL STP C  31      50.111  -3.733 -18.020  0.00  0.00          Ve  
+HETATM 6338  POL STP C  31      51.051  -3.605 -16.717  0.00  0.00          Ve  
+HETATM 6339 APOL STP C  31      50.388  -1.928 -14.097  0.00  0.00          Ve  
+HETATM 6340  POL STP C  31      51.165  -2.398 -14.516  0.00  0.00          Ve  
+HETATM 6341 APOL STP C  31      50.222  -2.158 -15.192  0.00  0.00          Ve  
+HETATM 6342 APOL STP C  31      51.122  -2.307 -14.291  0.00  0.00          Ve  
+HETATM 6343 APOL STP C  31      50.513  -1.968 -14.140  0.00  0.00          Ve  
+HETATM 6344 APOL STP C  31      50.061  -0.532 -13.640  0.00  0.00          Ve  
+HETATM 6345  POL STP C  31      49.890  -0.344 -13.579  0.00  0.00          Ve  
+HETATM 6346 APOL STP C  31      50.408  -0.697 -13.634  0.00  0.00          Ve  
+HETATM 6347  POL STP C  31      50.414  -0.573 -13.560  0.00  0.00          Ve  
+HETATM 6348  POL STP C  31      50.226  -1.963 -13.981  0.00  0.00          Ve  
+HETATM 6349  POL STP C  31      50.318  -1.963 -14.049  0.00  0.00          Ve  
+HETATM 6350  POL STP C  31      50.415  -2.497 -13.877  0.00  0.00          Ve  
+HETATM 6351 APOL STP C  31      49.997  -2.089 -13.753  0.00  0.00          Ve  
+HETATM 6352 APOL STP C  32      48.691  -5.019  18.075  0.00  0.00          Ve  
+HETATM 6353 APOL STP C  32      49.251  -5.958  18.214  0.00  0.00          Ve  
+HETATM 6354  POL STP C  32      48.268  -8.435  16.441  0.00  0.00          Ve  
+HETATM 6355  POL STP C  32      48.673  -5.017  18.048  0.00  0.00          Ve  
+HETATM 6356  POL STP C  32      49.264  -6.088  18.153  0.00  0.00          Ve  
+HETATM 6357  POL STP C  32      48.395  -7.872  17.248  0.00  0.00          Ve  
+HETATM 6358  POL STP C  32      47.355  -7.370  16.771  0.00  0.00          Ve  
+HETATM 6359 APOL STP C  32      48.697  -5.085  18.060  0.00  0.00          Ve  
+HETATM 6360 APOL STP C  32      48.710  -5.105  18.062  0.00  0.00          Ve  
+HETATM 6361 APOL STP C  32      48.696  -5.080  18.060  0.00  0.00          Ve  
+HETATM 6362  POL STP C  32      49.001  -4.363  17.638  0.00  0.00          Ve  
+HETATM 6363  POL STP C  32      49.095  -4.286  17.563  0.00  0.00          Ve  
+HETATM 6364  POL STP C  32      49.163  -3.030  15.523  0.00  0.00          Ve  
+HETATM 6365  POL STP C  32      49.479  -2.939  15.948  0.00  0.00          Ve  
+HETATM 6366  POL STP C  32      49.007  -3.148  15.944  0.00  0.00          Ve  
+HETATM 6367  POL STP C  32      49.541  -4.397  18.385  0.00  0.00          Ve  
+HETATM 6368 APOL STP C  32      49.669  -4.688  18.924  0.00  0.00          Ve  
+HETATM 6369 APOL STP C  33      54.518  -1.864  21.314  0.00  0.00          Ve  
+HETATM 6370  POL STP C  33      54.785  -2.827  19.205  0.00  0.00          Ve  
+HETATM 6371  POL STP C  33      54.787  -2.382  18.335  0.00  0.00          Ve  
+HETATM 6372 APOL STP C  33      54.470  -1.637  21.298  0.00  0.00          Ve  
+HETATM 6373 APOL STP C  33      54.678   0.617  17.737  0.00  0.00          Ve  
+HETATM 6374 APOL STP C  33      54.295  -1.514  21.593  0.00  0.00          Ve  
+HETATM 6375 APOL STP C  33      54.328  -2.284  21.920  0.00  0.00          Ve  
+HETATM 6376  POL STP C  33      54.356  -2.464  19.828  0.00  0.00          Ve  
+HETATM 6377  POL STP C  33      54.476  -2.651  19.454  0.00  0.00          Ve  
+HETATM 6378  POL STP C  33      54.393  -2.030  18.405  0.00  0.00          Ve  
+HETATM 6379  POL STP C  33      54.297  -2.438  19.549  0.00  0.00          Ve  
+HETATM 6380  POL STP C  33      54.314  -2.475  19.419  0.00  0.00          Ve  
+HETATM 6381 APOL STP C  33      54.175  -1.421  19.985  0.00  0.00          Ve  
+HETATM 6382 APOL STP C  33      54.321   0.067  17.661  0.00  0.00          Ve  
+HETATM 6383  POL STP C  33      54.272  -2.414  22.057  0.00  0.00          Ve  
+HETATM 6384  POL STP C  34      22.125  18.383 -11.193  0.00  0.00          Ve  
+HETATM 6385  POL STP C  34      22.349  17.905 -11.968  0.00  0.00          Ve  
+HETATM 6386  POL STP C  34      23.748  16.330 -12.130  0.00  0.00          Ve  
+HETATM 6387  POL STP C  34      25.922  17.859 -14.397  0.00  0.00          Ve  
+HETATM 6388  POL STP C  34      26.021  18.286 -15.209  0.00  0.00          Ve  
+HETATM 6389  POL STP C  34      26.870  19.156 -14.964  0.00  0.00          Ve  
+HETATM 6390  POL STP C  34      27.147  19.804 -15.108  0.00  0.00          Ve  
+HETATM 6391  POL STP C  34      25.526  17.727 -16.650  0.00  0.00          Ve  
+HETATM 6392  POL STP C  34      25.967  17.887 -14.340  0.00  0.00          Ve  
+HETATM 6393  POL STP C  34      24.333  17.506 -15.076  0.00  0.00          Ve  
+HETATM 6394  POL STP C  34      23.082  17.449 -12.832  0.00  0.00          Ve  
+HETATM 6395 APOL STP C  34      23.761  16.524 -12.572  0.00  0.00          Ve  
+HETATM 6396 APOL STP C  34      24.289  17.106 -13.641  0.00  0.00          Ve  
+HETATM 6397 APOL STP C  34      24.333  16.814 -13.397  0.00  0.00          Ve  
+HETATM 6398  POL STP C  34      24.510  17.160 -14.188  0.00  0.00          Ve  
+HETATM 6399 APOL STP C  34      24.674  16.606 -13.905  0.00  0.00          Ve  
+HETATM 6400 APOL STP C  34      24.750  16.243 -14.030  0.00  0.00          Ve  
+HETATM 6401  POL STP C  34      27.242  21.371 -15.990  0.00  0.00          Ve  
+HETATM 6402  POL STP C  34      25.263  16.400 -16.069  0.00  0.00          Ve  
+HETATM 6403  POL STP C  34      24.715  15.859 -15.264  0.00  0.00          Ve  
+HETATM 6404  POL STP C  35      24.144 -11.950  20.024  0.00  0.00          Ve  
+HETATM 6405  POL STP C  35      25.144 -11.732  19.701  0.00  0.00          Ve  
+HETATM 6406 APOL STP C  35      21.735 -15.405  19.066  0.00  0.00          Ve  
+HETATM 6407 APOL STP C  35      22.278 -15.765  18.047  0.00  0.00          Ve  
+HETATM 6408  POL STP C  35      22.754 -13.857  18.073  0.00  0.00          Ve  
+HETATM 6409 APOL STP C  35      25.373 -11.822  19.192  0.00  0.00          Ve  
+HETATM 6410 APOL STP C  35      23.761 -12.439  18.890  0.00  0.00          Ve  
+HETATM 6411 APOL STP C  35      23.307 -12.406  18.066  0.00  0.00          Ve  
+HETATM 6412  POL STP C  35      23.006 -13.492  18.112  0.00  0.00          Ve  
+HETATM 6413 APOL STP C  35      23.090 -14.483  17.274  0.00  0.00          Ve  
+HETATM 6414  POL STP C  35      22.932 -13.928  17.758  0.00  0.00          Ve  
+HETATM 6415  POL STP C  35      23.693 -11.150  21.409  0.00  0.00          Ve  
+HETATM 6416  POL STP C  35      24.114 -11.328  20.491  0.00  0.00          Ve  
+HETATM 6417 APOL STP C  35      23.596 -11.058  19.745  0.00  0.00          Ve  
+HETATM 6418 APOL STP C  35      21.810 -15.351  19.942  0.00  0.00          Ve  
+HETATM 6419  POL STP C  35      23.328 -13.188  20.767  0.00  0.00          Ve  
+HETATM 6420 APOL STP C  35      22.981 -12.650  21.781  0.00  0.00          Ve  
+HETATM 6421  POL STP C  36      55.608   8.440  33.989  0.00  0.00          Ve  
+HETATM 6422 APOL STP C  36      55.619   8.423  33.946  0.00  0.00          Ve  
+HETATM 6423  POL STP C  36      52.760   9.290  35.428  0.00  0.00          Ve  
+HETATM 6424  POL STP C  36      54.126   9.184  36.056  0.00  0.00          Ve  
+HETATM 6425 APOL STP C  36      51.872   7.512  33.518  0.00  0.00          Ve  
+HETATM 6426  POL STP C  36      48.622   7.062  36.211  0.00  0.00          Ve  
+HETATM 6427  POL STP C  36      48.791   6.848  35.958  0.00  0.00          Ve  
+HETATM 6428  POL STP C  36      50.647   7.696  35.102  0.00  0.00          Ve  
+HETATM 6429  POL STP C  36      50.577   7.611  35.103  0.00  0.00          Ve  
+HETATM 6430  POL STP C  36      52.224   8.112  33.678  0.00  0.00          Ve  
+HETATM 6431  POL STP C  36      52.563   8.841  34.504  0.00  0.00          Ve  
+HETATM 6432  POL STP C  36      52.189   8.408  33.997  0.00  0.00          Ve  
+HETATM 6433  POL STP C  36      52.803   7.953  33.560  0.00  0.00          Ve  
+HETATM 6434  POL STP C  36      54.460   8.236  34.556  0.00  0.00          Ve  
+HETATM 6435  POL STP C  36      53.402   8.239  33.928  0.00  0.00          Ve  
+HETATM 6436  POL STP C  36      55.523   8.323  33.896  0.00  0.00          Ve  
+HETATM 6437 APOL STP C  36      55.535   8.325  33.883  0.00  0.00          Ve  
+HETATM 6438  POL STP C  37      32.865 -10.530  29.322  0.00  0.00          Ve  
+HETATM 6439 APOL STP C  37      33.044 -10.217  29.194  0.00  0.00          Ve  
+HETATM 6440 APOL STP C  37      33.472 -10.003  29.313  0.00  0.00          Ve  
+HETATM 6441  POL STP C  37      32.904 -10.261  29.087  0.00  0.00          Ve  
+HETATM 6442  POL STP C  37      33.465 -10.000  29.293  0.00  0.00          Ve  
+HETATM 6443  POL STP C  37      37.275  -8.568  26.908  0.00  0.00          Ve  
+HETATM 6444  POL STP C  37      33.788  -9.453  29.230  0.00  0.00          Ve  
+HETATM 6445  POL STP C  37      37.617  -8.010  25.788  0.00  0.00          Ve  
+HETATM 6446  POL STP C  37      37.611  -8.065  26.035  0.00  0.00          Ve  
+HETATM 6447  POL STP C  37      37.401  -6.374  26.370  0.00  0.00          Ve  
+HETATM 6448  POL STP C  37      33.814  -9.637  29.559  0.00  0.00          Ve  
+HETATM 6449  POL STP C  37      33.653 -10.200  29.591  0.00  0.00          Ve  
+HETATM 6450  POL STP C  37      33.556 -10.534  29.791  0.00  0.00          Ve  
+HETATM 6451  POL STP C  37      33.546 -10.566  29.886  0.00  0.00          Ve  
+HETATM 6452  POL STP C  37      38.435  -4.756  26.892  0.00  0.00          Ve  
+HETATM 6453  POL STP C  37      40.805  -4.467  25.953  0.00  0.00          Ve  
+HETATM 6454  POL STP C  37      34.097  -9.154  29.501  0.00  0.00          Ve  
+HETATM 6455  POL STP C  37      34.096  -9.163  29.510  0.00  0.00          Ve  
+HETATM 6456  POL STP C  37      36.867  -8.349  27.880  0.00  0.00          Ve  
+HETATM 6457  POL STP C  37      37.375  -9.291  28.664  0.00  0.00          Ve  
+HETATM 6458  POL STP C  37      36.129  -9.472  29.213  0.00  0.00          Ve  
+HETATM 6459  POL STP C  37      37.491  -9.317  28.774  0.00  0.00          Ve  
+HETATM 6460  POL STP C  37      40.989  -4.408  25.727  0.00  0.00          Ve  
+HETATM 6461  POL STP C  37      40.193  -4.373  25.494  0.00  0.00          Ve  
+HETATM 6462 APOL STP C  37      40.032  -5.106  23.614  0.00  0.00          Ve  
+HETATM 6463  POL STP C  37      33.932  -9.220  29.869  0.00  0.00          Ve  
+HETATM 6464  POL STP C  37      33.982  -9.115  29.891  0.00  0.00          Ve  
+HETATM 6465  POL STP C  37      33.729  -9.905  31.260  0.00  0.00          Ve  
+HETATM 6466  POL STP C  37      42.040  -4.175  28.263  0.00  0.00          Ve  
+HETATM 6467  POL STP C  37      41.157  -3.472  29.571  0.00  0.00          Ve  
+HETATM 6468  POL STP C  37      41.133  -4.445  28.648  0.00  0.00          Ve  
+HETATM 6469  POL STP C  37      40.442  -4.899  28.271  0.00  0.00          Ve  
+HETATM 6470  POL STP C  37      39.376  -4.713  27.596  0.00  0.00          Ve  
+HETATM 6471  POL STP C  37      40.362  -4.652  28.102  0.00  0.00          Ve  
+HETATM 6472  POL STP C  38      46.451  27.165 -14.575  0.00  0.00          Ve  
+HETATM 6473 APOL STP C  38      46.236  26.430 -14.231  0.00  0.00          Ve  
+HETATM 6474  POL STP C  38      48.808  25.682 -13.550  0.00  0.00          Ve  
+HETATM 6475  POL STP C  38      48.250  25.347 -13.448  0.00  0.00          Ve  
+HETATM 6476 APOL STP C  38      46.415  26.184 -14.086  0.00  0.00          Ve  
+HETATM 6477  POL STP C  38      45.604  25.276 -12.984  0.00  0.00          Ve  
+HETATM 6478  POL STP C  38      46.067  26.068 -13.910  0.00  0.00          Ve  
+HETATM 6479 APOL STP C  38      45.396  27.261 -15.875  0.00  0.00          Ve  
+HETATM 6480 APOL STP C  38      44.738  26.810 -15.756  0.00  0.00          Ve  
+HETATM 6481 APOL STP C  38      45.324  26.910 -15.612  0.00  0.00          Ve  
+HETATM 6482 APOL STP C  38      45.196  26.760 -15.527  0.00  0.00          Ve  
+HETATM 6483 APOL STP C  38      45.363  27.132 -15.745  0.00  0.00          Ve  
+HETATM 6484 APOL STP C  38      45.210  26.977 -15.658  0.00  0.00          Ve  
+HETATM 6485  POL STP C  38      50.691  26.396 -11.956  0.00  0.00          Ve  
+HETATM 6486  POL STP C  38      50.719  26.403 -11.947  0.00  0.00          Ve  
+HETATM 6487  POL STP C  38      50.476  26.543 -12.250  0.00  0.00          Ve  
+HETATM 6488  POL STP C  38      49.985  26.323 -13.006  0.00  0.00          Ve  
+HETATM 6489  POL STP C  38      50.009  26.334 -12.978  0.00  0.00          Ve  
+HETATM 6490  POL STP C  38      49.996  26.315 -13.002  0.00  0.00          Ve  
+HETATM 6491 APOL STP C  38      50.088  27.623 -12.930  0.00  0.00          Ve  
+HETATM 6492 APOL STP C  38      48.845  27.346 -14.382  0.00  0.00          Ve  
+HETATM 6493 APOL STP C  38      48.977  27.049 -14.217  0.00  0.00          Ve  
+HETATM 6494  POL STP C  38      52.172  28.394 -12.661  0.00  0.00          Ve  
+HETATM 6495 APOL STP C  38      51.242  27.738 -12.476  0.00  0.00          Ve  
+HETATM 6496 APOL STP C  38      50.139  27.869 -12.991  0.00  0.00          Ve  
+HETATM 6497 APOL STP C  38      51.247  29.595 -13.976  0.00  0.00          Ve  
+HETATM 6498 APOL STP C  38      49.795  28.944 -13.987  0.00  0.00          Ve  
+HETATM 6499 APOL STP C  38      49.082  27.424 -15.672  0.00  0.00          Ve  
+HETATM 6500 APOL STP C  38      49.316  26.885 -15.354  0.00  0.00          Ve  
+HETATM 6501 APOL STP C  38      51.305  30.208 -14.726  0.00  0.00          Ve  
+HETATM 6502 APOL STP C  38      51.234  30.208 -14.714  0.00  0.00          Ve  
+HETATM 6503  POL STP C  38      50.659  26.502 -12.092  0.00  0.00          Ve  
+HETATM 6504 APOL STP C  38      50.684  26.989 -12.462  0.00  0.00          Ve  
+HETATM 6505 APOL STP C  38      50.468  26.591 -12.306  0.00  0.00          Ve  
+HETATM 6506 APOL STP C  38      50.420  26.802 -12.512  0.00  0.00          Ve  
+HETATM 6507 APOL STP C  38      50.332  26.630 -12.610  0.00  0.00          Ve  
+HETATM 6508 APOL STP C  39      45.384   2.052  33.430  0.00  0.00          Ve  
+HETATM 6509 APOL STP C  39      44.681   0.873  37.797  0.00  0.00          Ve  
+HETATM 6510 APOL STP C  39      45.280   2.312  34.132  0.00  0.00          Ve  
+HETATM 6511  POL STP C  39      44.958   2.616  36.243  0.00  0.00          Ve  
+HETATM 6512  POL STP C  39      43.824   2.580  35.105  0.00  0.00          Ve  
+HETATM 6513  POL STP C  39      44.742   2.352  34.037  0.00  0.00          Ve  
+HETATM 6514  POL STP C  39      44.809   0.752  38.003  0.00  0.00          Ve  
+HETATM 6515  POL STP C  39      45.272   1.552  32.484  0.00  0.00          Ve  
+HETATM 6516  POL STP C  39      45.266   1.570  32.488  0.00  0.00          Ve  
+HETATM 6517  POL STP C  39      45.457   1.795  32.925  0.00  0.00          Ve  
+HETATM 6518  POL STP C  39      45.600   2.016  33.103  0.00  0.00          Ve  
+HETATM 6519  POL STP C  39      46.906   3.244  33.954  0.00  0.00          Ve  
+HETATM 6520  POL STP C  39      46.731   3.003  34.035  0.00  0.00          Ve  
+HETATM 6521  POL STP C  39      47.147   3.415  34.091  0.00  0.00          Ve  
+HETATM 6522  POL STP C  39      47.252   3.336  34.389  0.00  0.00          Ve  
+HETATM 6523  POL STP C  39      47.315   3.530  35.132  0.00  0.00          Ve  
+HETATM 6524  POL STP C  39      47.270   3.838  35.641  0.00  0.00          Ve  
+HETATM 6525  POL STP C  39      47.571   3.371  34.501  0.00  0.00          Ve  
+HETATM 6526  POL STP C  39      47.917   3.554  34.209  0.00  0.00          Ve  
+HETATM 6527  POL STP C  39      47.799   3.113  34.403  0.00  0.00          Ve  
+HETATM 6528  POL STP C  39      48.725   3.423  33.667  0.00  0.00          Ve  
+HETATM 6529  POL STP C  40      25.665 -17.202   9.980  0.00  0.00          Ve  
+HETATM 6530 APOL STP C  40      29.425 -10.731  12.298  0.00  0.00          Ve  
+HETATM 6531  POL STP C  40      29.654 -10.572  12.019  0.00  0.00          Ve  
+HETATM 6532  POL STP C  40      31.242 -10.240  11.048  0.00  0.00          Ve  
+HETATM 6533 APOL STP C  40      29.253 -10.854  11.872  0.00  0.00          Ve  
+HETATM 6534 APOL STP C  40      28.164 -10.631   7.249  0.00  0.00          Ve  
+HETATM 6535 APOL STP C  40      28.398 -11.293   7.859  0.00  0.00          Ve  
+HETATM 6536  POL STP C  40      25.418 -17.842   9.281  0.00  0.00          Ve  
+HETATM 6537 APOL STP C  40      28.852 -11.485  11.040  0.00  0.00          Ve  
+HETATM 6538 APOL STP C  40      28.292 -11.801  10.681  0.00  0.00          Ve  
+HETATM 6539 APOL STP C  40      28.948 -12.161   9.609  0.00  0.00          Ve  
+HETATM 6540 APOL STP C  40      27.572 -12.867  11.114  0.00  0.00          Ve  
+HETATM 6541 APOL STP C  40      27.754 -12.504  10.878  0.00  0.00          Ve  
+HETATM 6542  POL STP C  40      27.874 -13.962   9.730  0.00  0.00          Ve  
+HETATM 6543 APOL STP C  40      27.102 -15.375  10.806  0.00  0.00          Ve  
+HETATM 6544  POL STP C  40      27.374 -15.598  10.008  0.00  0.00          Ve  
+HETATM 6545  POL STP C  40      25.652 -16.908  10.133  0.00  0.00          Ve  
+HETATM 6546 APOL STP C  40      27.702 -11.338  11.439  0.00  0.00          Ve  
+HETATM 6547 APOL STP C  40      27.849 -11.509  11.171  0.00  0.00          Ve  
+HETATM 6548 APOL STP C  40      27.675 -12.325  11.013  0.00  0.00          Ve  

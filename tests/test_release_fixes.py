@@ -7,9 +7,10 @@ import subprocess
 
 import pytest
 
-FPOCKET = os.path.abspath("bin/fpocket")
-MDPOCKET = os.path.abspath("bin/mdpocket")
-SAMPLE = os.path.abspath("data/sample")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPOCKET = os.path.join(REPO, "bin", "fpocket")
+MDPOCKET = os.path.join(REPO, "bin", "mdpocket")
+SAMPLE = os.path.join(REPO, "data", "sample")
 
 AA_ORDER = ["ala", "arg", "asn", "asp", "cys", "gln", "glu", "gly", "his", "ile",
             "leu", "lys", "met", "phe", "pro", "ser", "thr", "trp", "tyr", "val"]
@@ -49,7 +50,7 @@ def test_info_json_matches_info_txt(tmp_path, filename):
         assert pj["druggability_score"] == pytest.approx(pt["Druggability Score"], abs=1e-3)
         assert pj["number_of_alpha_spheres"] == pt["Number of Alpha Spheres"]
         assert pj["volume"] == pytest.approx(pt["Volume"], abs=1e-3)
-        assert pj["flexibility"] == pytest.approx(pt["Flexibility"], abs=1e-3)
+        assert pj["normalized_flexibility"] == pytest.approx(pt["Flexibility"], abs=1e-3)
 
 
 def test_db_output_amino_acid_header_order(tmp_path):
@@ -67,6 +68,8 @@ def test_unwritable_tmpdir_does_not_crash(tmp_path):
     assert b"Cannot write scratch files" in result.stderr
 
 
+@pytest.mark.skipif(hasattr(os, "geteuid") and os.geteuid() == 0,
+                    reason="root ignores the permission bits this test relies on")
 def test_unwritable_output_folder_fails(tmp_path):
     shutil.copy(os.path.join(SAMPLE, "1UYD.pdb"), tmp_path)
     os.chmod(tmp_path, 0o555)

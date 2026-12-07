@@ -68,6 +68,11 @@ static int register_cb(void *v, vmdplugin_t *p) {
         void
 
  */
+/* Close the output files before leaving mdpocket_detect / mdpocket_characterize
+   on an error met after they have been opened */
+#define M_MDP_DETECT_CLOSE { fclose(fout1); fclose(fout2); fclose(fout3); fclose(fout4); fclose(fout5); fclose(timef); }
+#define M_MDP_CHARACT_CLOSE { fclose(descfile); fclose(fout[0]); fclose(fout[1]); fclose(wantedpocket->fpdb); fclose(null); }
+
 void mdpocket_detect(s_mdparams *par) {
     int i = 0, j, k;
 
@@ -148,7 +153,7 @@ void mdpocket_detect(s_mdparams *par) {
 
                     pockets = mdprocess_pdb(cpdb, par, i + 1); /*perform pocket detection*/
                     if (pockets) {
-                        if (i == 0) { /*TODO : this is a bit dangerous here*/
+                        if (!freqgrid) { /*first snapshot with pockets*/
                             freqgrid = init_md_grid(pockets, par); /*initialize the md grid, memory allocation*/
                             densgrid = init_md_grid(pockets, par);
                             refgrid = init_md_grid(pockets, par);
@@ -178,7 +183,8 @@ void mdpocket_detect(s_mdparams *par) {
 
                 b = clock(); /*init starting time for this snapshot*/
                 //                                topology_pdb=rpdb_open(par->fpar->pdb_path, NULL, M_DONT_KEEP_LIG);
-                topology_pdb = open_pdb_file(par->fpar->pdb_path,par);
+                /*same ligand flag as in rpdb_read below: the trajectory holds every atom*/
+                topology_pdb = rpdb_open(par->fpar->pdb_path, NULL, M_KEEP_LIG, 0, par->fpar);
                 //                fprintf(stdout, "topology pdb : %p\n", topology_pdb);
                 //                fflush(stdout);
 
@@ -199,21 +205,32 @@ void mdpocket_detect(s_mdparams *par) {
                 int rc;
                 if (!par->traj_format) {
                     fprintf(stderr, "Error : you did not specify the format of the MD trajectory with the Y option!\n");
+                    M_MDP_DETECT_CLOSE
                     return;
                 }
                 //                printf("Format of trajectory %s\n", par->traj_format);
+                if (!api) {
+                    fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
+                    m_flag_error();
+                    M_MDP_DETECT_CLOSE
+                    return;
+                }
                 h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
                 //print_number_of_objects_in_memory();
 
                 if (!h_in) {
                     fprintf(stderr, "Error: could not open file '%s' for reading.\n", par->f_traj);
+                    M_MDP_DETECT_CLOSE
                     return;
                 }
 
                 if (inatoms != topology_pdb->natoms) {
                     if (strncmp(par->traj_format, "crd", 3)) {
-                        fprintf(stderr, "Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
-
+                        fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
+                        m_flag_error();
+                        api->close_file_read(h_in);
+                        M_MDP_DETECT_CLOSE
+                        return;
                     } else {
                         fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");
                         inatoms = topology_pdb->natoms;
@@ -245,7 +262,7 @@ void mdpocket_detect(s_mdparams *par) {
                     fprintf(stdout, "<mdpocket> analysing snapshot %d", k);
                     pockets = mdprocess_pdb(topology_pdb, par, k); /*perform pocket detection*/
                     if (pockets) {
-                        if (k == 1) { /*TODO : this is a bit dangerous here*/
+                        if (!freqgrid) { /*first snapshot with pockets*/
                             freqgrid = init_md_grid(pockets, par); /*initialize the md grid, memory allocation*/
                             densgrid = init_md_grid(pockets, par);
                             refgrid = init_md_grid(pockets, par);
@@ -275,6 +292,17 @@ void mdpocket_detect(s_mdparams *par) {
                     api->close_file_read(h_in);
                 }
                 n_snapshots = k;
+            }
+            if (!freqgrid) {
+                fprintf(stderr, "! No pocket found in any snapshot, no grid written.\n");
+                m_flag_error();
+                fclose(fout1);
+                fclose(fout2);
+                fclose(fout3);
+                fclose(fout4);
+                fclose(fout5);
+                fclose(timef);
+                return;
             }
             freqgrid->n_snapshots = n_snapshots;
             densgrid->n_snapshots = n_snapshots;
@@ -373,6 +401,12 @@ void mdpocket_characterize(s_mdparams *par) {
     c_lst_pockets *pockets = NULL; /*handle for the pockets found in one snapshots*/
     //  c_lst_pockets *mdpockets=c_lst_pockets_alloc();     /*handle for one pocket per snapshot in a chained list*/
     s_pdb *wantedpocket = rpdb_open(par->fwantedpocket, NULL, M_DONT_KEEP_LIG, 0,params); /*open in the reference pocket (grid points)*/
+    if (!wantedpocket) {
+        fprintf(stderr, "! The selected pocket file '%s' could not be read.\n", par->fwantedpocket);
+        m_flag_error();
+        fclose(null);
+        return;
+    }
     rpdb_read(wantedpocket, NULL, M_DONT_KEEP_LIG, 0,params); /*read this pocket*/
 
     s_pdb *cpdb = NULL; /*pdb handle for the current snapshot structure*/
@@ -479,7 +513,7 @@ void mdpocket_characterize(s_mdparams *par) {
             }
         } else {
 
-            topology_pdb = open_pdb_file(par->fpar->pdb_path,par); /*open the snapshot*/
+            topology_pdb = rpdb_open(par->fpar->pdb_path, NULL, M_KEEP_LIG, 0, params); /*open the snapshot, same ligand flag as in rpdb_read*/
             rpdb_read(topology_pdb, NULL, M_KEEP_LIG, 0,params);
 
 
@@ -495,10 +529,17 @@ void mdpocket_characterize(s_mdparams *par) {
             int rc;
             if (!par->traj_format) {
                 fprintf(stderr, "Error : you did not specify the format of the MD trajectory with the Y option!\n");
+                M_MDP_CHARACT_CLOSE
                 return;
             }
             fprintf(stdout, "Format of trajectory %s %s %d\n", par->traj_format, par->f_traj, inatoms);
             fflush(stdout);
+            if (!api) {
+                fprintf(stderr, "! Unknown or unsupported trajectory format '%s'.\n", par->traj_format);
+                m_flag_error();
+                M_MDP_CHARACT_CLOSE
+                return;
+            }
             h_in = api->open_file_read(par->f_traj, par->traj_format, &inatoms);
 
             fflush(stdout);
@@ -506,13 +547,17 @@ void mdpocket_characterize(s_mdparams *par) {
 
             if (!h_in) {
                 fprintf(stderr, "Error: could not open file '%s' for reading.\n", par->f_traj);
+                M_MDP_CHARACT_CLOSE
                 return;
             }
 
             if (inatoms != topology_pdb->natoms) {
                 if (strncmp(par->traj_format, "crd", 3)) {
-                    fprintf(stderr, "Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
-
+                    fprintf(stderr, "! Number of atoms in topology and MD trajectory do not coincide : %d vs %d\n", inatoms, topology_pdb->natoms);
+                    m_flag_error();
+                    api->close_file_read(h_in);
+                    M_MDP_CHARACT_CLOSE
+                    return;
                 } else {
                     fprintf(stderr, "Number of atoms in crd file formats cannot be determined, assuming that they correspond to the input PDB structure\n");
                     inatoms = topology_pdb->natoms;
@@ -541,6 +586,7 @@ void mdpocket_characterize(s_mdparams *par) {
                 //                print_number_of_objects_in_memory();
                 k++;
                 fprintf(stdout, "<mdpocket> analysing snapshot %d", k);
+                fprintf(fout[0], "MODEL        %d\n", k - 1);
                 for (j = 0; j < inatoms; j++) {
                     cur_atom = topology_pdb->latoms_p[j];
                     cur_atom->x = ts_in.coords[3 * j];
@@ -717,6 +763,7 @@ s_pocket* extract_wanted_vertices(c_lst_pockets *pockets, s_pdb *pdb) {
                     cura = pdb->latoms_p[z]; /*get wanted vertice in an atom object*/
                     if (dist(cura->x, cura->y, cura->z, pverts[i]->x, pverts[i]->y, pverts[i]->z) <= (float) M_MDP_CUBE_SIDE / 2.0) {
                         c_lst_vertices_add_last(p->v_lst, pverts[i]); /*if the current vertice is near the wanted one, add it to the new pocket*/
+                        break; /*add it only once*/
                     }
                 }
             }

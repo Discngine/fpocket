@@ -102,6 +102,6 @@ void set_descriptors(s_atm **tatoms, int natoms, s_vvertice **tvert, int nvert, 
 int get_vert_apolar_density(s_vvertice **tvert, int nvert, s_vvertice *vert) ;
 void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *all_atoms, int all_natoms);
 void set_aa_desc(s_desc *desc, const char *aa_name) ;
-int countResidues(s_atm *atoms, int natoms, char chain[2]);
+int countResidues(s_atm *atoms, int natoms, char *chain);
 
 #endif

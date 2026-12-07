@@ -62,7 +62,7 @@ s_tparams* init_def_tparams(void)
 	par->fligan = NULL ;
 	par->nfiles = 0 ;
 	par->keep_fpout = 0 ;
-	par->lig_neigh_dist = M_LIG_NEIG_DIST ;
+	par->lig_neigh_dist = M_TP_LIG_NEIG_DIST ;
 	
 	return par ;
 }
@@ -89,6 +89,7 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 		status = 0 ;
 
 	int nstats = 0;
+	int nfargs = 0 ;
 	
 	char *str_lig = NULL,
 		 *str_complex_file = NULL,
@@ -106,6 +107,13 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 		return NULL ;
 	}
 */	
+	/* tpocket's own options are read here and are not given to fpocket,
+	   for which -d and -k mean something else (fpocket's chain selection
+	   remains available as --keep_chains). Everything else is collected in
+	   fargs for get_fpocket_args. */
+	char **fargs = (char **) my_malloc((nargs + 1) * sizeof(char*)) ;
+	fargs[nfargs++] = args[0] ;
+
 	/* Read arguments by flags */
 	for (i = 1; i < nargs; i++) {
 		if (strlen(args[i]) == 2 && args[i][0] == '-' &&
@@ -145,6 +153,7 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 						}
 						break ;
 				case M_PAR_VALID_INPUT_FILE		: str_list_file = args[++i] ; break ;
+				default: fargs[nfargs++] = args[i] ; break ;
 				/*default:
 					//  Check fpocket parameters!!
 					if(!is_fpocket_opt(args[i][1])) {
@@ -154,8 +163,17 @@ s_tparams* get_tpocket_args(int nargs, char **args)
 					break ;*/
 			}
 		}
+		else fargs[nfargs++] = args[i] ;
 	}
-        par->fpar = get_fpocket_args(nargs, args) ;
+	fargs[nfargs] = NULL ;
+        par->fpar = get_fpocket_args(nfargs, fargs) ;
+	my_free(fargs) ;
+	if(!par->fpar) {
+		/* invalid fpocket parameter, the error has been printed */
+		free_tparams(par) ;
+		print_test_usage(stdout);
+		return NULL ;
+	}
 	if(status > 0) {
             
 		free_tparams(par) ;
@@ -229,14 +247,18 @@ int add_list_data(char *str_list_file, s_tparams *par)
 	char buf[M_MAX_PDB_NAME_LEN*2 + 6],
 		 apobuf[M_MAX_PDB_NAME_LEN],
 		 complexbuf[M_MAX_PDB_NAME_LEN],
-		 ligbuf[5];
+		 ligbuf[6];
 
 	/* Loading data. */
 	f = fopen(str_list_file, "r") ;
 	if(f) {
 		while(fgets(buf, 210, f)) {
 			//n = par->nfiles ;
-			status = sscanf(buf, "%s\t%s\t%s", apobuf, complexbuf, ligbuf) ;
+			status = sscanf(buf, "%s\t%s\t%5s", apobuf, complexbuf, ligbuf) ;
+			if(status == 3 && strlen(ligbuf) > 4) {
+				fprintf(stderr, "! Skipping '%s': the ligand code is longer than 4 characters.\n", complexbuf) ;
+				continue ;
+			}
 /* peter : why is this here?			if(strlen(ligbuf) == 1) {
 				ligbuf [2] = ligbuf[0] ;
 				ligbuf [0] = ' ' ;

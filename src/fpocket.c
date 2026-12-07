@@ -81,6 +81,17 @@ c_lst_pockets *search_pocket(s_pdb *pdb, s_fparams *params, s_pdb *pdb_w_lig)
     //                                        params->asph_min_size,
     //                                        params->asph_max_size, 0.0, 0.0, 0.0);
 
+    /* An explicit ligand (-r) or ligand chain (-a) that does not exist would
+       leave every alpha sphere in one single pocket (fpocket only: mdpocket
+       has its own -a, which reaches the fpocket parameters too). */
+    if (params->fpocket_running && params->xlig_resnumber > -1 && pdb->n_xlig_atoms == 0)
+    {
+        fprintf(stderr, "! The ligand given with -%c or -%c was not found in the structure: no atom matches it.\n",
+                M_PAR_CUSTOM_LIGAND, M_PAR_CHAIN_AS_LIGAND);
+        m_flag_error();
+        return NULL;
+    }
+
     s_lst_vvertice *lvert = load_vvertices(pdb, params, 0.0, 0.0, 0.0);
     if (lvert == NULL)
         return NULL; /* load_vvertices already reported why */

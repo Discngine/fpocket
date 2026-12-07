@@ -34,7 +34,7 @@ typedef struct s_atm
     float radius;               /**< radii*/
     float guessed_charge;       /**< guessed atom charge, careful this is very far from classical FF's*/
     float x, y, z ;		/**< Coords */
-    char name[5],		/**< Atom name */
+    char name[16],		/**< Atom name: as long as the molfile field (mmCIF names are not limited to 4 characters) */
          type[7],		/**< Atom type */
          chain[16],		/**< Chain name */
          label_asym_id[16],
@@ -99,8 +99,9 @@ float get_mol_mass_ptr(s_atm **latoms, int natoms);
 void set_mol_barycenter_ptr(s_atm **latoms, int natoms, float bary[3]) ;
 float get_mol_volume_ptr(s_atm **atoms, int natoms, int niter) ;
 
-int is_in_lst_atm(s_atm **lst_atm, int nb_atm, int atm_id) ;	
-float atm_corsp(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ; 
+int is_in_lst_atm(s_atm **lst_atm, int nb_atm, s_atm *atm) ;	
+float atm_corsp(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ;
+float atm_corsp_same_struct(s_atm **al1, int nl1, s_atm **pocket_neigh, int nal2) ; 
 
 void print_atoms(FILE *f, s_atm *atoms, int natoms) ;
 float get_charge_from_mm_atom_charge_ST(char c[2]);

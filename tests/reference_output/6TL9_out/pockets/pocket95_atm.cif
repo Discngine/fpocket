@@ -1,8 +1,7 @@
 data_pocket95_atm
 # 
-loop_
 _struct.pdbx_descriptor
-This is a mmcif format file writen by the programm fpocket.                 
+;This is a mmcif format file writen by the programm fpocket.                 
 It represents the atoms contacted by the voronoi vertices of the pocket.  
                                                                            
 Information about the pocket    95:
@@ -11,16 +10,17 @@ Information about the pocket    95:
 2  - Number of alpha spheres           :    18
 3  - Mean alpha-sphere radius          : 3.9363
 4  - Mean alpha-sphere Solvent Acc.    : 0.4465
-5  - Mean B-factor of pocket residues  : 0.3801
+5  - Normalized mean B-factor          : 0.3801
 6  - Hydrophobicity Score              : 12.9091
 7  - Polarity Score                    :     7
 8  - Amino Acid based volume Score     : 4.2727
-9  - Pocket volume (Monte Carlo)       : 276.4570
+9  - Pocket volume (Monte Carlo)       : 274.1624
 10  -Pocket volume (convex hull)       : 8.1409
 11 - Charge Score                      :     0
 12 - Local hydrophobic density Score   : 1.0000
 13 - Number of apolar alpha sphere     :     2
 14 - Proportion of apolar alpha sphere : 0.1111
+;
 # 
 loop_
 _atom_site.group_PDB
@@ -36,24 +36,25 @@ _atom_site.Cartn_x
 _atom_site.Cartn_y
 _atom_site.Cartn_z
 _atom_site.occupancy
+_atom_site.B_iso_or_equiv
 _atom_site.pdbx_formal_charge
 _atom_site.auth_seq_id
 _atom_site.auth_asym_id
-ATOM    8163     O   OH ?  TYR      H 107 ?  -16.201  -62.382  -12.506  -3.21  0 245 H
-ATOM    8233     O  OE2 ?  GLU      H 116 ?  -13.463  -65.569  -13.667  -9.64  0 254 H
-ATOM    8223     O    O ?  ALA      H 115 ?  -11.491  -64.177  -11.106  -2.14  0 253 H
-ATOM    8212     C   CB ?  TYR      H 114 ?  -14.626  -61.680   -9.369   0.00  0 252 H
-ATOM    5782     N  NH1 ?  ARG      F 71 ?  -17.373  -69.539  -13.105  -9.84  0 209 F
-ATOM    6026     C   CA ?  PRO      F 101 ?  -19.240  -65.259  -11.954   0.00  0 239 F
-ATOM    6029     C   CB ?  PRO      F 101 ?  -18.909  -64.399  -10.727   0.00  0 239 F
-ATOM    8097     N  NE2 ?  GLN      H 98 ?   -9.114  -71.148  -12.396   0.00  0 236 H
-ATOM    8116     O   OH ?  TYR      H 100 ?   -9.143  -68.932  -13.107  -5.76  0 238 H
-ATOM    8232     O  OE1 ?  GLU      H 116 ?  -11.908  -66.496  -14.930  -1.62  0 254 H
-ATOM    8068     C   CA ?  GLY      H 94 ?  -13.626  -65.928   -6.955   0.00  0 232 H
-ATOM    8071     N    N ?  ALA      H 95 ?  -11.959  -67.353   -7.972  -1.26  0 233 H
-ATOM    6028     O    O ?  PRO      F 101 ?  -19.724  -67.518  -11.299   0.00  0 239 F
-ATOM    8075     C   CB ?  ALA      H 95 ?  -10.906  -69.141   -9.236   0.00  0 233 H
-ATOM    5780     N   NE ?  ARG      F 71 ?  -18.009  -71.395  -14.317  -1.26  0 209 F
-ATOM    5791     N  ND2 ?  ASN      F 72 ?  -16.364  -69.992  -19.068  -3.28  0 210 F
-ATOM    8214     C  CD1 ?  TYR      H 114 ?  -16.417  -62.509   -7.797   0.00  0 252 H
+ATOM    8163     O   OH ?  TYR      H 107 ?  -16.201  -62.382  -12.506   0.68   3.21  0 245 H
+ATOM    8233     O  OE2 ?  GLU      H 116 ?  -13.463  -65.569  -13.667   0.77   9.64  0 254 H
+ATOM    8223     O    O ?  ALA      H 115 ?  -11.491  -64.177  -11.106   0.80   2.14  0 253 H
+ATOM    8212     C   CB ?  TYR      H 114 ?  -14.626  -61.680   -9.369   0.00   0.00  0 252 H
+ATOM    5782     N  NH1 ?  ARG      F 71 ?  -17.373  -69.539  -13.105   0.23   9.84  0 209 F
+ATOM    6026     C   CA ?  PRO      F 101 ?  -19.240  -65.259  -11.954   0.00   0.00  0 239 F
+ATOM    6029     C   CB ?  PRO      F 101 ?  -18.909  -64.399  -10.727   0.00   0.00  0 239 F
+ATOM    8097     N  NE2 ?  GLN      H 98 ?   -9.114  -71.148  -12.396   0.00   0.00  0 236 H
+ATOM    8116     O   OH ?  TYR      H 100 ?   -9.143  -68.932  -13.107   0.54   7.50  0 238 H
+ATOM    8232     O  OE1 ?  GLU      H 116 ?  -11.908  -66.496  -14.930   0.76   8.57  0 254 H
+ATOM    8068     C   CA ?  GLY      H 94 ?  -13.626  -65.928   -6.955   0.00   0.00  0 232 H
+ATOM    8071     N    N ?  ALA      H 95 ?  -11.959  -67.353   -7.972   0.48   6.56  0 233 H
+ATOM    6028     O    O ?  PRO      F 101 ?  -19.724  -67.518  -11.299   0.00   0.00  0 239 F
+ATOM    8075     C   CB ?  ALA      H 95 ?  -10.906  -69.141   -9.236   0.00   0.00  0 233 H
+ATOM    5780     N   NE ?  ARG      F 71 ?  -18.009  -71.395  -14.317   0.67   6.56  0 209 F
+ATOM    5791     N  ND2 ?  ASN      F 72 ?  -16.364  -69.992  -19.068   0.76   3.28  0 210 F
+ATOM    8214     C  CD1 ?  TYR      H 114 ?  -16.417  -62.509   -7.797   0.00   0.00  0 252 H
 # 

@@ -3,21 +3,21 @@ HEADER This is a pdb format file writen by the programm fpocket.
 HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
 HEADER                                                                           
 HEADER Information about the pocket     6:
-HEADER 0  - Pocket Score                      : -0.0143
+HEADER 0  - Pocket Score                      : -0.0020
 HEADER 1  - Drug Score                        : 0.0001
-HEADER 2  - Number of alpha spheres           :    17
-HEADER 3  - Mean alpha-sphere radius          : 3.8923
-HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6748
-HEADER 5  - Mean B-factor of pocket residues  : 0.3830
+HEADER 2  - Number of alpha spheres           :    16
+HEADER 3  - Mean alpha-sphere radius          : 3.8502
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6745
+HEADER 5  - Normalized mean B-factor          : 0.3535
 HEADER 6  - Hydrophobicity Score              : -22.5000
 HEADER 7  - Polarity Score                    :     4
 HEADER 8  - Amino Acid based volume Score     : 5.5000
-HEADER 9  - Pocket volume (Monte Carlo)       : 243.4480
-HEADER 10 - Pocket volume (convex hull)       : 5.7693
+HEADER 9  - Pocket volume (Monte Carlo)       : 224.5033
+HEADER 10 - Pocket volume (convex hull)       : 5.2424
 HEADER 11 - Charge Score                      :     0
 HEADER 12 - Local hydrophobic density Score   : 3.0000
 HEADER 13 - Number of apolar alpha sphere     :     4
-HEADER 14 - Proportion of apolar alpha sphere : 0.2353
+HEADER 14 - Proportion of apolar alpha sphere : 0.2500
 ATOM   1485  OE1 GLU A 205      -7.708  16.135   2.041  0.00  0.00           O 0
 ATOM   1441    O ARG A 201     -11.435  17.477   4.467  0.00  0.00           O 0
 ATOM   1442   CB ARG A 201     -13.137  20.046   3.387  0.00  0.00           C 0
@@ -30,11 +30,10 @@ ATOM   1443   CG ARG A 201     -12.137  21.172   3.114  0.00  0.00           C 0
 ATOM   1450   CA ARG A 202      -9.085  18.912   5.148  0.00  0.00           C 0
 ATOM   1455   CD ARG A 202      -6.251  18.804   3.909  0.00  0.00           C 0
 ATOM   1453   CB ARG A 202      -8.058  20.067   5.301  0.00  0.00           C 0
-ATOM   1427  OE1 GLU A 199      -9.058  24.242   3.117  0.00  0.00           O 0
+ATOM   1427  OE1 GLU A 199      -9.058  24.242   3.117  0.35  5.36           O 0
 ATOM   1444   CD ARG A 201     -12.683  22.428   2.449  0.00  0.00           C 0
 ATOM   1447  NH1 ARG A 201     -12.652  23.792  -0.034  0.00  0.00           N 0
 ATOM   1445   NE ARG A 201     -11.596  23.281   1.959  0.00  0.00           N 0
 ATOM   1446   CZ ARG A 201     -11.611  23.912   0.786  0.00  0.00           C 0
-ATOM   1448  NH2 ARG A 201     -10.576  24.661   0.428  0.00  0.00           N 0
 TER
 END

@@ -7,7 +7,7 @@ proc highlighting { colorId representation id selection } {
    mol addrep $id
 }
 
-set id [mol new 1QNH_out.cif type cif]
+set id [mol new 1QNH_out.cif type pdbx]
 mol delrep top $id
 highlighting Name "Lines" $id "protein"
 highlighting Name "Licorice" $id "not protein and not resname STP"

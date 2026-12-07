@@ -111,10 +111,35 @@ typedef struct s_min_max_coords
 
 
 
+/**
+    State of the alternate location filter, see altloc_is_first(). Both passes
+    over a file (count, then fill) start from a zeroed structure and call the
+    filter once per atom record, so that they keep the same atoms.
+*/
+typedef struct s_altloc_filter
+{
+    int started;            /**< 0 until the first atom has been seen */
+    int model;              /**< position of the current residue: model, */
+    char chain[16];         /**< chain, */
+    int res_id;             /**< number, */
+    char insert;            /**< and insertion code */
+    char res_name[8];       /**< name of the current residue */
+    char alt_loc;           /**< alternate location kept in this residue, 0 if none seen yet */
+    int n_names;            /**< number of atom names kept in this residue */
+    int size_names;         /**< allocated size of names */
+    char (*names)[16];      /**< atom names kept in this residue */
+} s_altloc_filter;
+
 /* ------------------------------ PUBLIC FUNCTIONS ---------------------------*/
+
+int altloc_is_first(s_altloc_filter *f, int model, const char *chain, int res_id,
+                    char insert, const char *res_name, const char *name, char alt_loc) ;
+void altloc_filter_free(s_altloc_filter *f) ;
 
 s_pdb* rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_number,s_fparams *params) ;
 void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number,s_fparams *params) ;
+s_pdb *open_file_format(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par);
+void read_file_format(s_pdb *pdb, const char *ligan, const int keep_lig, int model_number, s_fparams *par);
 
 void rpdb_extract_atm_resname(char *pdb_line, char *res_name) ;
 int rpdb_extract_atm_resumber(char *pdb_line);

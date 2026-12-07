@@ -894,7 +894,7 @@ void swap_pockets(c_lst_pockets *pockets, node_pocket *p1, node_pocket *p2)
 		else pockets->first = p2 ; /* P1 is the first of the list */
 
 		if(p2->next) p2->next->prev = p1 ;
-		else pockets->last = p2 ; /* P2 is the last one */
+		else pockets->last = p1 ; /* P2 was the last one, P1 is now */
 
 		p2->next = p1 ;
 		p2->prev = p1prev ;
@@ -1289,9 +1289,6 @@ s_atm** get_pocket_contacted_atms(s_pocket *pocket, int *natoms)
 	s_atm **catoms = NULL ;
 	
 	if(pocket && pocket->v_lst && pocket->v_lst->n_vertices > 0) {
-	/* Remember atoms already stored. */
-		int atm_ids[pocket->v_lst->n_vertices * 4] ;
-
 	/* Do the search  */
 		catoms = (s_atm **)my_malloc(actual_size*sizeof(s_atm*)) ;
 		nvcur = pocket->v_lst->first ;
@@ -1299,13 +1296,12 @@ s_atm** get_pocket_contacted_atms(s_pocket *pocket, int *natoms)
 			vcur = nvcur->vertice ;
 			/*printf("ID in the pocket: %d (%.3f %.3f %.3f\n", vcur->id, vcur->x, vcur->y, vcur->z) ;*/
 			for(i = 0 ; i < 4 ; i++) {
-				if(in_tab(atm_ids,  nb_atoms, vcur->neigh[i]->id) == 0) {
+				if(is_in_lst_atm(catoms, nb_atoms, vcur->neigh[i]) == 0) {
 					if(nb_atoms >= actual_size) {
 						catoms = (s_atm **)my_realloc(catoms, (actual_size+10)*sizeof(s_atm**)) ;
 						actual_size += 10 ;
 					}
 	
-					atm_ids[nb_atoms] = vcur->neigh[i]->id ;
 					catoms[nb_atoms] = vcur->neigh[i] ;
 					nb_atoms ++ ;
 				}
@@ -1344,7 +1340,7 @@ int count_pocket_contacted_atms(s_pocket *pocket)
 	s_vvertice *vcur = NULL ;
 
 	/* Remember atoms already stored. */
-	int atm_ids[pocket->v_lst->n_vertices * 4] ;
+	s_atm *atm_seen[pocket->v_lst->n_vertices * 4] ;
 
 	/* Do the search  */
 	nvcur = pocket->v_lst->first ;
@@ -1352,8 +1348,8 @@ int count_pocket_contacted_atms(s_pocket *pocket)
 		vcur = nvcur->vertice ;
 		/*printf("ID in the pocket: %d (%.3f %.3f %.3f\n", vcur->id, vcur->x, vcur->y, vcur->z) ;*/
 		for(i = 0 ; i < 4 ; i++) {
-			if(in_tab(atm_ids,  nb_atoms, vcur->neigh[i]->id) == 0) {
-				atm_ids[nb_atoms] = vcur->neigh[i]->id ;
+			if(is_in_lst_atm(atm_seen, nb_atoms, vcur->neigh[i]) == 0) {
+				atm_seen[nb_atoms] = vcur->neigh[i] ;
 				nb_atoms ++ ;
 			}
 		}

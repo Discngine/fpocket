@@ -190,7 +190,7 @@ void write_vmd_mmcif(char *pdb_name, char *pdb_out_name)
 			fprintf(f_tcl, "   mol selection $selection\n");
 			fprintf(f_tcl, "   mol addrep $id\n}\n\n");
 
-			fprintf(f_tcl, "set id [mol new %s_out.cif type cif]\n", c_tmp);
+			fprintf(f_tcl, "set id [mol new %s_out.cif type pdbx]\n", c_tmp);
 			fprintf(f_tcl, "mol delrep top $id\n");
 
 			fprintf(f_tcl, "highlighting Name \"Lines\" $id \"protein\"\n");
@@ -268,11 +268,11 @@ void write_pymol(char *pdb_name, char *pdb_out_name)
 			fprintf(f_pml, "stored.list=[]\n");
 			fprintf(f_pml, "cmd.iterate(\"(resn STP)\",\"stored.list.append(resi)\")	#read info about residues STP\n");
 			fprintf(f_pml, "#print stored.list\n");
-			fprintf(f_pml, "lastSTP=stored.list[-1]	#get the index of the last residu\n");
+			fprintf(f_pml, "lastSTP=stored.list[-1] if stored.list else 0	#get the index of the last residu\n");
 			fprintf(f_pml, "hide lines, resn STP\n\n");
 			fprintf(f_pml, "#show spheres, resn STP\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.select(\"pocket\"+str(my_index), \"resn STP and resi \"+str(my_index))\n");
-			fprintf(f_pml, "for my_index in range(2,int(lastSTP)+2): cmd.color(my_index,\"pocket\"+str(my_index))\n");
+			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.color(my_index+1,\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.show(\"spheres\",\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.set(\"sphere_scale\",\"0.3\",\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.set(\"sphere_transparency\",\"0.1\",\"pocket\"+str(my_index))\n");
@@ -323,11 +323,11 @@ void write_pymol_mmcif(char *pdb_name, char *pdb_out_name)
 			fprintf(f_pml, "stored.list=[]\n");
 			fprintf(f_pml, "cmd.iterate(\"(resn STP)\",\"stored.list.append(resi)\")	#read info about residues STP\n");
 			fprintf(f_pml, "#print stored.list\n");
-			fprintf(f_pml, "lastSTP=stored.list[-1]	#get the index of the last residu\n");
+			fprintf(f_pml, "lastSTP=stored.list[-1] if stored.list else 0	#get the index of the last residu\n");
 			fprintf(f_pml, "hide lines, resn STP\n\n");
 			fprintf(f_pml, "#show spheres, resn STP\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.select(\"pocket\"+str(my_index), \"resn STP and resi \"+str(my_index))\n");
-			fprintf(f_pml, "for my_index in range(2,int(lastSTP)+2): cmd.color(my_index,\"pocket\"+str(my_index))\n");
+			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.color(my_index+1,\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.show(\"spheres\",\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.set(\"sphere_scale\",\"0.3\",\"pocket\"+str(my_index))\n");
 			fprintf(f_pml, "for my_index in range(1,int(lastSTP)+1): cmd.set(\"sphere_transparency\",\"0.1\",\"pocket\"+str(my_index))\n");

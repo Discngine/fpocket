@@ -127,9 +127,12 @@ void dropSmallNpolarPockets(c_lst_pockets *pockets, s_fparams *params)
 
 
 			if(pcur->v_lst->n_vertices < (size_t) params->min_pock_nb_asph 
-				||  pasph <  (params->refine_min_apolar_asphere_prop || pcur->pdesc->as_density<params->min_as_density)){
+				||  pasph <  params->refine_min_apolar_asphere_prop
+				|| (pcur->v_lst->n_vertices > 1 && pcur->pdesc->as_density<params->min_as_density)){
 			/* If the pocket is too small or has not enough apolar alpha
-			 * spheres, drop it */
+			 * spheres, drop it. The density is a mean distance between
+			 * alpha spheres: it is not defined for a single sphere, which
+			 * is therefore not filtered on it. */
 				dropPocket(pockets, npcur);		
 			}
 

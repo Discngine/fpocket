@@ -78,11 +78,10 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     char tmpn2[250] = "";
 
     const char *env = m_tmpdir();
-    pid_t pid = getpid();
-    sprintf(tmpn1, "%s/qvoro_in_fpocket_%d.dat", env, pid);
-    sprintf(tmpn2, "%s/qvoro_out_fpocket_%d.dat", env, pid);
 
-    srand(time(NULL));
+    /* Same random numbers for every structure and every run, so that the
+     * Monte Carlo volumes are reproducible. */
+    reset_rand_generator();
 
     lvvert = (s_lst_vvertice *)my_malloc(sizeof(s_lst_vvertice));
     lvvert->h_tr = NULL;
@@ -108,18 +107,27 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
 
     lvvert->n_h_tr = pdb->natoms - nb_h;
 
+    if (lvvert->n_h_tr < 4)
+    {
+        /* qvoronoi needs four points for a tessellation in 3D */
+        fprintf(stderr, "! Too few atoms for a pocket search: %d heavy atom(s), at least 4 are needed.\n", lvvert->n_h_tr);
+        m_flag_error();
+        free_vert_lst(lvvert);
+        return NULL;
+    }
+
     for (j = 0; j < M_N_REPLICAS; j++)
     {
-        FILE *ftmp = fopen(tmpn2, "w");
-        FILE *fvoro = fopen(tmpn1, "w+");
+        FILE *ftmp = m_scratch_file(tmpn2, sizeof(tmpn2), "qvoro_out_fpocket", "w");
+        FILE *fvoro = m_scratch_file(tmpn1, sizeof(tmpn1), "qvoro_in_fpocket", "w+");
         if (!ftmp || !fvoro)
         {
             fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
             m_flag_error();
             if (ftmp) fclose(ftmp);
             if (fvoro) fclose(fvoro);
-            remove(tmpn1);
-            remove(tmpn2);
+            if (tmpn1[0]) remove(tmpn1);
+            if (tmpn2[0]) remove(tmpn2);
             free_vert_lst(lvvert);
             return NULL;
         }
@@ -167,6 +175,8 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
         //        printf("nverts : %d\n", lvvert->nvert);
         fclose(fvoro);
         fclose(ftmp);
+        remove(tmpn1); /* each replica has its own scratch files */
+        remove(tmpn2);
         // else {
         //     my_free(lvvert) ;
         //    lvvert = NULL ;
@@ -184,9 +194,6 @@ s_lst_vvertice *load_vvertices(s_pdb *pdb, s_fparams *params, float xshift, floa
     //    lvvert->pvertices = (s_vvertice **) my_realloc((void *) lvvert->pvertices, sizeof (s_vvertice *) * lvvert->nvert);
 
     //    lvvert->vertices = (s_vvertice *) my_realloc((void *) lvvert->vertices, sizeof (s_vvertice) * (lvvert->nvert));
-
-    remove(tmpn1);
-    remove(tmpn2);
 
     /*        FILE *tmp=open("test.xyz","w+");
             ffprintf()
@@ -412,12 +419,24 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
 
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, f);    /* Skip fir=st line */
-    status = fgets(cline, nchar_max, f);    /* Load 2nd line containing nbr of coors. */
-    status = fgets(nbline, nchar_max, fNb); /* Skip first line */
-    status = fgets(nbline, nchar_max, fNb); /* Load 2nd line containing nbr of coors. */
+    if (f && fNb)
+    {
+        status = fgets(cline, nchar_max, f);    /* Skip fir=st line */
+        if (status)
+            status = fgets(cline, nchar_max, f);    /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb); /* Skip first line */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status)
     {
+        /* The qhull output could not be read or is too short */
+        if (f)
+            fclose(f);
+        if (fNb)
+            fclose(fNb);
+        my_free(s_nvert);
         return;
     }
     // status = fgets(vNbline, nchar_max, fvNb) ; /* Skip first line */
@@ -429,8 +448,9 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
     lvvert->tr = (int *)my_malloc(lvvert->nvert * sizeof(int));
     for (i = 0; i < lvvert->nvert; i++)
         lvvert->tr[i] = -1;
-    lvvert->vertices = (s_vvertice *)my_calloc(M_BUFSIZE, sizeof(s_vvertice));
-    lvvert->pvertices = (s_vvertice **)my_calloc(M_BUFSIZE, sizeof(s_vvertice *));
+    /* At most one alpha sphere per qhull vertex */
+    lvvert->vertices = (s_vvertice *)my_calloc(lvvert->qhullSize + 1, sizeof(s_vvertice));
+    lvvert->pvertices = (s_vvertice **)my_calloc(lvvert->qhullSize + 1, sizeof(s_vvertice *));
 
     /* Get the string of number of vertices to read, to look up the neighbour
      * list from qhull */
@@ -444,7 +464,7 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
     // while (fgets(vNbline, nchar_max, fvNb) != NULL && curLineNb++ < lvvert->nvert * 2 + 1) ;
 
     i = 0;
-    while (fgets(cline, nchar_max, f) != NULL)
+    while (i < lvvert->qhullSize && fgets(cline, nchar_max, f) != NULL)
     {
         /* Read vertice positions */
         if (fgets(nbline, nchar_max, fNb) != NULL)
@@ -501,7 +521,7 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
                     lvvert->pvertices[vInMem] = v;
 
                     vInMem++; /* Vertices actually read */
-                    v->id = natoms + i + 1 - vInMem;
+                    v->id = natoms + vInMem; /* unique: used to de-duplicate vertices */
 
                     if (tmpApolar >= min_apol_neigh)
                         v->type = M_APOLAR_AS;
@@ -590,14 +610,31 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
 
     char *status = NULL;
 
-    status = fgets(cline, nchar_max, f);      /* Skip fir=st line */
-    status = fgets(cline, nchar_max, f);      /* Load 2nd line containing nbr of coors. */
-    status = fgets(nbline, nchar_max, fNb);   /* Skip first line */
-    status = fgets(nbline, nchar_max, fNb);   /* Load 2nd line containing nbr of coors. */
-    status = fgets(vNbline, nchar_max, fvNb); /* Skip first line */
-    status = fgets(vNbline, nchar_max, fvNb); /* Load 2nd line containing nbr of coors. */
+    if (f && fNb && fvNb)
+    {
+        status = fgets(cline, nchar_max, f);      /* Skip fir=st line */
+        if (status)
+            status = fgets(cline, nchar_max, f);      /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb);   /* Skip first line */
+        if (status)
+            status = fgets(nbline, nchar_max, fNb);   /* Load 2nd line containing nbr of coors. */
+        if (status)
+            status = fgets(vNbline, nchar_max, fvNb); /* Skip first line */
+        if (status)
+            status = fgets(vNbline, nchar_max, fvNb); /* Load 2nd line containing nbr of coors. */
+    }
     if (!status)
     {
+        /* The qhull output could not be read or is too short */
+        if (f)
+            fclose(f);
+        if (fNb)
+            fclose(fNb);
+        if (fvNb)
+            fclose(fvNb);
+        my_free(s_nvert);
+        my_free(tmpv);
         return;
     }
     int nverttmp = 0;
@@ -612,6 +649,15 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
 
     /* Get the string of number of vertices to read, to look up the neighbour
      * list from qhull */
+    /* This replica adds at most nverttmp vertices: make room for them */
+    if (nverttmp > 0)
+    {
+        lvvert->vertices = (s_vvertice *)my_realloc((void *)lvvert->vertices, sizeof(s_vvertice) * (lvvert->nvert + nverttmp + 1));
+        lvvert->pvertices = (s_vvertice **)my_realloc((void *)lvvert->pvertices, sizeof(s_vvertice *) * (lvvert->nvert + nverttmp + 1));
+        for (j = 0; j < lvvert->nvert; j++)
+            lvvert->pvertices[j] = lvvert->vertices + j;
+    }
+
     sprintf(s_nvert, "%d", nverttmp);
     strcat(s_nvert, "\n");
 
@@ -655,6 +701,7 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
                         tmpv->z = xyz[2] - zshift;
                         tmpv->ray = tmpRadius;
 
+                        tmpApolar = 0;
                         for (j = 0; j < 4; j++)
                         {
                             if (atoms[lvvert->h_tr[curNbIdx[j]]].electroneg < 2.8)
@@ -694,7 +741,7 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
                         fflush(stdout);*/
 
                         unsigned short check = check_if_similar_vertice_in_list(tmpv, lvvert);
-                        if (!check)
+                        if (!check && nbv < nverttmp)
                         {
                             // printf("vertice list length :%d \n",lvvert->nvert);
                             add_vertice_to_vertice_list(lvvert, tmpv); /*TODO handle pvert*/
@@ -1183,29 +1230,29 @@ float get_verts_volume_ptr(s_vvertice **verts, int nvert, int niter, float corre
 
         if (i == 0)
         {
-            xmin = vcur->x - vcur->ray + correct;
+            xmin = vcur->x - (vcur->ray + correct);
             xmax = vcur->x + vcur->ray + correct;
-            ymin = vcur->y - vcur->ray + correct;
+            ymin = vcur->y - (vcur->ray + correct);
             ymax = vcur->y + vcur->ray + correct;
-            zmin = vcur->z - vcur->ray + correct;
+            zmin = vcur->z - (vcur->ray + correct);
             zmax = vcur->z + vcur->ray + correct;
         }
         else
         {
             /* Update the minimum and maximum extreme point */
-            if (xmin > (xtmp = vcur->x - vcur->ray + correct))
+            if (xmin > (xtmp = vcur->x - (vcur->ray + correct)))
                 xmin = xtmp;
-            else if (xmax < (xtmp = vcur->x + vcur->ray + correct))
+            if (xmax < (xtmp = vcur->x + vcur->ray + correct))
                 xmax = xtmp;
 
-            if (ymin > (ytmp = vcur->y - vcur->ray + correct))
+            if (ymin > (ytmp = vcur->y - (vcur->ray + correct)))
                 ymin = ytmp;
-            else if (ymax < (ytmp = vcur->y + vcur->ray + correct))
+            if (ymax < (ytmp = vcur->y + vcur->ray + correct))
                 ymax = ytmp;
 
-            if (zmin > (ztmp = vcur->z - vcur->ray + correct))
+            if (zmin > (ztmp = vcur->z - (vcur->ray + correct)))
                 zmin = ztmp;
-            else if (zmax < (ztmp = vcur->z + vcur->ray + correct))
+            if (zmax < (ztmp = vcur->z + vcur->ray + correct))
                 zmax = ztmp;
         }
     }
@@ -1252,25 +1299,22 @@ float get_convex_hull_volume(s_vvertice **verts, int nvert)
     s_vvertice *vcur = NULL;
     char tmpn1[250] = "";
     char tmpn2[250] = "";
-    pid_t pid = getpid();
     int nchar_max = 255;
     char cline[nchar_max];
     if (nvert < 10)
         return (0.0);
 
     const char *env = m_tmpdir();
-    sprintf(tmpn1, "%s/qhull_in_fpocket_%d.dat", env, pid);
-    sprintf(tmpn2, "%s/qhull_out_fpocket_%d.dat", env, pid);
-    FILE *ftmp = fopen(tmpn2, "w");
-    FILE *fvoro = fopen(tmpn1, "w+");
+    FILE *ftmp = m_scratch_file(tmpn2, sizeof(tmpn2), "qhull_out_fpocket", "w");
+    FILE *fvoro = m_scratch_file(tmpn1, sizeof(tmpn1), "qhull_in_fpocket", "w+");
     if (!ftmp || !fvoro)
     {
         fprintf(stderr, "! Cannot write scratch files in %s. Set TMPDIR to a writable directory.\n", env);
         m_flag_error();
         if (ftmp) fclose(ftmp);
         if (fvoro) fclose(fvoro);
-        remove(tmpn1);
-        remove(tmpn2);
+        if (tmpn1[0]) remove(tmpn1);
+        if (tmpn2[0]) remove(tmpn2);
         return (0.0);
     }
     /* Write the header for qvoronoi */
@@ -1467,7 +1511,7 @@ void DEPR_write_pdb_vert(FILE *f, s_vvertice *v)
 void write_pdb_vert(FILE *f, s_vvertice *v, int i)
 {
     if(v->electrostatic_energy!=0.0){
-        if (v->electrostatic_energy <= -0.05)
+        if (v->electrostatic_energy >= 0.05) /* same test as write_pqr_vert */
         {
             write_pdb_atom_line(f, "HETATM", i, " POL",
                                 ' ', "ACC", "O", v->resid, ' ',
@@ -1478,7 +1522,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
                                 v->x, v->y, v->z, 0.0, 0.0, 0,
                                 "Ve", -1, 0.0);*/
         }
-        else if (v->electrostatic_energy >= 0.05)
+        else if (v->electrostatic_energy <= -0.05)
         {
             write_pdb_atom_line(f, "HETATM", i, " POL", ' ', "DON", "N",
                                 v->resid, ' ', v->x, v->y, v->z, 0.0, 0.0, 0,
@@ -1506,7 +1550,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
                                 "Ve", -1, 0.0);
 
         else
-            write_pdb_atom_line(f, "HETATM", v->id, " POL", ' ', "STP", "C",
+            write_pdb_atom_line(f, "HETATM", i, " POL", ' ', "STP", "C",
                                 v->resid, ' ', v->x, v->y, v->z, 0.0, 0.0, 0,
                                 "Ve", -1, 0.0);
     }
@@ -1515,7 +1559,7 @@ void write_pdb_vert(FILE *f, s_vvertice *v, int i)
 
 void write_mmcif_vert(FILE *f, s_vvertice *v, int i)
 {
-    if (v->electrostatic_energy <= -0.05)
+    if (v->electrostatic_energy >= 0.05) /* same test as write_pqr_vert */
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "POL",
@@ -1523,17 +1567,23 @@ void write_mmcif_vert(FILE *f, s_vvertice *v, int i)
                               v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }
-    else if (v->electrostatic_energy >= 0.05)
+    else if (v->electrostatic_energy <= -0.05)
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "POL", '.', "DON", "N",
                               v->resid, "N",v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }
-    else
+    else if (v->type == M_APOLAR_AS)
     {
 
         write_mmcif_atom_line(f, "HETATM", i, "APOL", '.', "STP", "C",
+                              v->resid, "C", v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
+                              "V", -1, 0.0);
+    }
+    else
+    {
+        write_mmcif_atom_line(f, "HETATM", i, "POL", '.', "STP", "C",
                               v->resid, "C", v->resid,'.', v->x, v->y, v->z, 0.0, 0.0, 0,
                               "V", -1, 0.0);
     }

@@ -130,11 +130,35 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
     int traj_file_defined = 0, traj_format_defined = 0, traj_topology_defined = 0, traj_topology_format_defined = 0;
 
     char *str_list_file = NULL;
-    char **args_copy = my_malloc(sizeof (char**) *nargs);
+    /* fpocket's parser only gets what is not an option of mdpocket itself:
+       several letters have another meaning there (-a takes an argument and
+       defines a ligand chain, -P an explicit pocket, -w the write mode). */
+    static const char *own_with_arg[] = {"-t", "-O", "-P", "-T", "-L", "-w", "-o",
+        "--trajectory_file", "--trajectory_format", "--topology_file",
+        "--topology_format", "--pdb_list", "--selected_pocket", "--output_prefix", NULL};
+    static const char *own_no_arg[] = {"-S", "-a", "--druggability_score",
+        "--output_all_snapshots", NULL};
+    int nfargs = 0, k;
+    char **args_copy = my_malloc(sizeof (char*) * (nargs + 1));
     for (i = 0; i < nargs; i++) {
-        args_copy[i] = my_malloc(strlen(args[i]) + 1);
-        strcpy(args_copy[i], args[i]);
+        int own = 0;
+        if (i > 0) {
+            for (k = 0; own_no_arg[k] && !own; k++)
+                if (!strcmp(args[i], own_no_arg[k])) own = 1;
+            for (k = 0; own_with_arg[k] && !own; k++) {
+                size_t n = strlen(own_with_arg[k]);
+                if (!strcmp(args[i], own_with_arg[k])) {
+                    own = 1;
+                    i++; /* its value */
+                } else if (own_with_arg[k][1] == '-' && !strncmp(args[i], own_with_arg[k], n) && args[i][n] == '=')
+                    own = 1;
+            }
+        }
+        if (own) continue;
+        args_copy[nfargs] = my_malloc(strlen(args[i]) + 1);
+        strcpy(args_copy[nfargs++], args[i]);
     }
+    args_copy[nfargs] = NULL;
 
 
     s_mdparams *par = init_def_mdparams();
@@ -144,7 +168,13 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
     par->fpar = init_def_fparams();
 
     //    for (i = 0; i < nargs; i++) printf(" %s ", args_copy[i]);
-    par->fpar = get_fpocket_args(nargs, args_copy);
+    par->fpar = get_fpocket_args(nfargs, args_copy);
+    if (!par->fpar) {
+        /* invalid fpocket parameter, the error has been printed */
+        free_mdparams(par);
+        print_mdpocket_usage(stdout);
+        return NULL;
+    }
 
 
     int c = 0;
@@ -161,8 +191,8 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
         {"pdb_list", required_argument, 0, M_MDPAR_INPUT_FILE},
         {"selected_pocket", required_argument, 0, M_MDPAR_INPUT_FILE2},
         {"output_prefix", required_argument, 0, M_MDPAR_OUTPUT_FILE},
-        {"druggability_score", required_argument, 0, M_MDPAR_SCORING_MODE},
-        {"output_all_snapshots", required_argument, 0, M_MDPAR_OUTPUT_ALL_SNAPSHOTS},
+        {"druggability_score", no_argument, 0, M_MDPAR_SCORING_MODE},
+        {"output_all_snapshots", no_argument, 0, M_MDPAR_OUTPUT_ALL_SNAPSHOTS},
 
 
         {0, 0, 0, 0}
@@ -238,6 +268,10 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
             case M_MDPAR_SCORING_MODE:
                 par->flag_scoring = 1;
                 break;
+
+            case M_MDPAR_OUTPUT_ALL_SNAPSHOTS:
+                par->bfact_on_all = 1;
+                break;
         }
     }
     
@@ -252,6 +286,7 @@ s_mdparams* get_mdpocket_args(int nargs, char **args) {
             int res = add_list_snapshots(str_list_file, par);
             if (res <= 0) {
                 fprintf(stdout, "! No data has been read.\n");
+                m_flag_error();
                 free_mdparams(par);
                 par = NULL;
                 print_mdpocket_usage(stdout);
@@ -338,11 +373,11 @@ int add_list_snapshots(char *str_list_file, s_mdparams *par)
                 }
             }
         }
+        fclose(f);
 	}
 	else {
 		fprintf(stderr, "! File %s doesn't exists\n", str_list_file) ;
 	}
-        fclose(f);
         return nread ;
 }
 
@@ -472,6 +507,7 @@ void print_mdpocket_usage(FILE *f) {
     fprintf(f, "\n\n\033[1mOptional output parameters\033[0m\n");
     fprintf(f, "\t-%c --%s output_prefix\t: specify the prefix of all output files here\n", M_MDPAR_OUTPUT_FILE, M_MDPAR_LONG_OUTPUT_FILE);
     fprintf(f, "\t-%c --%s\t: put this flag to score pockets by druggability\n", M_MDPAR_SCORING_MODE, M_MDPAR_LONG_SCORING_MODE);
+    fprintf(f, "\t-%c --%s\t: put this flag to write one <snapshot>_out.pdb per snapshot of the pdb list, with the pocket density in the B-factor column\n", M_MDPAR_OUTPUT_ALL_SNAPSHOTS, M_MDPAR_LONG_OUTPUT_ALL_SNAPSHOTS);
 
     fprintf(f, "\n\033[1mFor more information: http://fpocket.sourceforge.net\033[0m\n");
 

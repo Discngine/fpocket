@@ -8,11 +8,11 @@ HEADER 1  - Drug Score                        : 0.0003
 HEADER 2  - Number of alpha spheres           :    17
 HEADER 3  - Mean alpha-sphere radius          : 3.7776
 HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.4045
-HEADER 5  - Mean B-factor of pocket residues  : 0.5368
+HEADER 5  - Normalized mean B-factor          : 0.5368
 HEADER 6  - Hydrophobicity Score              : -3.5714
 HEADER 7  - Polarity Score                    :     6
 HEADER 8  - Amino Acid based volume Score     : 4.1429
-HEADER 9  - Pocket volume (Monte Carlo)       : 229.9659
+HEADER 9  - Pocket volume (Monte Carlo)       : 229.2686
 HEADER 10 - Pocket volume (convex hull)       : 6.9267
 HEADER 11 - Charge Score                      :     0
 HEADER 12 - Local hydrophobic density Score   : 2.0000

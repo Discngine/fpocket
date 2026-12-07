@@ -1,8 +1,7 @@
 data_pocket47_atm
 # 
-loop_
 _struct.pdbx_descriptor
-This is a mmcif format file writen by the programm fpocket.                 
+;This is a mmcif format file writen by the programm fpocket.                 
 It represents the atoms contacted by the voronoi vertices of the pocket.  
                                                                            
 Information about the pocket    47:
@@ -11,16 +10,17 @@ Information about the pocket    47:
 2  - Number of alpha spheres           :    19
 3  - Mean alpha-sphere radius          : 4.0019
 4  - Mean alpha-sphere Solvent Acc.    : 0.5252
-5  - Mean B-factor of pocket residues  : 0.1678
+5  - Normalized mean B-factor          : 0.1678
 6  - Hydrophobicity Score              : 16.8333
 7  - Polarity Score                    :     6
 8  - Amino Acid based volume Score     : 6.1667
-9  - Pocket volume (Monte Carlo)       : 224.5233
+9  - Pocket volume (Monte Carlo)       : 222.7507
 10  -Pocket volume (convex hull)       : 5.0153
 11 - Charge Score                      :     1
 12 - Local hydrophobic density Score   : 0.0000
 13 - Number of apolar alpha sphere     :     0
 14 - Proportion of apolar alpha sphere : 0.0000
+;
 # 
 loop_
 _atom_site.group_PDB
@@ -36,23 +36,24 @@ _atom_site.Cartn_x
 _atom_site.Cartn_y
 _atom_site.Cartn_z
 _atom_site.occupancy
+_atom_site.B_iso_or_equiv
 _atom_site.pdbx_formal_charge
 _atom_site.auth_seq_id
 _atom_site.auth_asym_id
-ATOM    6081     N  NE2 ?  GLN    Cxp 250 ?   31.091   58.611   24.841   0.00  0 477 C
-ATOM    6082     N    N ?  TRP    Cxp 251 ?   31.055   59.150   19.729  -5.47  0 478 C
-ATOM    5924     N  NH2 ?  ARG    Cxp 230 ?   30.697   55.437   19.403  -1.51  0 457 C
-ATOM    6080     O  OE1 ?  GLN    Cxp 250 ?   29.834   60.326   24.154   0.00  0 477 C
-ATOM    6074     C   CA ?  GLN    Cxp 250 ?   32.379   59.113   21.742   0.00  0 477 C
-ATOM    5921     N   NE ?  ARG    Cxp 230 ?   31.782   53.819   20.650   0.00  0 457 C
-ATOM    6062     O    O ?  TRP    Cxp 249 ?   32.766   56.467   20.988   0.00  0 476 C
-ATOM    5922     C   CZ ?  ARG    Cxp 230 ?   30.891   54.164   19.712   0.00  0 457 C
-ATOM    6046     N  NH1 ?  ARG    Cxp 246 ?   29.870   52.767   26.185   0.00  0 473 C
-ATOM    5919     C   CG ?  ARG    Cxp 230 ?   31.165   51.942   22.165   0.00  0 457 C
-ATOM    5897     O    O ?  ASP    Cxp 228 ?   27.520   51.100   21.048  -4.29  0 455 C
-ATOM    5900     O  OD1 ?  ASP    Cxp 228 ?   25.663   55.032   19.468  -4.43  0 455 C
-ATOM    6086     C   CB ?  TRP    Cxp 251 ?   29.388   59.027   17.928   0.00  0 478 C
-ATOM    5899     C   CG ?  ASP    Cxp 228 ?   24.873   54.149   19.905   0.00  0 455 C
-ATOM    5898     C   CB ?  ASP    Cxp 228 ?   25.435   52.789   20.167   0.00  0 455 C
-ATOM    6040     O    O ?  ARG    Cxp 246 ?   33.857   56.728   24.949  -1.07  0 473 C
+ATOM    6081     N  NE2 ?  GLN    Cxp 250 ?   31.091   58.611   24.841   0.00   0.00  0 477 C
+ATOM    6082     N    N ?  TRP    Cxp 251 ?   31.055   59.150   19.729   0.57   5.47  0 478 C
+ATOM    5924     N  NH2 ?  ARG    Cxp 230 ?   30.697   55.437   19.403   0.56   3.28  0 457 C
+ATOM    6080     O  OE1 ?  GLN    Cxp 250 ?   29.834   60.326   24.154   0.00   0.00  0 477 C
+ATOM    6074     C   CA ?  GLN    Cxp 250 ?   32.379   59.113   21.742   0.00   0.00  0 477 C
+ATOM    5921     N   NE ?  ARG    Cxp 230 ?   31.782   53.819   20.650   0.00   0.00  0 457 C
+ATOM    6062     O    O ?  TRP    Cxp 249 ?   32.766   56.467   20.988   0.00   0.00  0 476 C
+ATOM    5922     C   CZ ?  ARG    Cxp 230 ?   30.891   54.164   19.712   0.00   0.00  0 457 C
+ATOM    6046     N  NH1 ?  ARG    Cxp 246 ?   29.870   52.767   26.185   0.00   0.00  0 473 C
+ATOM    5919     C   CG ?  ARG    Cxp 230 ?   31.165   51.942   22.165   0.00   0.00  0 457 C
+ATOM    5897     O    O ?  ASP    Cxp 228 ?   27.520   51.100   21.048   0.32   4.29  0 455 C
+ATOM    5900     O  OD1 ?  ASP    Cxp 228 ?   25.663   55.032   19.468   0.43   9.64  0 455 C
+ATOM    6086     C   CB ?  TRP    Cxp 251 ?   29.388   59.027   17.928   0.00   0.00  0 478 C
+ATOM    5899     C   CG ?  ASP    Cxp 228 ?   24.873   54.149   19.905   0.00   0.00  0 455 C
+ATOM    5898     C   CB ?  ASP    Cxp 228 ?   25.435   52.789   20.167   0.00   0.00  0 455 C
+ATOM    6040     O    O ?  ARG    Cxp 246 ?   33.857   56.728   24.949   0.40   1.07  0 473 C
 # 

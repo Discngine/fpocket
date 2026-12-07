@@ -254,7 +254,14 @@ void set_descriptors(s_atm **atoms, int natoms, s_vvertice **tvert, int nvert,
 	desc->masph_sacc =  masph_sacc / nvert ;
 	desc->mean_asph_ray = mean_ashape_radius / (float)nvert ;
 	desc->nb_asph = nvert ;
-	desc->as_density = as_density / ((nvert*nvert - nvert) * 0.5) ;
+	/* A pocket with a single alpha sphere has no pair of spheres: no density
+	 * and no maximum distance (0/0 gave NaN). The number of pairs is computed
+	 * in floating point, nvert*nvert overflows an int for large pockets. */
+	if(nvert < 2) {
+		desc->as_density = 0.0 ;
+		desc->as_max_dst = 0.0 ;
+	}
+	else desc->as_density = as_density / ((float)nvert * ((float)nvert - 1.0) * 0.5) ;
 
 	desc->as_max_r = as_max_r ;
         if (nvert==0){
@@ -312,25 +319,36 @@ int get_vert_apolar_density(s_vvertice **tvert, int nvert, s_vvertice *vert)
 	return apol_neighbours ;
 }
 
-int countResidues(s_atm *atoms, int natoms, char chain[2]){
+int countResidues(s_atm *atoms, int natoms, char *chain){
     int i,
             n=0,
-            curRes=-1,
-            firstRes=-1,
-            lastRes=-1;
+            nhet=0,     /* Hetero residues seen since the last ATOM residue */
+            nres=0,
+            curRes=-1;
+    char curInsert='\0';
     s_atm *curatom = NULL ;
     for(i=0;i<natoms;i++){
         curatom = &(atoms[i]) ;
-        if(!strncmp(curatom->chain,chain,2) ){
-            if(firstRes==-1) firstRes=curatom->res_id;
-            lastRes=curatom->res_id;
-            if(curRes!=curatom->res_id){
+        if(!strcmp(curatom->chain,chain) ){
+            /* A new residue starts when the residue number or the insertion
+             * code changes (52 and 52A are two residues). */
+            if(nres==0 || curRes!=curatom->res_id || curInsert!=curatom->pdb_insert){
                 curRes=curatom->res_id;
-                n+=1;
+                curInsert=curatom->pdb_insert;
+                nres+=1;
+                /* Hetero residues count when ATOM residues of the chain follow
+                 * them (modified residues such as MSE), not the ligands and
+                 * cofactors that come after the last residue of the chain. */
+                if(!strncmp(curatom->type,"HETATM",6)) nhet+=1;
+                else {
+                    n+=nhet+1;
+                    nhet=0;
+                }
             }
         }
     }
-    return lastRes-firstRes;
+    /* A chain made of hetero groups only: count them. */
+    return (n>0) ? n : nhet;
 }
 
 
@@ -357,9 +375,9 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
 
 	s_atm *curatom = NULL ;
         s_atm *firstatom = NULL;
-	int i,
+	int i, j,
                 curChar = 0, 
-		res_ids[natoms],	/* Maximum natoms residues contacting the pocket */
+		res_ids[natoms],	/* Index of the first atom of each residue contacting the pocket (maximum natoms) */
 		nb_res_ids = 0 ;	/* Current number of residus */
 
 	int nb_polar_atm = 0 ;
@@ -405,9 +423,16 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
                         }
                     }
             /* Setting amino acid descriptor of the current atom */
-                    if(in_tab(res_ids,  nb_res_ids, curatom->res_id) == 0) {
+            /* A residue is identified by its chain, number and insertion code:
+             * A/391 and B/391, or 52 and 52A, are different residues. */
+                    for(j = 0 ; j < nb_res_ids ; j++) {
+                            if(atoms[res_ids[j]]->res_id == curatom->res_id &&
+                               atoms[res_ids[j]]->pdb_insert == curatom->pdb_insert &&
+                               strcmp(atoms[res_ids[j]]->chain, curatom->chain) == 0) break ;
+                    }
+                    if(j == nb_res_ids) {
                             set_aa_desc(desc, atoms[i]->res_name) ;
-                            res_ids[nb_res_ids] = curatom->res_id ;
+                            res_ids[nb_res_ids] = i ;
                             nb_res_ids ++ ;
                     }
 
@@ -420,8 +445,13 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
             snprintf(desc->nameChain2, sizeof(desc->nameChain2), "%s", curChainName);
 
             /*fprintf(stdout,":%s:",desc->ligTag);*/
-            desc->hydrophobicity_score = desc->hydrophobicity_score/ (float) nb_res_ids ;
-            desc->volume_score = desc->volume_score / (float) nb_res_ids ;
+            /* Mean over the residues that were scored (standard amino acids) */
+            nb_res_ids = 0 ;
+            for(i = 0 ; i < M_NB_AA ; i++) nb_res_ids += desc->aa_compo[i] ;
+            if(nb_res_ids > 0) {
+                desc->hydrophobicity_score = desc->hydrophobicity_score/ (float) nb_res_ids ;
+                desc->volume_score = desc->volume_score / (float) nb_res_ids ;
+            }
 			
             desc->flex /= natoms ;
             desc->prop_polar_atm = ((float) nb_polar_atm) / ((float) natoms) * 100.0 ;
@@ -433,6 +463,7 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
             desc->prop_polar_atm=0.0;
         }
 
+        my_free(curChainName);
 }
 
 /**
@@ -453,52 +484,26 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
 void set_aa_desc(s_desc *desc, const char *aa_name) 
 {	
 	int aa_idx = -1;
-	char l1 = aa_name[0], 
-		 l2 = aa_name[1], 
-		 l3 = aa_name[2] ;
 
-	/* Ok, lets use the less comparisons possible... (may be used in the aa.c
-	 * file later!) 
-	 * Only A, C, G, H, I, L, M, P, S, T and V possibility for the first letter:
-	 **/
-	switch(l1) {
-		case 'A' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'L') aa_idx = M_ALA_IDX ; 				/* ALA amino acid! */
-			else if(l2 == 'R') aa_idx = M_ARG_IDX ; 		/* ARG amino acid! */
-			else if(l2 == 'S' && l3 ==  'P') 
-				aa_idx = M_ASP_IDX ;						/* ASP amino acid! */
-			else aa_idx = M_ASN_IDX ; break ;				/* ASN amino acid! */
-			
-		case 'C' : aa_idx = M_CYS_IDX ; break ;				/* CYS amino acid! */
-			
-		case 'G' : /* Either GLU, GLY, or GLN, so just check the 3rd letter */
-			if(l3 == 'U') aa_idx = M_GLU_IDX ; 				/* GLU amino acid! */
-			else if(l3 == 'Y') aa_idx = M_GLY_IDX ; 		/* GLY amino acid! */
-			else aa_idx = M_GLN_IDX ; break ;				/* GLN amino acid! */
-
-		case 'H' : aa_idx = M_HIS_IDX ; break ;				/* HIS amino acid! */
-		case 'I' : aa_idx = M_ILE_IDX ; break ;				/* ILE amino acid! */
-			
-		case 'L' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'Y') aa_idx = M_LYS_IDX ; 				/* LYS amino acid! */
-			else aa_idx = M_LEU_IDX ; break ;				/* LEU amino acid! */
-			
-		case 'M' : aa_idx = M_MET_IDX ; break ;				/* MET amino acid! */
-		case 'P' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'H') aa_idx = M_PHE_IDX ; 				/* PHE amino acid! */
-			else aa_idx = M_PRO_IDX ; break ;				/* PRO amino acid! */
-
-		case 'S' : aa_idx = M_SER_IDX ; break ;				/* SER amino acid! */
-
-		case 'T' : /* Either ALA, ASP, ASN or ARG */
-			if(l2 == 'H') aa_idx = M_THR_IDX ; 				/* THR amino acid! */
-			else if(l2 == 'R') aa_idx = M_TRP_IDX ; 		/* TRP amino acid! */
-			else aa_idx = M_TYR_IDX ; break ;				/* TYR amino acid! */
-
-		case 'V' : aa_idx = M_VAL_IDX ; break ;				/* VAL amino acid! */
-
-                default: /*fprintf(stderr, "! Amno acid %s does not exists!\n", aa_name) ;*/
-			break ;
+	/* Only the 20 standard amino acids are scored, on an exact match of the
+	 * three-letter name: cofactors, nucleotides and modified residues that
+	 * merely start with the same letters (HEM, SF4, A, C, G...) are not. */
+	if(strlen(aa_name) == 3) {
+		/* Protonation-state names of the force fields (Amber, CHARMM) are
+		 * scored as their parent amino acid. */
+		static const char *alias[][2] = {
+			{"HIE", "HIS"}, {"HID", "HIS"}, {"HIP", "HIS"}, {"HSD", "HIS"},
+			{"HSE", "HIS"}, {"HSP", "HIS"}, {"CYX", "CYS"}, {"CYM", "CYS"},
+			{"ASH", "ASP"}, {"GLH", "GLU"}, {"LYN", "LYS"}
+		} ;
+		size_t i ;
+		char up[4] ;
+		for(i = 0 ; i < 3 ; i++) up[i] = toupper((unsigned char) aa_name[i]) ;
+		up[3] = '\0' ;
+		aa_idx = get_aa_index(aa_name) ;
+		for(i = 0 ; aa_idx == -1 && i < sizeof(alias)/sizeof(alias[0]) ; i++) {
+			if(!strcmp(up, alias[i][0])) aa_idx = get_aa_index(alias[i][1]) ;
+		}
 	}
 
 	/* Ok now we have our amino acid, lets update statistics! */

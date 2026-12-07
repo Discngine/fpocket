@@ -115,8 +115,8 @@ s_atm** get_mol_atm_neigh(s_atm **atoms, int natoms, s_atm **all, int nall,
                     if (dist(curap->x, curap->y, curap->z, vvalx, vvaly, vvalz) < dcrit) {
                         /* Distance OK, see if the molecule is not one part of the 
                                 input, and if we have not already seen it. */
-                        seen = is_in_lst_atm(atoms, natoms, curap->id)
-                                + is_in_lst_atm(neigh, nb_neigh, curap->id);
+                        seen = is_in_lst_atm(atoms, natoms, curap)
+                                + is_in_lst_atm(neigh, nb_neigh, curap);
                         if (!seen) {
                             if (nb_neigh >= real_size - 1) {
                                 real_size *= 2;
@@ -142,8 +142,8 @@ s_atm** get_mol_atm_neigh(s_atm **atoms, int natoms, s_atm **all, int nall,
                     if (dist(curam->x, curam->y, curam->z, vvalx, vvaly, vvalz) < dcrit) {
                         /* Distance OK, see if the molecule is not one part of the 
                                 input, and if we have not already seen it. */
-                        seen = is_in_lst_atm(atoms, natoms, curam->id)
-                                + is_in_lst_atm(neigh, nb_neigh, curam->id);
+                        seen = is_in_lst_atm(atoms, natoms, curam)
+                                + is_in_lst_atm(neigh, nb_neigh, curam);
                         if (!seen) {
                             if (nb_neigh >= real_size - 1) {
                                 real_size *= 2;
@@ -821,7 +821,7 @@ int count_vert_neigh(s_vsort *lsort, s_vvertice **pvert, int nvert, float dcrit)
                 /* Stop the search the distance on X is > dcrit*/
                 if (vvalx - curvm->x > dcrit) stopm = 1;
                     /* Check if the current vertice has not already been counted */
-                else if (curvp->seen == 0) {
+                else if (curvm->seen == 0) {
                     /* OK we have an atom which is near our vertice on X, so
                      * calculate real distance */
                     if (dist(curvm->x, curvm->y, curvm->z, vvalx, vvaly, vvalz) < dcrit) {

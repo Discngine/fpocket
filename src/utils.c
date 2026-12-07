@@ -78,7 +78,7 @@ void start_rand_generator(void)
 			gsl_rng_free(ST_r);
 		}
 
-		gsl_rng_default_seed = time(NULL);
+		gsl_rng_default_seed = M_RAND_SEED;
 
 		const gsl_rng_type *T = M_GEN_MTWISTER ;
 		ST_r = gsl_rng_alloc(T);
@@ -87,13 +87,35 @@ void start_rand_generator(void)
 	#else				/* /GSL */
 
 /* 		fprintf(stdout, "> Standard C generator used\n"); */
-		srand((int)time(NULL));
+		srand(M_RAND_SEED);
 
 	#endif
 		ST_is_rand_init = 1 ;
 	}
 }
 
+
+/**
+   ## FONCTION: 
+	reset_rand_generator
+  
+   ## SPECIFICATION: 
+	Seed the generator again with the fixed seed M_RAND_SEED, so that what
+	follows draws the same random numbers whatever was drawn before (the
+	Monte Carlo volumes of a structure are the same from run to run, alone
+	or in a list of structures).
+  
+   ## PARAMETRES:
+  
+   ## RETURN: 
+	void
+  
+*/
+void reset_rand_generator(void) 
+{
+	ST_is_rand_init = 0 ;
+	start_rand_generator() ;
+}
 
 /**
    ## FONCTION: 
@@ -613,6 +635,46 @@ void extract_ext(char *str, char *dest)
 
 /**
    ## FUNCTION: 
+	has_file_ext
+  
+   ## SPECIFICATION: 
+	Tell if a file has a given extension, whatever the case. Only the file
+	name is looked at: a dot in a directory name is not an extension.
+  
+   ## PARAMETRES:
+	@ const char *path : Path of the file
+	@ const char *ext  : The extension, without the dot ("pdb", "cif")
+  
+   ## RETURN:
+	1 if the file name ends with .ext, 0 otherwise
+  
+*/
+int has_file_ext(const char *path, const char *ext) 
+{
+	const char *pstr = path,
+			   *last_dot = NULL ;
+
+	if(!path || !ext) return 0 ;
+
+	while(*pstr) {
+		if(*pstr == '/') last_dot = NULL ;
+		else if(*pstr == '.') last_dot = pstr ;
+		pstr ++ ;
+	}
+	if(!last_dot) return 0 ;
+
+	pstr = last_dot + 1 ;
+	while(*pstr && *ext) {
+		if(tolower((unsigned char) *pstr) != tolower((unsigned char) *ext)) return 0 ;
+		pstr ++ ;
+		ext ++ ;
+	}
+
+	return (*pstr == '\0' && *ext == '\0') ;
+}
+
+/**
+   ## FUNCTION: 
 	remove_path
   
    ## SPECIFICATION: 
@@ -705,21 +767,23 @@ FILE* fopen_pdb_check_case(char *name, const char *mode)
 {
 	FILE *f = fopen(name, mode) ;
 	if(!f) {
-		int len = strlen(name) ;
-		name[len-5] = toupper(name[len-5]);
-		name[len-6] = toupper(name[len-6]);
-		name[len-7] = toupper(name[len-7]);
-		name[len-8] = toupper(name[len-8]);
+		int i, len = strlen(name) ;
+		char *buf = NULL ;
+		/* Too short to hold a 4 letter code and an extension: nothing to try */
+		if(len < 8) return NULL ;
 
-		f = fopen(name, mode) ;
+		/* Work on a copy, so that the name is left as given if nothing opens */
+		buf = (char *) my_malloc((len + 1) * sizeof(char)) ;
+		strcpy(buf, name) ;
+		for(i = 5 ; i <= 8 ; i++) buf[len-i] = toupper((unsigned char) buf[len-i]) ;
+
+		f = fopen(buf, mode) ;
 		if(!f) {
-			name[len-5] = tolower(name[len-5]);
-			name[len-6] = tolower(name[len-6]);
-			name[len-7] = tolower(name[len-7]);
-			name[len-8] = tolower(name[len-8]);
-			f = fopen(name, mode) ;
-			
+			for(i = 5 ; i <= 8 ; i++) buf[len-i] = tolower((unsigned char) buf[len-i]) ;
+			f = fopen(buf, mode) ;
 		}
+		if(f) strcpy(name, buf) ;
+		my_free(buf) ;
 	}
 
 	return f ;
@@ -817,7 +881,7 @@ tab_str* str_split(const char *str, const int sep)
 	}
 	else {
 	//  One token only, just copy the original string
-		ts->t_str[0] =  (char*)my_calloc(strlen(str), sizeof(char));
+		ts->t_str[0] =  (char*)my_calloc(strlen(str) + 1, sizeof(char));
 		strcpy(ts->t_str[0], str);
 	}
 

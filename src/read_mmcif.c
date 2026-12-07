@@ -26,6 +26,180 @@ static int register_cb(void *v, vmdplugin_t *p)
     return 0;
 }
 
+/* Alternate location filter of the mmCIF reader, see altloc_is_first() in
+   rpdb.c. Used by open_mmcif and read_mmcif, which must keep the same atoms. */
+static int mmcif_first_altloc(s_altloc_filter *f, molfile_atom_t *a)
+{
+    return altloc_is_first(f, a->modelnumber, a->chain_auth, a->resid_auth,
+                           a->insertion[0], a->resname, a->type, a->altloc[0]);
+}
+
+/* Copy an atom name of the molfile plugin (16 bytes) into s_atm.name: bounded,
+   and always terminated. */
+static void mmcif_copy_atom_name(s_atm *atom, const char *name)
+{
+    strncpy(atom->name, name, sizeof(atom->name) - 1);
+    atom->name[sizeof(atom->name) - 1] = '\0';
+}
+
+/* Split a line of an mmCIF loop into its values, in place ('...' and "..."
+   quote a value). Returns the number of values, at most max of them stored. */
+static int mmcif_split_line(char *line, char **tokens, int max)
+{
+    int n = 0;
+    char *p = line;
+
+    while (*p)
+    {
+        while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+            p++;
+        if (!*p)
+            break;
+        if (*p == '\'' || *p == '"')
+        {
+            char quote = *p++;
+            char *start = p;
+            /* the closing quote is followed by a blank or by the end of the line */
+            while (*p && !(*p == quote && (p[1] == '\0' || p[1] == ' ' || p[1] == '\t' || p[1] == '\n' || p[1] == '\r')))
+                p++;
+            if (n < max)
+                tokens[n] = start;
+            n++;
+            if (*p)
+                *p++ = '\0';
+        }
+        else
+        {
+            if (n < max)
+                tokens[n] = p;
+            n++;
+            while (*p && *p != ' ' && *p != '\t' && *p != '\n' && *p != '\r')
+                p++;
+            if (*p)
+                *p++ = '\0';
+        }
+    }
+    return n;
+}
+
+/* The molfile plugin copies atom names into 16 bytes without checking their
+   length: look for a longer name in the _atom_site loop before the plugin
+   reads the file. Returns 1 (and prints an error) if there is one. */
+static int mmcif_has_too_long_atom_name(FILE *f, const char *fpath)
+{
+    char line[2048];
+    char *tokens[64];
+    int ncol = 0, in_header = 0, in_data = 0, found = 0;
+    int cols[2] = {-1, -1}; /* label_atom_id, auth_atom_id */
+    int n, k;
+    size_t max = sizeof(((molfile_atom_t *)0)->type) - 1;
+
+    while (!found && fgets(line, sizeof(line), f))
+    {
+        if (!strncmp(line, "_atom_site.", 11))
+        {
+            if (!in_header)
+            {
+                ncol = 0;
+                cols[0] = cols[1] = -1;
+            }
+            in_header = 1;
+            in_data = 0;
+            if (!strncmp(line + 11, "label_atom_id", 13))
+                cols[0] = ncol;
+            else if (!strncmp(line + 11, "auth_atom_id", 12))
+                cols[1] = ncol;
+            ncol++;
+        }
+        else if (in_header || in_data)
+        {
+            if (line[0] == '#' || line[0] == '_' || !strncmp(line, "loop_", 5) || !strncmp(line, "data_", 5))
+            {
+                in_header = in_data = 0;
+                continue;
+            }
+            in_header = 0;
+            in_data = 1;
+            n = mmcif_split_line(line, tokens, 64);
+            if (n != ncol || n > 64)
+                continue; /* not a whole row on one line: not checked */
+            for (k = 0; k < 2; k++)
+            {
+                if (cols[k] >= 0 && strlen(tokens[cols[k]]) > max)
+                {
+                    fprintf(stderr, "! File '%s': atom name '%s' is longer than %d characters, which is not supported.\n", fpath, tokens[cols[k]], (int)max);
+                    found = 1;
+                    break;
+                }
+            }
+        }
+    }
+    rewind(f);
+    return found;
+}
+
+/* Model to read: the requested one (1 by default) or, if no atom has it, the
+   first model number of the file. The plugin gives model 0 to every atom of a
+   file without _atom_site.pdbx_PDB_model_num. Used by both passes. */
+static int mmcif_model_to_read(const molfile_atom_t *at_in, int inatoms, int model_number)
+{
+    int i;
+    int requested = model_number;
+
+    if (!model_number)
+        model_number = 1;
+    for (i = 0; i < inatoms; i++)
+        if (at_in[i].modelnumber == model_number)
+            return model_number;
+    if (inatoms < 1)
+        return model_number;
+    if (requested)
+    {
+        static int warned = 0;
+        if (!warned)
+            fprintf(stderr, "! Warning: model %d not found, reading model %d instead.\n", requested, at_in[0].modelnumber);
+        warned = 1;
+    }
+    return at_in[0].modelnumber;
+}
+
+/* Set the element symbol of an atom, and the mass and van der Waals radius
+   from fpocket's periodic table, as the PDB reader does (the radii of the
+   molfile plugin differ, e.g. for Cl). The plugin gives no atomic number for a
+   type_symbol it does not know (D, X, ?): the element is then guessed from the
+   atom name as for a PDB file without element column, deuterium being
+   treated as hydrogen. Returns 1 if the element had to be guessed. */
+static int mmcif_set_element(s_atm *atom, molfile_atom_t *at)
+{
+    int guessed = 0;
+    char *symbol = pte_get_element_from_number(at->atomicnumber);
+
+    if (at->atomicnumber > 0 && strcmp(symbol, "-1"))
+    {
+        strncpy(atom->symbol, symbol, 3);
+    }
+    else
+    {
+        char *name = at->type;
+        char guess[sizeof(at->type) + 1];
+
+        if (isdigit((unsigned char)name[0]))
+            name++;
+        if (name[0] == 'D')
+            strcpy(guess, "H");
+        else
+            guess_element(at->type, guess, at->resname);
+        strncpy(atom->symbol, guess, 2);
+        atom->symbol[2] = '\0';
+        guessed = 1;
+    }
+    free(symbol);
+
+    atom->mass = pte_get_mass(atom->symbol);
+    atom->radius = pte_get_vdw_ray(atom->symbol);
+    return guessed;
+}
+
 s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
     /*COPY FROM rpdb_open of rpdb.c*/
@@ -43,6 +217,8 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     int model_flag = 0;      /*by default we consider that no particular model is read*/
     int model_read = 0;      /*flag tracking the status if a current line is read or not*/
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     pdb = (s_pdb *)my_malloc(sizeof(s_pdb));
     ;
     pdb->n_xlig_atoms = 0;
@@ -52,12 +228,26 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
 
     pdb->fpdb = fopen_pdb_check_case(fpath, "r"); /*just so free pdb doesnt crash*/
 
+    if (!pdb->fpdb)
+    {
+        my_free(pdb);
+        fprintf(stderr, "! File %s does not exist\n", fpath);
+        return NULL;
+    }
+
+    if (mmcif_has_too_long_atom_name(pdb->fpdb, fpath))
+    {
+        fclose(pdb->fpdb);
+        my_free(pdb);
+        return NULL;
+    }
+
     /***************************************************************/
 
     molfile_pdbxplugin_init();
     molfile_pdbxplugin_register(NULL, register_cb);
     const char *filetype = "cif";
-    int inatoms; /*number of atoms in the  file determined by molfile api*/
+    int inatoms = 0; /*number of atoms in the  file determined by molfile api*/
     // printf("%s | %s |%d", fpath, filetype, inatoms);
     // printf("\n");
     void *h_in;
@@ -69,7 +259,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     int j;
     int k;
     h_in = api->open_file_read(fpath, filetype, &inatoms);
-    if(inatoms==0){
+    if(!h_in || inatoms<=0){
         fprintf(stderr, "! Structure reading failed or file is empty!\n");
         exit( EXIT_FAILURE );
     }
@@ -77,16 +267,16 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, optflags, at_in);
     rc = api->read_next_timestep(h_in, inatoms, &ts_in);
-    if (!model_number)
-        model_number = 1;
+    model_number = mmcif_model_to_read(at_in, inatoms, model_number);
     model_flag = 1;
     for (i = 0; i < inatoms; i++) /*loop to go through all atoms*/
     {
         if (at_in[i].altloc[0] == '.' || at_in[i].altloc[0] == '\0')
             at_in[i].altloc[0] = ' ';
+        first_loc = mmcif_first_altloc(&altloc_filter, &at_in[i]);
         if (at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "ATOM", 4) && !is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand))
         {
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '?')
+            if (first_loc)
             {
                 if (chains_to_delete(par->chain_delete, at_in[i].chain_auth, par->chain_is_kept,par->n_chains_to_delete))
                 {
@@ -137,7 +327,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
         else if ((at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "HETATM", 6)) || (!strncmp(at_in[i].atom_type, "ATOM", 4) && is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand)))
         {
 
-            if (at_in[i].altloc[0] == '?' || at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1')
+            if (first_loc)
             {
                 if (chains_to_delete(par->chain_delete, at_in[i].chain_auth, par->chain_is_kept,par->n_chains_to_delete))
                 {
@@ -165,7 +355,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
                         {
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
                             {
-                                if (ST_keep_hetatm[j][0] == at_in[i].resname[0] && ST_keep_hetatm[j][1] == at_in[i].resname[1] && ST_keep_hetatm[j][2] == at_in[i].resname[2])
+                                if (!strncmp(ST_keep_hetatm[j], at_in[i].resname, 3))
                                 {
                                     nhetatm++;
                                     natoms++;
@@ -190,6 +380,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
             }
         }
     }
+    altloc_filter_free(&altloc_filter);
 
     if (pdb->n_xlig_atoms)
     {
@@ -201,6 +392,10 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     if (natoms == 0)
     {
         fprintf(stderr, "! File '%s' contains no atoms...\n", fpath);
+        api->close_file_read(h_in);
+        free(at_in);
+        free(ts_in.coords);
+        fclose(pdb->fpdb);
         my_free(pdb);
 
         return NULL;
@@ -226,6 +421,8 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     strcpy(pdb->fname, fpath);
 
     api->close_file_read(h_in);
+    free(at_in);
+    free(ts_in.coords);
     return pdb;
 }
 
@@ -243,11 +440,15 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     int model_flag = 0;      /*by default we consider that no particular model is read*/
     int model_read = 0;      /*flag tracking the status if a current line is read or not*/
     int cur_model_count = 0; /*when reading NMR models, then count on which model you currently are*/
+    s_altloc_filter altloc_filter = {0};
+    int first_loc = 0;       /*is the current atom the first alternate location of this atom*/
     s_atm *atom = NULL;
     s_atm *atoms = pdb->latoms;
     s_atm **atoms_p = pdb->latoms_p;
     s_atm **atm_lig = pdb->latm_lig;
     int guess_flag = 0;
+    int nguessed = 0; /* atoms whose element is not known by the plugin */
+    static int guess_warned = 0;
     iatoms = 0;
     int i_explicit_ligand_atom = 0; // counter to know on which atom of the ligand we are to define an explicit pocket
     ihetatm = 0;
@@ -259,7 +460,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     molfile_pdbxplugin_init();
     molfile_pdbxplugin_register(NULL, register_cb);
     const char *filetype = "cif";
-    int inatoms; /*number of atoms in the  file determined by molfile api*/
+    int inatoms = 0; /*number of atoms in the  file determined by molfile api*/
 
     void *h_in;
     molfile_timestep_t ts_in;
@@ -271,6 +472,11 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     int k;
 
     h_in = api->open_file_read(pdb->fname, filetype, &inatoms);
+    if (!h_in || inatoms <= 0)
+    {
+        fprintf(stderr, "! Structure reading failed or file is empty!\n");
+        exit(EXIT_FAILURE);
+    }
     at_in = (molfile_atom_t *)calloc(inatoms, sizeof(molfile_atom_t));
     ts_in.coords = (float *)malloc(3 * inatoms * sizeof(float)); /*allocating space for the coords*/
     rc2 = api->read_structure(h_in, &optflags, at_in);
@@ -279,19 +485,22 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     // printf("READ : %s | %s |%d\n", pdb->fname, filetype, inatoms);
     /* Loop over the pdb file */
     model_flag = 1;
-    if (!model_number)
-        model_number = 1;
+    model_number = mmcif_model_to_read(at_in, inatoms, model_number);
     ; /*here we indicate that a particular model should be read only*/
     for (i = 0; i < inatoms; i++)
     {
+        /* Deuterium: the plugin has no atomic number for the symbol D */
+        if (at_in[i].atomicnumber == 0 && at_in[i].type[0] == 'D')
+            at_in[i].atomicnumber = 1;
 
         if (at_in[i].altloc[0] == '.' || at_in[i].altloc[0] == '\0')
             at_in[i].altloc[0] = ' ';
+        first_loc = mmcif_first_altloc(&altloc_filter, &at_in[i]);
 
         if (at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "ATOM", 4) && !is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand))
         {
 
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1' || at_in[i].altloc[0] == '?')
+            if (first_loc)
             { /*if within first occurence*/
                 /* Enter this if when arg in command line is -r */
 
@@ -314,7 +523,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -327,11 +536,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -353,7 +560,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -366,11 +573,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
 
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
@@ -399,7 +604,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom = atoms + iatoms;
                         strcpy(atom->type, at_in[i].atom_type);
                         atom->id = i + 1;
-                        strcpy(atom->name, at_in[i].type);
+                        mmcif_copy_atom_name(atom, at_in[i].type);
                         atom->pdb_aloc = at_in[i].altloc[0];
                         strcpy(atom->res_name, at_in[i].resname);
 
@@ -415,13 +620,11 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom->z = ts_in.coords[(3 * i) + 2];
                         atom->occupancy = at_in[i].occupancy;
                         atom->bfactor = at_in[i].bfactor;
-                        strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                        nguessed += mmcif_set_element(atom, &at_in[i]);
 
                         atom->charge = at_in[i].charge;
-                        atom->mass = at_in[i].mass;
-                        atom->radius = at_in[i].radius;
 
-                        atom->electroneg = pte_get_enegativity_from_number(at_in[i].atomicnumber);
+                        atom->electroneg = pte_get_enegativity(atom->symbol);
                         guess_flag += 1;
 
                         /* Store additional information not given in the pdb */
@@ -452,7 +655,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         else if ((at_in[i].modelnumber == model_number && !strncmp(at_in[i].atom_type, "HETATM", 6)) || (!strncmp(at_in[i].atom_type, "ATOM", 4) && is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand)))
         {
 
-            if (at_in[i].altloc[0] == ' ' || at_in[i].altloc[0] == 'A' || at_in[i].altloc[0] == '1' || at_in[i].altloc[0] =='?')
+            if (first_loc)
             { /*first occurence*/
 
                 if (is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand))
@@ -473,7 +676,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         strcpy(atom->type, at_in[i].atom_type);
 
                         atom->id = i + 1;
-                        strcpy(atom->name, at_in[i].type);
+                        mmcif_copy_atom_name(atom, at_in[i].type);
                         atom->pdb_aloc = at_in[i].altloc[0];
                         strcpy(atom->res_name, at_in[i].resname);
                         strcpy(atom->chain, at_in[i].chain_auth);
@@ -487,11 +690,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom->z = ts_in.coords[(3 * i) + 2];
                         atom->occupancy = at_in[i].occupancy;
                         atom->bfactor = at_in[i].bfactor;
-                        strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                        nguessed += mmcif_set_element(atom, &at_in[i]);
 
                         atom->charge = at_in[i].charge;
-                        atom->mass = at_in[i].mass;
-                        atom->radius = at_in[i].radius;
                         atom->electroneg = pte_get_enegativity(atom->symbol);
                         guess_flag += 1;
                         atom->sort_x = -1;
@@ -513,7 +714,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             strcpy(atom->type, at_in[i].atom_type);
 
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -526,11 +727,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -553,7 +752,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom = atoms + iatoms;
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -567,11 +766,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom->z = ts_in.coords[(3 * i) + 2];
                             atom->occupancy = at_in[i].occupancy;
                             atom->bfactor = at_in[i].bfactor;
-                            strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                            nguessed += mmcif_set_element(atom, &at_in[i]);
 
                             atom->charge = at_in[i].charge;
-                            atom->mass = at_in[i].mass;
-                            atom->radius = at_in[i].radius;
                             atom->electroneg = pte_get_enegativity(atom->symbol);
                             guess_flag += 1;
                             atom->sort_x = -1;
@@ -586,7 +783,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
                             {
-                                if (ST_keep_hetatm[j][0] == at_in[i].resname[0] && ST_keep_hetatm[j][1] == at_in[i].resname[1] && ST_keep_hetatm[j][2] == at_in[i].resname[2])
+                                if (!strncmp(ST_keep_hetatm[j], at_in[i].resname, 3))
                                 {
 
                                     atom = atoms + iatoms;
@@ -594,7 +791,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                                     strcpy(atom->type, at_in[i].atom_type);
 
                                     atom->id = i + 1;
-                                    strcpy(atom->name, at_in[i].type);
+                                    mmcif_copy_atom_name(atom, at_in[i].type);
                                     atom->pdb_aloc = at_in[i].altloc[0];
                                     strcpy(atom->res_name, at_in[i].resname);
                                     strcpy(atom->chain, at_in[i].chain_auth);
@@ -607,11 +804,9 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                                     atom->z = ts_in.coords[(3 * i) + 2];
                                     atom->occupancy = at_in[i].occupancy;
                                     atom->bfactor = at_in[i].bfactor;
-                                    strncpy(atom->symbol, pte_get_element_from_number(at_in[i].atomicnumber), 3);
+                                    nguessed += mmcif_set_element(atom, &at_in[i]);
 
                                     atom->charge = at_in[i].charge;
-                                    atom->mass = at_in[i].mass;
-                                    atom->radius = at_in[i].radius;
                                     atom->electroneg = pte_get_enegativity(atom->symbol);
                                     guess_flag += 1;
                                     atom->sort_x = -1;
@@ -651,10 +846,18 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         else if (!strncmp(at_in[i].atom_type, "END ", 3))
             break;
     }
+    altloc_filter_free(&altloc_filter);
+
+    if (nguessed > 0 && !guess_warned)
+    {
+        fprintf(stderr, "! Warning: %d atom(s) without a known element symbol (_atom_site.type_symbol): element guessed from the atom name.\n", nguessed);
+        guess_warned = 1;
+    }
 
     pdb->avg_bfactor = 0.0;
     pdb->min_bfactor = 0.0;
     pdb->max_bfactor = 0.0;
+    int n_bfactor = 0;
     
     for (i = 0; i < iatoms; i++)
     {
@@ -663,22 +866,27 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
         atom->dA = 0.0;
         atom->abpa_sourrounding_prob = 0.0;
         atom->abpa = 0;
-        pdb->avg_bfactor += atom->bfactor;
         atom->ff_charge = 0.0;
         atom->ff_mass = 0.0;
         atom->ff_radius = 0.0;
         atom->ff_well_depth = 0.0;
         atom->ff_well_depth_set = 0;
-        if(atom->bfactor<pdb->min_bfactor){
-            pdb->min_bfactor=atom->bfactor;
-        }
-        if(atom->bfactor>pdb->max_bfactor){
-            pdb->max_bfactor=atom->bfactor;
+        /* Statistics over the heavy atoms, the ones the B-factor filter of
+           alpha spheres works on */
+        if (strcmp(atom->symbol, "H") != 0)
+        {
+            pdb->avg_bfactor += atom->bfactor;
+            if (n_bfactor == 0 || atom->bfactor < pdb->min_bfactor)
+                pdb->min_bfactor = atom->bfactor;
+            if (n_bfactor == 0 || atom->bfactor > pdb->max_bfactor)
+                pdb->max_bfactor = atom->bfactor;
+            n_bfactor++;
         }
     }
     int num_h_atoms = get_number_of_h_atoms(pdb);
     pdb->natoms_h = num_h_atoms;
-    pdb->avg_bfactor /= (iatoms - num_h_atoms);
+    if (n_bfactor > 0)
+        pdb->avg_bfactor /= n_bfactor;
     //        pdb->avg_bfactor=0.0;
 
     /*if(guess_flag>0) {
@@ -707,6 +915,8 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
     }
     // write_files(at_in,ts_in,inatoms,0,filetype);
     api->close_file_read(h_in);
+    free(at_in);
+    free(ts_in.coords);
 }
 
 void print_molfile_atom_t(molfile_atom_t *at_in, molfile_timestep_t ts_in, int inatoms)

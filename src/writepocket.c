@@ -50,6 +50,7 @@ static const char atomSiteHeader[] =
     "_atom_site.Cartn_y\n"
     "_atom_site.Cartn_z\n"
     "_atom_site.occupancy\n"
+    "_atom_site.B_iso_or_equiv\n"
     "_atom_site.pdbx_formal_charge\n"
     "_atom_site.auth_seq_id\n"
     "_atom_site.auth_asym_id\n";
@@ -196,9 +197,9 @@ void write_pocket_mmcif_DB(const char out[], s_pocket *pocket, s_pdb *pdb) {
     remove_ext(tmp);
     remove_path(tmp);
     FILE *f = fopen(out, "w");
-    fprintf(f,"data_%s\n# \n",tmp);
-    fprintf(f,"%s",atomSiteHeader);/*print the header*/
     if (f && pocket) {
+        fprintf(f,"data_%s\n# \n",tmp);
+        fprintf(f,"%s",atomSiteHeader);/*print the header*/
         // First get the list of atoms
         tab_vert = (s_vvertice **) my_malloc(pocket->v_lst->n_vertices * sizeof (s_vvertice*));
 
@@ -223,14 +224,30 @@ void write_pocket_mmcif_DB(const char out[], s_pocket *pocket, s_pdb *pdb) {
         fprintf(f, "#\n");
         fclose(f);
     } else {
+        m_flag_error();
         if (!f) fprintf(stderr, "! The file %s could not be opened!\n", out);
-        else fprintf(stderr, "! Invalid pocket to write in write_pocket_pqr !\n");
+        else {
+            fprintf(stderr, "! Invalid pocket to write in write_pocket_pqr !\n");
+            fclose(f);
+        }
     }
 
     my_free(atms);
 }
 
 
+
+/* Largest atom id of the structure: the alpha spheres written after the atoms
+ * continue from it, so that no serial number is used twice. */
+static int last_atom_id(s_pdb *pdb) {
+    int i, last = 0;
+    if (pdb->latoms) {
+        for (i = 0; i < pdb->natoms; i++) {
+            if (pdb->latoms[i].id > last) last = pdb->latoms[i].id;
+        }
+    }
+    return last;
+}
 
 /**
    ## FUNCTION: 
@@ -257,6 +274,7 @@ void write_pockets_single_pdb(const char out[], s_pdb *pdb, c_lst_pockets *pocke
     if (f) {
         if (pdb) {
             if (pdb->latoms) write_pdb_atoms(f, pdb->latoms, pdb->natoms);
+            i = last_atom_id(pdb); /* alpha spheres are numbered after the atoms */
         }
 
         if (pockets) {
@@ -264,13 +282,12 @@ void write_pockets_single_pdb(const char out[], s_pdb *pdb, c_lst_pockets *pocke
 
             while (pockets->current) {
                 pockets->current->pocket->v_lst->current = pockets->current->pocket->v_lst->first;
-                i=0;
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
                     
-                    if(strstr(out,".pdb"))
+                    if(has_file_ext(out, "pdb"))
                     write_pdb_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
-                    else if(strstr(out,".cif"))
+                    else if(has_file_ext(out, "cif"))
                     write_mmcif_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
                     nextVertice = pockets->current->pocket->v_lst->current->next;
                     pockets->current->pocket->v_lst->current = nextVertice;
@@ -299,11 +316,12 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
     remove_path(tmp);
 
     FILE *f = fopen(out, "w");
-    fprintf(f,"data_%s\n# \n",tmp);
-    fprintf(f,"%s",atomSiteHeader);/*print the header*/
     if (f) {
+        fprintf(f,"data_%s\n# \n",tmp);
+        fprintf(f,"%s",atomSiteHeader);/*print the header*/
         if (pdb) {
             if (pdb->latoms) write_mmcif_atoms(f, pdb->latoms, pdb->natoms);
+            i = last_atom_id(pdb); /* _atom_site.id must be unique */
         }
     
     if (pockets) {
@@ -311,13 +329,12 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
 
             while (pockets->current) {
                 pockets->current->pocket->v_lst->current = pockets->current->pocket->v_lst->first;
-                i=0;
                 while (pockets->current->pocket->v_lst->current) {
                     i++;
 
-                    if(strstr(out,".pdb"))
+                    if(has_file_ext(out, "pdb"))
                     write_pdb_vert(f, pockets->current->pocket->v_lst->current->vertice,i);
-                    else if(strstr(out,".cif"))
+                    else if(has_file_ext(out, "cif"))
                     write_mmcif_vert(f, pockets->current->pocket->v_lst->current->vertice,i);    
                     
                     nextVertice = pockets->current->pocket->v_lst->current->next;
@@ -334,6 +351,7 @@ void write_pockets_single_mmcif(const char out[], s_pdb *pdb, c_lst_pockets *poc
       fclose(f);
     } else {
         fprintf(stderr, "! The file %s could not be opened!\n", out);
+        m_flag_error();
     }
 
 
@@ -563,7 +581,7 @@ void write_pocket_pqr(const char out[], s_pocket *pocket) {
         fprintf(f, "HEADER 2  - Number of V. Vertices             : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "HEADER 3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "HEADER 4  - Mean alpha-sphere SA              : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "HEADER 5  - Mean B-factor                     : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "HEADER 5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "HEADER 6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "HEADER 7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "HEADER 8  - Volume Score                      : %.4f\n", pocket->pdesc->volume_score);
@@ -628,7 +646,7 @@ void write_pocket_pdb(const char out[], s_pocket *pocket) {
         fprintf(f, "HEADER 2  - Number of alpha spheres           : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "HEADER 3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "HEADER 4  - Mean alpha-sphere Solvent Acc.    : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "HEADER 5  - Mean B-factor of pocket residues  : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "HEADER 5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "HEADER 6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "HEADER 7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "HEADER 8  - Amino Acid based volume Score     : %.4f\n", pocket->pdesc->volume_score);
@@ -644,7 +662,7 @@ void write_pocket_pdb(const char out[], s_pocket *pocket) {
 
         while (vcur) {
             for (i = 0; i < 4; i++) {
-                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i]->id)) {
+                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i])) {
                     if (cur_size >= cur_allocated - 1) {
                         cur_allocated *= 2;
                         atms = (s_atm**) my_realloc(atms, sizeof (s_atm) * cur_allocated);
@@ -695,9 +713,10 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
     remove_path(tmp);
     if (f && pocket) {
         fprintf(f, "data_%s\n# \n",tmp);
-        fprintf(f, "loop_\n");
+        /* One value in a text field (lines between two ';'): free text
+           cannot be given unquoted, one line per row of a loop_ */
         fprintf(f, "_struct.pdbx_descriptor\n");
-        fprintf(f, "This is a mmcif format file writen by the programm fpocket.                 \n");
+        fprintf(f, ";This is a mmcif format file writen by the programm fpocket.                 \n");
         fprintf(f, "It represents the atoms contacted by the voronoi vertices of the pocket.  \n");
         fprintf(f, "                                                                           \n");
         fprintf(f, "Information about the pocket %5d:\n", pocket->v_lst->first->vertice->resid);
@@ -706,7 +725,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f, "2  - Number of alpha spheres           : %5d\n", pocket->pdesc->nb_asph);
         fprintf(f, "3  - Mean alpha-sphere radius          : %.4f\n", pocket->pdesc->mean_asph_ray);
         fprintf(f, "4  - Mean alpha-sphere Solvent Acc.    : %.4f\n", pocket->pdesc->masph_sacc);
-        fprintf(f, "5  - Mean B-factor of pocket residues  : %.4f\n", pocket->pdesc->flex);
+        fprintf(f, "5  - Normalized mean B-factor          : %.4f\n", pocket->pdesc->flex);
         fprintf(f, "6  - Hydrophobicity Score              : %.4f\n", pocket->pdesc->hydrophobicity_score);
         fprintf(f, "7  - Polarity Score                    : %5d\n", pocket->pdesc->polarity_score);
         fprintf(f, "8  - Amino Acid based volume Score     : %.4f\n", pocket->pdesc->volume_score);
@@ -716,6 +735,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f, "12 - Local hydrophobic density Score   : %.4f\n", pocket->pdesc->mean_loc_hyd_dens);
         fprintf(f, "13 - Number of apolar alpha sphere     : %5d\n", pocket->nAlphaApol);
         fprintf(f, "14 - Proportion of apolar alpha sphere : %.4f\n", pocket->pdesc->apolar_asphere_prop);
+        fprintf(f, ";\n");
         fprintf(f,"# \n");
         /* First get the list of atoms */
         vcur = pocket->v_lst->first;
@@ -723,7 +743,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f,"%s",atomSiteHeader);
         while (vcur) {
             for (i = 0; i < 4; i++) {
-                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i]->id)) {
+                if (!is_in_lst_atm(atms, cur_size, vcur->vertice->neigh[i])) {
                     if (cur_size >= cur_allocated - 1) {
                         cur_allocated *= 2;
                         atms = (s_atm**) my_realloc(atms, sizeof (s_atm) * cur_allocated);

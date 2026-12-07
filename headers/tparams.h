@@ -41,7 +41,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #define M_MAX_FILE_NAME_LENGTH 300 /**< max filename length */
 /* #define M_PAR_P_STATS_OUT 'o' */
 /* in order to get the atom set of the pocket, detect around x A of the ligand*/
-#define M_LIG_NEIG_DIST 4.0 /**< ligand neighbour distance for explicit pocket definition*/
+#define M_TP_LIG_NEIG_DIST 3.0 /**< ligand neighbour distance for explicit pocket definition*/
 
 #define M_TP_USAGE "\
 \n***** USAGE (tpocket) *****\n\
@@ -62,7 +62,10 @@ Options:                                                             \n\
 \t-o string  : Write pocket detailed statistics to .                 \n\
 \t             this file Default name: ./stats_p.txt  (./stats_p.txt)\n\
 \t-d float   : Distance criteria for the 2 ways to                   \n\
-\t             define the actual pocket               (4.0)          \n\n\
+\t             define the actual pocket               (3.0)          \n\
+\t-k         : Keep the fpocket output of each apo                    \n\
+\t             structure (<apo>_out). This is not                     \n\
+\t             fpocket's -k: use --keep_chains for it.                \n\n\
 Options specific to fpocket are usable too.\n\
 See the manual/documentation for mor information.\n\
 ***************************\n" /**< output for the tpocket usage*/
