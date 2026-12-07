@@ -34,7 +34,7 @@ typedef struct s_atm
     float radius;               /**< radii*/
     float guessed_charge;       /**< guessed atom charge, careful this is very far from classical FF's*/
     float x, y, z ;		/**< Coords */
-    char name[5],		/**< Atom name */
+    char name[16],		/**< Atom name: as long as the molfile field (mmCIF names are not limited to 4 characters) */
          type[7],		/**< Atom type */
          chain[16],		/**< Chain name */
          label_asym_id[16],

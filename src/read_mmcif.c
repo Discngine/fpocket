@@ -26,6 +26,110 @@ static int register_cb(void *v, vmdplugin_t *p)
     return 0;
 }
 
+/* Copy an atom name of the molfile plugin (16 bytes) into s_atm.name: bounded,
+   and always terminated. */
+static void mmcif_copy_atom_name(s_atm *atom, const char *name)
+{
+    strncpy(atom->name, name, sizeof(atom->name) - 1);
+    atom->name[sizeof(atom->name) - 1] = '\0';
+}
+
+/* Split a line of an mmCIF loop into its values, in place ('...' and "..."
+   quote a value). Returns the number of values, at most max of them stored. */
+static int mmcif_split_line(char *line, char **tokens, int max)
+{
+    int n = 0;
+    char *p = line;
+
+    while (*p)
+    {
+        while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+            p++;
+        if (!*p)
+            break;
+        if (*p == '\'' || *p == '"')
+        {
+            char quote = *p++;
+            char *start = p;
+            /* the closing quote is followed by a blank or by the end of the line */
+            while (*p && !(*p == quote && (p[1] == '\0' || p[1] == ' ' || p[1] == '\t' || p[1] == '\n' || p[1] == '\r')))
+                p++;
+            if (n < max)
+                tokens[n] = start;
+            n++;
+            if (*p)
+                *p++ = '\0';
+        }
+        else
+        {
+            if (n < max)
+                tokens[n] = p;
+            n++;
+            while (*p && *p != ' ' && *p != '\t' && *p != '\n' && *p != '\r')
+                p++;
+            if (*p)
+                *p++ = '\0';
+        }
+    }
+    return n;
+}
+
+/* The molfile plugin copies atom names into 16 bytes without checking their
+   length: look for a longer name in the _atom_site loop before the plugin
+   reads the file. Returns 1 (and prints an error) if there is one. */
+static int mmcif_has_too_long_atom_name(FILE *f, const char *fpath)
+{
+    char line[2048];
+    char *tokens[64];
+    int ncol = 0, in_header = 0, in_data = 0, found = 0;
+    int cols[2] = {-1, -1}; /* label_atom_id, auth_atom_id */
+    int n, k;
+    size_t max = sizeof(((molfile_atom_t *)0)->type) - 1;
+
+    while (!found && fgets(line, sizeof(line), f))
+    {
+        if (!strncmp(line, "_atom_site.", 11))
+        {
+            if (!in_header)
+            {
+                ncol = 0;
+                cols[0] = cols[1] = -1;
+            }
+            in_header = 1;
+            in_data = 0;
+            if (!strncmp(line + 11, "label_atom_id", 13))
+                cols[0] = ncol;
+            else if (!strncmp(line + 11, "auth_atom_id", 12))
+                cols[1] = ncol;
+            ncol++;
+        }
+        else if (in_header || in_data)
+        {
+            if (line[0] == '#' || line[0] == '_' || !strncmp(line, "loop_", 5) || !strncmp(line, "data_", 5))
+            {
+                in_header = in_data = 0;
+                continue;
+            }
+            in_header = 0;
+            in_data = 1;
+            n = mmcif_split_line(line, tokens, 64);
+            if (n != ncol || n > 64)
+                continue; /* not a whole row on one line: not checked */
+            for (k = 0; k < 2; k++)
+            {
+                if (cols[k] >= 0 && strlen(tokens[cols[k]]) > max)
+                {
+                    fprintf(stderr, "! File '%s': atom name '%s' is longer than %d characters, which is not supported.\n", fpath, tokens[cols[k]], (int)max);
+                    found = 1;
+                    break;
+                }
+            }
+        }
+    }
+    rewind(f);
+    return found;
+}
+
 s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_number, s_fparams *par)
 {
     /*COPY FROM rpdb_open of rpdb.c*/
@@ -51,6 +155,13 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
     pdb->xlig_z = NULL;
 
     pdb->fpdb = fopen_pdb_check_case(fpath, "r"); /*just so free pdb doesnt crash*/
+
+    if (pdb->fpdb && mmcif_has_too_long_atom_name(pdb->fpdb, fpath))
+    {
+        fclose(pdb->fpdb);
+        my_free(pdb);
+        return NULL;
+    }
 
     /***************************************************************/
 
@@ -314,7 +425,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -353,7 +464,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
 
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -399,7 +510,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         atom = atoms + iatoms;
                         strcpy(atom->type, at_in[i].atom_type);
                         atom->id = i + 1;
-                        strcpy(atom->name, at_in[i].type);
+                        mmcif_copy_atom_name(atom, at_in[i].type);
                         atom->pdb_aloc = at_in[i].altloc[0];
                         strcpy(atom->res_name, at_in[i].resname);
 
@@ -473,7 +584,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                         strcpy(atom->type, at_in[i].atom_type);
 
                         atom->id = i + 1;
-                        strcpy(atom->name, at_in[i].type);
+                        mmcif_copy_atom_name(atom, at_in[i].type);
                         atom->pdb_aloc = at_in[i].altloc[0];
                         strcpy(atom->res_name, at_in[i].resname);
                         strcpy(atom->chain, at_in[i].chain_auth);
@@ -513,7 +624,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             strcpy(atom->type, at_in[i].atom_type);
 
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -553,7 +664,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             atom = atoms + iatoms;
                             strcpy(atom->type, at_in[i].atom_type);
                             atom->id = i + 1;
-                            strcpy(atom->name, at_in[i].type);
+                            mmcif_copy_atom_name(atom, at_in[i].type);
                             atom->pdb_aloc = at_in[i].altloc[0];
                             strcpy(atom->res_name, at_in[i].resname);
                             strcpy(atom->chain, at_in[i].chain_auth);
@@ -594,7 +705,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                                     strcpy(atom->type, at_in[i].atom_type);
 
                                     atom->id = i + 1;
-                                    strcpy(atom->name, at_in[i].type);
+                                    mmcif_copy_atom_name(atom, at_in[i].type);
                                     atom->pdb_aloc = at_in[i].altloc[0];
                                     strcpy(atom->res_name, at_in[i].resname);
                                     strcpy(atom->chain, at_in[i].chain_auth);

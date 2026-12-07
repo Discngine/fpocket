@@ -122,6 +122,19 @@ void write_pdb_atom_line(FILE *f, const char rec_name[], int id, const char atom
 	if (abpa)
 		finalabpa = abpa_prob;
 
+	/* The PDB format has 4 columns for the atom name: a longer one (mmCIF
+	   input) is cut, so that the other columns stay in place. */
+	char name_buf[5];
+	if (strlen(atom_name) > 4)
+	{
+		static int warned = 0;
+		if (!warned)
+			fprintf(stderr, "! Warning: atom names longer than 4 characters are truncated in PDB output; mmCIF output (-w m) keeps them.\n");
+		warned = 1;
+		strncpy(name_buf, atom_name, 4);
+		name_buf[4] = '\0';
+		atom_name = name_buf;
+	}
 
 	status = fprintf(f, "%-6s%5s %4s%c%-4s%s%4s%c   %8.3f%8.3f%8.3f%6.2f%6.2f          %2s%2s\n",
 					 rec_name, id_buf, atom_name, alt_loc, res_name, chain,
