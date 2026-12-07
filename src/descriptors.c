@@ -375,9 +375,9 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
 
 	s_atm *curatom = NULL ;
         s_atm *firstatom = NULL;
-	int i,
+	int i, j,
                 curChar = 0, 
-		res_ids[natoms],	/* Maximum natoms residues contacting the pocket */
+		res_ids[natoms],	/* Index of the first atom of each residue contacting the pocket (maximum natoms) */
 		nb_res_ids = 0 ;	/* Current number of residus */
 
 	int nb_polar_atm = 0 ;
@@ -423,9 +423,16 @@ void set_atom_based_descriptors(s_atm **atoms, int natoms, s_desc *desc,s_atm *a
                         }
                     }
             /* Setting amino acid descriptor of the current atom */
-                    if(in_tab(res_ids,  nb_res_ids, curatom->res_id) == 0) {
+            /* A residue is identified by its chain, number and insertion code:
+             * A/391 and B/391, or 52 and 52A, are different residues. */
+                    for(j = 0 ; j < nb_res_ids ; j++) {
+                            if(atoms[res_ids[j]]->res_id == curatom->res_id &&
+                               atoms[res_ids[j]]->pdb_insert == curatom->pdb_insert &&
+                               strcmp(atoms[res_ids[j]]->chain, curatom->chain) == 0) break ;
+                    }
+                    if(j == nb_res_ids) {
                             set_aa_desc(desc, atoms[i]->res_name) ;
-                            res_ids[nb_res_ids] = curatom->res_id ;
+                            res_ids[nb_res_ids] = i ;
                             nb_res_ids ++ ;
                     }
 
