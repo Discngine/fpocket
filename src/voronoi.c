@@ -429,8 +429,9 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
     lvvert->tr = (int *)my_malloc(lvvert->nvert * sizeof(int));
     for (i = 0; i < lvvert->nvert; i++)
         lvvert->tr[i] = -1;
-    lvvert->vertices = (s_vvertice *)my_calloc(M_BUFSIZE, sizeof(s_vvertice));
-    lvvert->pvertices = (s_vvertice **)my_calloc(M_BUFSIZE, sizeof(s_vvertice *));
+    /* At most one alpha sphere per qhull vertex */
+    lvvert->vertices = (s_vvertice *)my_calloc(lvvert->qhullSize + 1, sizeof(s_vvertice));
+    lvvert->pvertices = (s_vvertice **)my_calloc(lvvert->qhullSize + 1, sizeof(s_vvertice *));
 
     /* Get the string of number of vertices to read, to look up the neighbour
      * list from qhull */
@@ -444,7 +445,7 @@ void fill_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *atoms, in
     // while (fgets(vNbline, nchar_max, fvNb) != NULL && curLineNb++ < lvvert->nvert * 2 + 1) ;
 
     i = 0;
-    while (fgets(cline, nchar_max, f) != NULL)
+    while (i < lvvert->qhullSize && fgets(cline, nchar_max, f) != NULL)
     {
         /* Read vertice positions */
         if (fgets(nbline, nchar_max, fNb) != NULL)
@@ -612,6 +613,15 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
 
     /* Get the string of number of vertices to read, to look up the neighbour
      * list from qhull */
+    /* This replica adds at most nverttmp vertices: make room for them */
+    if (nverttmp > 0)
+    {
+        lvvert->vertices = (s_vvertice *)my_realloc((void *)lvvert->vertices, sizeof(s_vvertice) * (lvvert->nvert + nverttmp + 1));
+        lvvert->pvertices = (s_vvertice **)my_realloc((void *)lvvert->pvertices, sizeof(s_vvertice *) * (lvvert->nvert + nverttmp + 1));
+        for (j = 0; j < lvvert->nvert; j++)
+            lvvert->pvertices[j] = lvvert->vertices + j;
+    }
+
     sprintf(s_nvert, "%d", nverttmp);
     strcat(s_nvert, "\n");
 
@@ -694,7 +704,7 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
                         fflush(stdout);*/
 
                         unsigned short check = check_if_similar_vertice_in_list(tmpv, lvvert);
-                        if (!check)
+                        if (!check && nbv < nverttmp)
                         {
                             // printf("vertice list length :%d \n",lvvert->nvert);
                             add_vertice_to_vertice_list(lvvert, tmpv); /*TODO handle pvert*/
