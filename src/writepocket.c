@@ -695,9 +695,10 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
     remove_path(tmp);
     if (f && pocket) {
         fprintf(f, "data_%s\n# \n",tmp);
-        fprintf(f, "loop_\n");
+        /* One value in a text field (lines between two ';'): free text
+           cannot be given unquoted, one line per row of a loop_ */
         fprintf(f, "_struct.pdbx_descriptor\n");
-        fprintf(f, "This is a mmcif format file writen by the programm fpocket.                 \n");
+        fprintf(f, ";This is a mmcif format file writen by the programm fpocket.                 \n");
         fprintf(f, "It represents the atoms contacted by the voronoi vertices of the pocket.  \n");
         fprintf(f, "                                                                           \n");
         fprintf(f, "Information about the pocket %5d:\n", pocket->v_lst->first->vertice->resid);
@@ -716,6 +717,7 @@ void write_pocket_mmcif(const char out[], s_pocket *pocket) {
         fprintf(f, "12 - Local hydrophobic density Score   : %.4f\n", pocket->pdesc->mean_loc_hyd_dens);
         fprintf(f, "13 - Number of apolar alpha sphere     : %5d\n", pocket->nAlphaApol);
         fprintf(f, "14 - Proportion of apolar alpha sphere : %.4f\n", pocket->pdesc->apolar_asphere_prop);
+        fprintf(f, ";\n");
         fprintf(f,"# \n");
         /* First get the list of atoms */
         vcur = pocket->v_lst->first;

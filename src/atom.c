@@ -132,8 +132,8 @@ void set_mol_barycenter_ptr(s_atm **latoms, int natoms, float bary[3])
 	}
 
 	bary[0] = xsum / natoms ;
-	bary[1] = xsum / natoms ;
-	bary[2] = xsum / natoms ;
+	bary[1] = ysum / natoms ;
+	bary[2] = zsum / natoms ;
 }
 
 /**

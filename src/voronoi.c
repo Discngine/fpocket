@@ -655,6 +655,7 @@ void add_missing_vvertices(s_lst_vvertice *lvvert, const char fpath[], s_atm *at
                         tmpv->z = xyz[2] - zshift;
                         tmpv->ray = tmpRadius;
 
+                        tmpApolar = 0;
                         for (j = 0; j < 4; j++)
                         {
                             if (atoms[lvvert->h_tr[curNbIdx[j]]].electroneg < 2.8)

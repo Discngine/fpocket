@@ -821,7 +821,7 @@ int count_vert_neigh(s_vsort *lsort, s_vvertice **pvert, int nvert, float dcrit)
                 /* Stop the search the distance on X is > dcrit*/
                 if (vvalx - curvm->x > dcrit) stopm = 1;
                     /* Check if the current vertice has not already been counted */
-                else if (curvp->seen == 0) {
+                else if (curvm->seen == 0) {
                     /* OK we have an atom which is near our vertice on X, so
                      * calculate real distance */
                     if (dist(curvm->x, curvm->y, curvm->z, vvalx, vvaly, vvalz) < dcrit) {

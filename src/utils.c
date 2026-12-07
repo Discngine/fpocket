@@ -817,7 +817,7 @@ tab_str* str_split(const char *str, const int sep)
 	}
 	else {
 	//  One token only, just copy the original string
-		ts->t_str[0] =  (char*)my_calloc(strlen(str), sizeof(char));
+		ts->t_str[0] =  (char*)my_calloc(strlen(str) + 1, sizeof(char));
 		strcpy(ts->t_str[0], str);
 	}
 

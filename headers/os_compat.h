@@ -15,6 +15,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 /* ------------------------------ INCLUDES ---------------------------------- */
 
 #include <errno.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -49,7 +50,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
    ## SPECIFICATION:
         Creates a single directory. An already existing directory is a success:
-        fpocket rewrites its output folder on every run.
+        fpocket rewrites its output folder on every run. An existing file of
+        another kind is a failure.
 
    ## PARAMETRES:
         @ const char *path : directory to create
@@ -68,7 +70,15 @@ static int m_mkdir(const char *path)
     status = mkdir(path, 0755);
 #endif
 
-    if (status != 0 && errno == EEXIST) return 0;
+    if (status != 0 && errno == EEXIST) {
+        /* Something else than a directory has this name */
+        struct stat st;
+        if (stat(path, &st) != 0 || (st.st_mode & S_IFMT) != S_IFDIR) {
+            errno = EEXIST;
+            return -1;
+        }
+        return 0;
+    }
 
     return status;
 }
