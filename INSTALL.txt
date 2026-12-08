@@ -21,7 +21,7 @@ to the extracted folder :
 >>> cd fpocket-src-3.0/
 
 Next, you have to compile and test the distribution. You do NOT
-need root priveledges for this operation : 
+need root privileges for this operation : 
 
 >>> make
 
